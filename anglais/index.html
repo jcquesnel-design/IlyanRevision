@@ -263,6 +263,13 @@ details.lesson .inner{padding:14px 16px;display:grid;gap:10px}
     <h3>Mes erreurs les plus fréquentes</h3>
     <div class="rule" id="wk-err" style="gap:8px"></div>
   </div>
+  <div class="panel rule" id="bk">
+    <h3>Sauvegarder ou transférer la progression</h3>
+    <p class="note">La progression est enregistrée dans ce navigateur. Pour la retrouver ailleurs (autre appareil, ou nouveau site de révision), copie le code ici, puis colle-le dans la même case de l'autre page et touche « Charger le code collé ».</p>
+    <textarea id="bk-text" rows="3" spellcheck="false" style="width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;resize:vertical" placeholder="Le code de sauvegarde apparaît ou se colle ici"></textarea>
+    <div class="row"><button id="bk-copy">Copier le code de sauvegarde</button><button class="ghost" id="bk-load">Charger le code collé</button></div>
+    <p class="note" id="bk-msg" role="status"></p>
+  </div>
   <p class="note">Un quiz = une série terminée dans n'importe quelle activité (Cartes, Quiz, Écrire, Paires, Phrases à trous, Grammaire, Verbes). Un mot est « connu » à partir de la boîte 3. Le suivi a commencé le 15 novembre 2026 et reste enregistré dans ce navigateur.</p>
 </section>
 
@@ -1217,6 +1224,31 @@ window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);});
 
 try{$("#nwords").textContent=VOCAB.length;}catch(e){}
 drawBoxes();fcStart();qzStart();wrStart();trNew();grDash();vbDash();vbTable();route();drawCal();
+/* ---------- Sauvegarde / transfert de la progression ---------- */
+(function(){
+  const KEYS=["ilyan-activity-v1","ilyan-leitner-v1","ilyan-gram-v1","ilyan-verbs-v1","ilyan-weak-v1"];
+  const ta=document.getElementById("bk-text"),msg=document.getElementById("bk-msg");
+  document.getElementById("bk-copy").onclick=()=>{
+    const o={v:1,page:"anglais",k:{}};
+    KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o.k[k]=v;}catch(e){}});
+    const code="EN1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+    ta.value=code;
+    const sel=()=>{ta.focus();ta.select();msg.textContent="Le code est sélectionné dans la case : copie-le avec Ctrl+C / ⌘C (ou appui long, puis Copier).";};
+    try{navigator.clipboard.writeText(code).then(()=>msg.textContent="Code copié. Colle-le dans cette case sur l'autre page, puis touche « Charger le code collé ».",sel);}catch(e){sel();}
+  };
+  document.getElementById("bk-load").onclick=()=>{
+    try{
+      const raw=ta.value.trim();
+      if(raw.indexOf("EN1:")!==0)throw 0;
+      const o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));
+      if(!o||o.page!=="anglais"||!o.k)throw 0;
+      if(!confirm("Remplacer la progression d'anglais de cette page par celle du code ?"))return;
+      Object.keys(o.k).forEach(k=>{if(KEYS.indexOf(k)>=0)localStorage.setItem(k,o.k[k]);});
+      msg.textContent="Progression chargée. La page se recharge…";
+      setTimeout(()=>location.reload(),600);
+    }catch(e){msg.textContent="Ce code n'est pas reconnu. Recopie-le en entier, sans espace au début ni à la fin (il commence par EN1:).";}
+  };
+})();
 </script>
 
 </body></html>
