@@ -1,0 +1,1222 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="../config.js"></script><script src="../sync.js"></script></head><body>
+<title>Le labo d'anglais d'Ilyan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: cahier de cuisine — bandeau d'onglets collant, une activité à la fois, colonne de 760px max */
+:root{
+  --bg:#f5f7f0; --paper:#ffffff; --ink:#1d2a1f; --muted:#5d6b5f; --line:#d9e0d3;
+  --leaf:#2f6b3a; --leaf-soft:#e2eedf; --tomato:#c8402c; --tomato-soft:#f9e1dc;
+  --mustard:#d99a1b; --mustard-soft:#fbefd2; --h0:#e4eadf; --h1:#c4e0c1; --h2:#86c08b; --h3:#4a9457; --h4:#2a5f34;
+  --display:"Bricolage Grotesque",ui-rounded,system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141a15; --paper:#1c241d; --ink:#e7eee4; --muted:#9fb0a0; --line:#2f3b31;
+  --leaf:#7cc287; --leaf-soft:#22372a; --tomato:#ff8a72; --tomato-soft:#3d2420;
+  --mustard:#f0b94a; --mustard-soft:#3a3020; --h0:#232c24; --h1:#24452e; --h2:#2f6e3c; --h3:#4e9d5c; --h4:#86d091; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141a15; --paper:#1c241d; --ink:#e7eee4; --muted:#9fb0a0; --line:#2f3b31;
+  --leaf:#7cc287; --leaf-soft:#22372a; --tomato:#ff8a72; --tomato-soft:#3d2420;
+  --mustard:#f0b94a; --mustard-soft:#3a3020; --h0:#232c24; --h1:#24452e; --h2:#2f6e3c; --h3:#4e9d5c; --h4:#86d091; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 12px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--leaf)}
+.sub{color:var(--muted);margin:6px 0 0}
+.voice-bar{margin-top:12px}
+.voice-bar select{max-width:min(100%,320px);font-size:15px;padding:5px 8px}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;padding:8px 12px;border-radius:999px;font-size:15px}
+nav.tabs a[aria-current="page"]{background:var(--leaf);color:var(--paper)}
+nav.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+main{padding-block:24px 64px}
+section[data-view]{display:grid;gap:18px}
+section[data-view][hidden],[hidden]{display:none!important}
+.box small{line-height:1.3;display:block}
+h2{font-size:26px;font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.lead{color:var(--muted);max-width:62ch}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spread{justify-content:space-between}
+label.sel{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:15px}
+select,input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+input[type=text]{width:100%}
+input.ok{border-color:var(--leaf);background:var(--leaf-soft)}
+input.ko{border-color:var(--tomato);background:var(--tomato-soft)}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:10px;border:2px solid var(--leaf);background:var(--leaf);color:var(--paper);padding:9px 16px}
+button.ghost{background:transparent;color:var(--leaf)}
+button.warn{border-color:var(--tomato);background:var(--tomato)}
+button.small{padding:5px 10px;font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+.say{border:none;background:var(--leaf-soft);color:var(--leaf);padding:4px 10px;border-radius:999px;font-size:14px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-family:var(--display);font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.fb{padding:10px 14px;border-radius:10px;font-weight:700}
+.fb.ok{background:var(--leaf-soft);color:var(--leaf)}
+.fb.ko{background:var(--tomato-soft);color:var(--tomato)}
+.fb.mid{background:var(--mustard-soft);color:var(--ink)}
+.note{color:var(--muted);font-size:15px}
+
+/* Programme */
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.day b{font-family:var(--display);display:block;color:var(--leaf)}
+.day small{color:var(--muted)}
+ul.tips{margin:0;padding-left:20px;display:grid;gap:8px}
+
+/* Flashcards */
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.box b{font-family:var(--display);font-size:22px;display:block;font-variant-numeric:tabular-nums}
+.box small{color:var(--muted);font-size:12px}
+.box.full{background:var(--leaf-soft);border-color:var(--leaf)}
+.card{min-height:220px;display:grid;place-items:center;text-align:center;cursor:pointer;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:24px;user-select:none}
+.card.back{border-color:var(--leaf);background:var(--leaf-soft)}
+.card .w{font-family:var(--display);font-size:clamp(24px,5vw,34px);font-weight:700;overflow-wrap:anywhere}
+.card .hint{color:var(--muted);font-size:14px;margin-top:8px}
+.progressbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progressbar i{display:block;height:100%;background:var(--leaf);width:0;transition:width .3s}
+
+/* QCM */
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--paper);color:var(--ink);border:2px solid var(--line);font-weight:400}
+.opt.right{border-color:var(--leaf);background:var(--leaf-soft);font-weight:700}
+.opt.wrong{border-color:var(--tomato);background:var(--tomato-soft)}
+.q{font-family:var(--display);font-size:22px;font-weight:700;overflow-wrap:anywhere}
+
+/* Paires */
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pairs .col{display:grid;gap:8px;align-content:start;min-width:0}
+.tile{background:var(--paper);color:var(--ink);border:2px solid var(--line);font-weight:700;text-align:left;min-height:52px;overflow-wrap:anywhere}
+.tile.on{border-color:var(--mustard);background:var(--mustard-soft)}
+.tile.done{border-color:var(--leaf);background:var(--leaf-soft);color:var(--leaf);cursor:default}
+.tile.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* Trous / verbes */
+.gap-list{display:grid;gap:10px}
+.gap{display:grid;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gap .s{overflow-wrap:anywhere}
+.gap .s input{display:inline-block;width:9em;padding:4px 8px}
+.gap .ans{font-size:14px;color:var(--tomato);font-weight:700}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.bank span{background:var(--mustard-soft);border-radius:8px;padding:3px 9px;font-size:15px}
+
+.rule{display:grid;gap:10px}
+.rule table,.verbs table{border-collapse:collapse;width:100%;font-size:15px}
+.rule td,.rule th,.verbs td,.verbs th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.rule th,.verbs th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto}
+.ex{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.ex em{color:var(--leaf);font-style:normal;font-weight:700}
+.verbs td{font-variant-numeric:tabular-nums}
+.verbs td.hid{color:transparent;background:var(--mustard-soft);cursor:pointer;border-radius:6px}
+.verbs td.hid::after{content:"?";color:var(--mustard);font-weight:700}
+.verbs td.hid.peek{color:inherit}
+.verbs td.hid.peek::after{content:""}
+.vq{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+details summary{cursor:pointer;font-weight:700;color:var(--leaf)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.stats b{font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--bg)}
+.chip.b2{background:var(--mustard-soft)}.chip.b3{background:var(--mustard-soft);border-color:var(--mustard)}
+.chip.b4{background:var(--leaf-soft)}.chip.b5{background:var(--leaf);color:var(--paper);border-color:var(--leaf)}
+.chip.new{outline:2px solid var(--tomato);outline-offset:1px}
+.chip.lock{color:var(--muted);font-weight:400}
+.hist{display:flex;gap:6px;align-items:flex-end;height:90px;padding-top:4px}
+.hist .bar{flex:1;max-width:44px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.hist .bar i{display:block;width:100%;background:var(--leaf);border-radius:5px 5px 0 0;min-height:3px}
+.hist .bar small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sentence{font-family:var(--display);font-size:21px;font-weight:700;overflow-wrap:anywhere}
+.sentence .blank{display:inline-block;min-width:4em;border-bottom:3px solid var(--mustard);text-align:center}
+.sentence input{display:inline-block;width:8em;font-size:18px;padding:4px 8px}
+details.lesson{background:var(--paper);border:1px solid var(--line);border-radius:14px}
+details.lesson>summary{list-style:none;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;color:var(--ink)}
+details.lesson>summary::-webkit-details-marker{display:none}
+details.lesson>summary h3{font-size:18px}
+details.lesson[open]>summary{border-bottom:1px solid var(--line)}
+details.lesson .inner{padding:14px 16px;display:grid;gap:10px}
+.meter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.meter .progressbar{width:90px}
+.status{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--bg);color:var(--muted)}
+.status.go{background:var(--mustard-soft);color:var(--ink)}.status.done{background:var(--leaf);color:var(--paper)}
+.cal-host{position:relative}
+.cal-wrap{overflow-x:auto;padding-bottom:4px}
+.cal{display:grid;gap:3px;width:max-content}
+.cal .c{width:15px;height:15px;border-radius:3px;background:var(--h0);border:0;padding:0;cursor:pointer}
+.cal .c.fut{visibility:hidden}
+.cal .c.today{outline:2px solid var(--mustard);outline-offset:1px}
+.cal .ml,.cal .dl{font-size:11px;color:var(--muted);line-height:15px;white-space:nowrap}
+.l0{background:var(--h0)!important}.l1{background:var(--h1)!important}.l2{background:var(--h2)!important}.l3{background:var(--h3)!important}.l4{background:var(--h4)!important}
+.legend{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.cal-tip{position:absolute;z-index:3;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;width:230px;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.cal-tip b{font-family:var(--display)}
+.cal-tip .muted{opacity:.75;font-size:13px}
+.crows{display:grid}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.cname{font-weight:700;font-size:15px;min-width:0}
+.cmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-weight:400}
+.comp-t{border-collapse:collapse;width:100%;font-size:15px}
+.comp-t td,.comp-t th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
+.comp-t th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mbar{display:inline-block;width:80px;height:8px;border-radius:99px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:6px}
+.mbar i{display:block;height:100%}
+.st-ok{background:var(--leaf)}.st-mid{background:var(--leaf)}.st-warn{background:var(--mustard)}.st-ko{background:var(--tomato)}
+.pc{font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted)}
+.chip.ok{background:var(--leaf-soft);color:var(--leaf)}.chip.warn{background:var(--mustard-soft)}.chip.ko{background:var(--tomato-soft);color:var(--tomato)}
+.erow{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,40%) 2.5em;gap:10px;align-items:center;font-size:15px}
+.erow .progressbar{height:10px}.erow i.lo{background:var(--tomato)}.erow i.mid{background:var(--mustard)}
+.erow .pc{text-align:right}
+.bank .bw{background:var(--mustard-soft);color:var(--ink);border:1px solid transparent;border-radius:8px;padding:4px 10px;font-weight:700;font-size:15px}
+.bank .bw.used{text-decoration:line-through;opacity:.5}
+.bank .bw.intrus{background:var(--bg);border-color:var(--line);color:var(--muted);text-decoration:line-through}
+.bank .bw.intrus::after{content:" · intrus";font-weight:400;font-size:12px}
+.mask{letter-spacing:.04em;white-space:pre-wrap}
+.gap .ans.okhint{color:var(--leaf)}
+.gap .ans.hint{color:var(--ink);background:var(--mustard-soft);border-radius:6px;padding:2px 8px;font-weight:700;justify-self:start}
+@media (max-width:480px){.boxes small{font-size:10px}.vq{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <h1>Le labo d'anglais <span>d'Ilyan</span></h1>
+  <p class="sub">Thèmes <b>Food and Health</b> et <b>Various Diets</b> · <span id="nwords">173</span> mots · grammaire · verbes irréguliers</p>
+  <div class="row voice-bar"><label class="sel" for="voice-sel">Voix anglaise</label><select id="voice-sel" aria-label="Voix anglaise"><option>Chargement des voix…</option></select><button class="say" id="voice-test" type="button">Tester</button></div>
+  <p class="note" id="voice-help" hidden>Ce navigateur ne propose aucune voix anglaise. Sur Chrome ou Edge, des voix anglaises sont incluses. Sur Windows, ajoute « Anglais (Royaume-Uni) » dans Paramètres › Heure et langue › Voix. Sur iPhone ou Mac, dans Réglages › Accessibilité › Contenu énoncé › Voix › Anglais (Royaume-Uni).</p>
+</div></header>
+
+<nav class="tabs" aria-label="Activités"><div class="wrap">
+  <a href="#programme">Programme</a>
+  <a href="#suivi">Suivi</a>
+  <a href="#cartes">Cartes</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#ecrire">Écrire</a>
+  <a href="#paires">Paires</a>
+  <a href="#trous">Phrases à trous</a>
+  <a href="#grammaire">Grammaire</a>
+  <a href="#verbes">Verbes irréguliers</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- PROGRAMME -->
+<section data-view="programme">
+  <h2>Comment s'entraîner</h2>
+  <p class="lead">15 minutes par jour valent mieux qu'une heure la veille du contrôle. Chaque jour, on commence par les <b>Cartes</b> (le système trie tout seul les mots à revoir), puis une activité différente.</p>
+  <div class="week">
+    <div class="day"><b>Lundi</b>Cartes sur « Santé & régimes » + Quiz<br><small>Dire chaque mot à voix haute</small></div>
+    <div class="day"><b>Mardi</b>Cartes « Groupes d'aliments » + Paires<br><small>Battre son temps de la veille</small></div>
+    <div class="day"><b>Mercredi</b>Grammaire : une nouvelle leçon<br><small>Puis la révision du jour</small></div>
+    <div class="day"><b>Jeudi</b>Cartes « Repas » et « Boissons » + Écrire<br><small>L'orthographe compte</small></div>
+    <div class="day"><b>Vendredi</b>Séance de verbes irréguliers<br><small>Débloquer de nouveaux verbes</small></div>
+    <div class="day"><b>Samedi</b>Phrases à trous + révision de grammaire<br><small>Inventer 3 conseils santé</small></div>
+    <div class="day"><b>Dimanche</b>Grand quiz « Tous les thèmes »<br><small>Objectif : 8/10 ou plus</small></div>
+  </div>
+  <div class="panel">
+    <h3>Idées hors écran</h3>
+    <ul class="tips" style="margin-top:10px">
+      <li><b>Le frigo en anglais</b> : coller des post-it (milk, cheese, yoghurts, tap water…) sur les aliments de la cuisine pendant une semaine.</li>
+      <li><b>La liste de courses</b> : Ilyan écrit la liste en anglais, avec <i>some</i> et <i>a lot of</i> (« some apples, a lot of water »).</li>
+      <li><b>Cuisiner une recette en anglais</b> : un apple crumble ou un smoothie, en lisant les étapes en anglais (flour, bake, strawberries…).</li>
+      <li><b>Le jeu des contraires</b> à table : on dit « lose weight », il répond « put on weight » ; « fresh food » → « frozen food ».</li>
+      <li><b>Le menu de la semaine</b> : décrire son repas idéal pour breakfast, lunch, dinner et snack, puis dire s'il est « well-balanced ».</li>
+      <li><b>Conseils de coach</b> : 5 phrases avec should / shouldn't pour un ami qui veut « stay in shape ».</li>
+      <li><b>Verbes en rafale</b> : on donne la base (eat), il répond vite les deux formes (ate, eaten). Puis on inverse.</li>
+    </ul>
+  </div>
+  <p class="note">Les progrès des Cartes sont enregistrés dans ce navigateur. Sur un autre appareil, on repart de zéro.</p>
+</section>
+
+<!-- SUIVI -->
+<section data-view="suivi" hidden>
+  <h2>Suivi du travail</h2>
+  <p class="lead">Une case par jour. Plus elle est foncée, plus Ilyan a travaillé ce jour-là. Survole ou touche une case pour voir le détail de la journée.</p>
+  <div class="panel rule cal-host">
+    <div class="stats" id="cal-stats"></div>
+    <div class="row spread">
+      <label class="sel">Couleur selon <select id="cal-mode"><option value="act">les quiz réalisés</option><option value="known">les mots connus</option></select></label>
+      <div class="legend" aria-hidden="true">Moins <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> Plus</div>
+    </div>
+    <div class="cal-wrap" id="cal"></div>
+  </div>
+  <div class="panel rule">
+    <div class="row spread"><h3>Mes points faibles</h3><button class="warn" id="wk-go">Réviser mes points faibles</button></div>
+    <p class="note">Chaque erreur est notée. Un point faible est un mot, un verbe ou une question de grammaire déjà raté et encore en boîte 1 ou 2. Il disparaît quand il remonte en boîte 3, soit après deux bonnes réponses de suite. La révision mélange tous les types d'exercices : choix multiples, mots à écrire, phrases à compléter.</p>
+    <div id="wk-dash" class="rule"></div>
+  </div>
+  <div class="panel rule">
+    <h3>Compétences</h3>
+    <p class="note">Maîtrise = part des mots, verbes ou questions arrivés en boîte 3 ou plus. « S'entraîner » lance une séance ciblée sur cette compétence.</p>
+    <div class="crows" id="wk-comp"></div>
+  </div>
+  <div class="panel rule">
+    <h3>Mes erreurs les plus fréquentes</h3>
+    <div class="rule" id="wk-err" style="gap:8px"></div>
+  </div>
+  <p class="note">Un quiz = une série terminée dans n'importe quelle activité (Cartes, Quiz, Écrire, Paires, Phrases à trous, Grammaire, Verbes). Un mot est « connu » à partir de la boîte 3. Le suivi a commencé le 15 novembre 2026 et reste enregistré dans ce navigateur.</p>
+</section>
+
+<!-- SEANCE POINTS FAIBLES -->
+<section data-view="seance" hidden>
+  <h2>Réviser mes points faibles</h2>
+  <p class="lead" id="wk-lead"></p>
+  <div id="wk-zone" class="rule"></div>
+</section>
+
+<!-- CARTES -->
+<section data-view="cartes" hidden>
+  <h2>Cartes mémoire</h2>
+  <p class="lead">Retourne la carte, puis sois honnête. Un mot su monte d'une boîte, un mot raté retourne en boîte 1. Les mots des petites boîtes reviennent plus souvent : c'est la répétition espacée.</p>
+  <div class="panel row spread">
+    <label class="sel">Thème <select id="fc-cat"></select></label>
+    <label class="sel">Sens <select id="fc-dir"><option value="en">Anglais → Français</option><option value="fr">Français → Anglais</option><option value="mix">Mélangé</option></select></label>
+    <button id="fc-start">Nouvelle série de 12</button>
+  </div>
+  <div class="boxes" id="fc-boxes"></div>
+  <div id="fc-zone" class="rule"></div>
+</section>
+
+<!-- QUIZ -->
+<section data-view="quiz" hidden>
+  <h2>Quiz express</h2>
+  <p class="lead">10 questions à choix multiple. Les mots ratés repartent en boîte 1 des Cartes.</p>
+  <div class="panel row spread">
+    <label class="sel">Thème <select id="qz-cat"></select></label>
+    <button id="qz-start">Lancer le quiz</button>
+  </div>
+  <div id="qz-zone" class="rule"></div>
+</section>
+
+<!-- ECRIRE -->
+<section data-view="ecrire" hidden>
+  <h2>Écrire le mot</h2>
+  <p class="lead">Le mot est en français : tape-le en anglais. Pas besoin d'écrire « a » ou « the ». Le bouton Indice donne une lettre de plus.</p>
+  <div class="panel row spread">
+    <label class="sel">Thème <select id="wr-cat"></select></label>
+    <button id="wr-start">Nouvelle série de 10</button>
+  </div>
+  <div id="wr-zone" class="rule"></div>
+</section>
+
+<!-- PAIRES -->
+<section data-view="paires" hidden>
+  <h2>Jeu des paires</h2>
+  <p class="lead">Touche un mot anglais puis sa traduction. Le plus vite possible, avec le moins d'erreurs possible.</p>
+  <div class="panel row spread">
+    <label class="sel">Thème <select id="pr-cat"></select></label>
+    <span class="score" id="pr-stat">0 s · 0 erreur</span>
+    <button id="pr-start">Nouvelle partie</button>
+  </div>
+  <div class="pairs" id="pr-zone"><div class="col"></div><div class="col"></div></div>
+  <div id="pr-end"></div>
+</section>
+
+<!-- TROUS -->
+<section data-view="trous" hidden>
+  <h2>Phrases à trous</h2>
+  <p class="lead">Complète chaque phrase en anglais. La banque donne les mots en français : traduis le bon mot, et repère les 5 intrus.</p>
+  <div class="panel row spread">
+    <span class="note">10 phrases, 15 mots en français dont 5 intrus</span>
+    <div class="row"><button class="ghost" id="tr-new">Autres phrases</button><button id="tr-check">Corriger</button></div>
+  </div>
+  <div class="panel rule"><span class="tag">Banque de mots</span><p class="note">Trouve le bon mot pour chaque phrase et écris-le <b>en anglais</b>. Attention : 5 mots ne servent à rien. Touche un mot pour le barrer quand tu l'as utilisé.</p><div class="bank" id="tr-bankzone"></div></div>
+  <div class="gap-list" id="tr-zone"></div>
+  <div id="tr-res"></div>
+</section>
+
+<!-- GRAMMAIRE -->
+<section data-view="grammaire" hidden>
+  <h2>Grammaire</h2>
+  <p class="lead">12 leçons pour le collège. Lis une leçon et fais son entraînement : elle entre alors dans la <b>Révision du jour</b>, qui mélange les leçons commencées et fait revenir plus souvent les questions ratées, avec le même système de boîtes que les Cartes.</p>
+  <div class="panel rule" id="gr-dash"></div>
+  <div id="gr-review" class="rule"></div>
+  <h3>Les leçons</h3>
+  <div id="gr-zone" class="rule" style="gap:10px"></div>
+</section>
+
+<!-- VERBES -->
+<section data-view="verbes" hidden>
+  <h2>Verbes irréguliers</h2>
+  <p class="lead">On commence avec 8 verbes. Chaque séance de 10 questions fait monter d'une boîte les verbes réussis et renvoie en boîte 1 les verbes ratés. Quand les trois quarts des verbes débloqués ont atteint la boîte 3, <b>4 nouveaux verbes</b> arrivent. Il y en a 48 en tout.</p>
+  <div class="panel rule" id="vb-dash"></div>
+  <div id="vb-session" class="rule"></div>
+  <h3>Le tableau des 48 verbes</h3>
+  <div class="panel row">
+    <span class="tag">Cacher :</span>
+    <button class="ghost small" data-hide="0">Base</button>
+    <button class="ghost small" data-hide="1">Prétérit</button>
+    <button class="ghost small" data-hide="2">Participe passé</button>
+    <button class="ghost small" data-hide="3">Français</button>
+    <button class="ghost small" data-hide="-1">Tout montrer</button>
+  </div>
+  <div class="verbs scroll"><table><thead><tr><th>Base verbale</th><th>Prétérit</th><th>Participe passé</th><th>Français</th><th>Boîte</th><th></th></tr></thead><tbody id="vb-table"></tbody></table></div>
+  <p class="note">Touche une case jaune pour vérifier. Attention : <b>cook, bake, fry, boil, taste</b> sont réguliers (cooked, baked…).</p>
+</section>
+</main>
+
+
+<script>
+/* ---------- Données ---------- */
+const CATS=[["sante","Santé & régimes"],["groupes","Groupes d'aliments"],["repas","Repas & nutrition"],["boissons","Boissons"],["types","Types de nourriture"],["cuisine","Cuisine & pâtisserie"],["regimes","Various Diets (les régimes)"]];
+const VOCAB=[];
+function V(c,en,fr,alt,note){VOCAB.push({id:c+"|"+en,c,en,fr,alt:alt?alt.split("|"):[],note:note||""});}
+// 1. Santé & régimes
+V("sante","stay in shape","garder la forme","keep fit","= keep fit");
+V("sante","keep healthy","rester en bonne santé");
+V("sante","be on a diet","être au régime","","diet se prononce [ai]");
+V("sante","a diet based on animal proteins","un régime basé sur les protéines animales");
+V("sante","a low-carb diet","un régime pauvre en glucides","low carb diet");
+V("sante","lose weight","perdre du poids","","≠ put on weight");
+V("sante","put on weight","prendre du poids","gain weight","≠ lose weight");
+V("sante","skinny","maigre","","≠ fat");
+V("sante","thin","mince","","≠ overweight");
+V("sante","slim","svelte","","≠ obese");
+V("sante","fat","gros","","≠ skinny");
+V("sante","overweight","en surpoids","","≠ thin");
+V("sante","obese","obèse","","≠ slim");
+V("sante","a side-effect","un effet secondaire","side effect");
+V("sante","in the long-term","à long terme","in the long term|long-term|long term","≠ in the short-term");
+V("sante","in the short-term","à court terme","in the short term|short-term|short term","≠ in the long-term");
+V("sante","heart disease","les maladies cardiaques","","risk of cancer and heart disease");
+V("sante","a vegetarian","un(e) végétarien(ne)");
+V("sante","a vegan","un(e) végétalien(ne) / vegan");
+// 2. Groupes
+V("groupes","a food group","un groupe d'aliments");
+V("groupes","meat","la viande","","ex. chicken, pork, beef, lamb");
+V("groupes","chicken","le poulet");
+V("groupes","pork","le porc");
+V("groupes","beef","le bœuf");
+V("groupes","lamb","l'agneau","","le b ne se prononce pas");
+V("groupes","fish","le poisson");
+V("groupes","vegetables","les légumes");
+V("groupes","beans","les haricots");
+V("groupes","potatoes","les pommes de terre");
+V("groupes","carrots","les carottes");
+V("groupes","tomatoes","les tomates");
+V("groupes","spinach","les épinards");
+V("groupes","salad","la salade");
+V("groupes","fruit","les fruits","fruits");
+V("groupes","apples","les pommes");
+V("groupes","pears","les poires");
+V("groupes","apricots","les abricots");
+V("groupes","plums","les prunes","","⚠ les pruneaux = prunes");
+V("groupes","bananas","les bananes");
+V("groupes","grapes","le raisin","","⚠ grapes = raisin, raisins = raisins secs");
+V("groupes","strawberries","les fraises");
+V("groupes","raspberries","les framboises");
+V("groupes","dairy products","les produits laitiers");
+V("groupes","milk","le lait");
+V("groupes","cheese","le fromage");
+V("groupes","yoghurts","les yaourts","yogurts|yoghurt|yogurt");
+// 3. Repas
+V("repas","a well-balanced meal","un repas bien équilibré","well balanced meal|a balanced meal");
+V("repas","breakfast","le petit-déjeuner");
+V("repas","lunch","le déjeuner");
+V("repas","dinner","le dîner");
+V("repas","a snack","un en-cas / une collation");
+V("repas","a healthy balanced diet","une alimentation saine et équilibrée","a balanced diet|healthy diet");
+V("repas","find a balance between","trouver un équilibre entre");
+V("repas","nutrients","les éléments nutritifs");
+V("repas","fiber","les fibres","fibre","[ai] · UK : fibre");
+V("repas","fat","les lipides, le gras","","même mot que « gros »");
+V("repas","proteins","les protéines");
+V("repas","sugar","le sucre","glucose");
+V("repas","cholesterol level","le niveau de cholestérol");
+V("repas","high blood pressure","une tension artérielle élevée");
+V("repas","salt","le sel");
+V("repas","pepper","le poivre");
+V("repas","spices","les épices","","[ai]");
+V("repas","vitamins","les vitamines","","[ai] en anglais britannique");
+V("repas","supplements","les compléments (vitaminiques)");
+// 4. Boissons
+V("boissons","eat","manger","","≠ drink");
+V("boissons","drink","boire","","≠ eat");
+V("boissons","a drink","une boisson","a beverage|beverage","= a beverage");
+V("boissons","hot drinks","les boissons chaudes");
+V("boissons","tea","le thé");
+V("boissons","coffee","le café");
+V("boissons","hot chocolate","le chocolat chaud","chocolate");
+V("boissons","herbal tea","une tisane / infusion");
+V("boissons","water","l'eau");
+V("boissons","mineral water","l'eau minérale / en bouteille","bottled water","= bottled water ≠ tap water");
+V("boissons","tap water","l'eau du robinet","","≠ bottled water");
+V("boissons","alcohol","l'alcool");
+V("boissons","wine","le vin","","[ai]");
+V("boissons","beer","la bière","","[i:]");
+V("boissons","binge drinking","consommation excessive d'alcool en peu de temps");
+V("boissons","fruit juices","les jus de fruits","fruit juice");
+V("boissons","orange juice","le jus d'orange");
+V("boissons","grapefruit juice","le jus de pamplemousse");
+V("boissons","a smoothie","un smoothie");
+V("boissons","soft drinks","les sodas / boissons non alcoolisées","sodas");
+V("boissons","a gallon","≈ 3,7 litres","gallon");
+// 5. Types
+V("types","processed foods","les plats industriels / préparés","processed food");
+V("types","canned food","la nourriture en conserve");
+V("types","a can","une boîte de conserve");
+V("types","frozen food","la nourriture surgelée","","≠ fresh food");
+V("types","fresh food","la nourriture fraîche","","≠ frozen food");
+V("types","microwaveable dishes","les plats à réchauffer au micro-ondes");
+V("types","takeaway food","la nourriture à emporter","take-away food|takeaway");
+V("types","junk food","la malbouffe","fast food","= fast food");
+V("types","homemade food","la nourriture faite maison","home-made food");
+V("types","organic food","la nourriture bio");
+V("types","GMOs","les OGM","gmo","genetically modified organisms");
+V("types","natural food","la nourriture naturelle","conventional food","≠ man-made food");
+V("types","man-made food","la nourriture artificielle","fake food|gm food|man made food","≠ natural food");
+// 6. Cuisine
+V("cuisine","cook","cuisiner");
+V("cuisine","bake","faire de la pâtisserie / cuire au four");
+V("cuisine","cakes","les gâteaux");
+V("cuisine","an apple pie","une tarte aux pommes");
+V("cuisine","a strawberry crumble","un crumble aux fraises");
+V("cuisine","bread","le pain");
+V("cuisine","ice creams","les glaces","ice cream");
+V("cuisine","vanilla","la vanille");
+V("cuisine","mint","la menthe");
+V("cuisine","caramel","le caramel");
+V("cuisine","a flavour","un parfum (goût)","flavor","US : flavor");
+V("cuisine","biscuits","les biscuits","cookies","UK biscuits = US cookies");
+V("cuisine","sweets","les bonbons","candies|candy","UK sweets = US candies");
+V("cuisine","flour","la farine","","⚠ floor = le sol");
+V("cuisine","seeds","les graines");
+// 7. Various Diets (Unit 1 : To Be or not to be on a diet)
+V("regimes","the Mediterranean diet","le régime méditerranéen","Mediterranean diet|the Cretan diet|Cretan diet","= the Cretan diet (régime crétois)");
+V("regimes","the ketogenic diet","le régime cétogène","ketogenic diet|keto diet|the keto diet","= the keto diet");
+V("regimes","a raw food diet","un régime crudivore","raw food diet|raw diet");
+V("regimes","a gluten-free diet","un régime sans gluten","gluten free diet");
+V("regimes","a weight-loss diet","un régime amaigrissant","weight loss diet|slimming diet");
+V("regimes","a low-sugar diet","un régime pauvre en sucre","low sugar diet");
+V("regimes","a low-salt diet","un régime pauvre en sel","low salt diet");
+V("regimes","a low-fat diet","un régime pauvre en graisses","low fat diet");
+V("regimes","to promote","promouvoir, favoriser","promote");
+V("regimes","the consumption of","la consommation de","consumption","to consume = consommer");
+V("regimes","olive oil","l'huile d'olive");
+V("regimes","herbs","les herbes aromatiques","","UK : le h se prononce");
+V("regimes","cereals","les céréales","grains","= grains");
+V("regimes","nuts","les fruits à coque (noix, amandes…)");
+V("regimes","honey","le miel");
+V("regimes","poultry","la volaille");
+V("regimes","seafood","les fruits de mer");
+V("regimes","butter","le beurre");
+V("regimes","lard","le saindoux");
+V("regimes","carbohydrates","les glucides","carbs","= carbs");
+V("regimes","lipids","les lipides","fats");
+V("regimes","saturated fats","les graisses saturées","saturated fat");
+V("regimes","daily calories","les calories quotidiennes");
+V("regimes","the liver","le foie","liver");
+V("regimes","the kidneys","les reins","kidneys|kidney");
+V("regimes","ketone bodies","les corps cétoniques");
+V("regimes","cardiovascular disease","les maladies cardiovasculaires","cardiovascular diseases","= heart disease");
+V("regimes","life expectancy","l'espérance de vie");
+V("regimes","local production","la production locale");
+V("regimes","a deficiency","une carence","deficiency|nutrient deficiency","nutrient deficiency = carence nutritionnelle");
+V("regimes","constipation","la constipation");
+V("regimes","mood swings","les sautes d'humeur","mood swing");
+V("regimes","fuzzy thinking","la pensée confuse, l'esprit embrouillé");
+V("regimes","epileptic seizures","les crises d'épilepsie","seizures");
+V("regimes","drugs","les médicaments","medicines|medicine","⚠ drugs = aussi les drogues");
+V("regimes","a registered dietitian","un(e) diététicien(ne) diplômé(e)","dietitian|dietician|registered dietician");
+V("regimes","underweight","en sous-poids, trop maigre","","≠ overweight");
+V("regimes","food poisoning","l'intoxication alimentaire");
+V("regimes","digestion","la digestion");
+V("regimes","minerals","les minéraux","","vitamins and minerals");
+V("regimes","raw","cru","","≠ cooked");
+V("regimes","animal welfare","le bien-être animal");
+V("regimes","environmental concerns","les préoccupations environnementales","environmental concern");
+V("regimes","fertilizers","les engrais","fertilisers","UK : fertilisers");
+V("regimes","pesticide residues","les résidus de pesticides");
+V("regimes","synthetic chemicals","les produits chimiques de synthèse","human-made chemicals");
+V("regimes","tasty","savoureux","","tastier = plus savoureux");
+V("regimes","an environmental footprint","une empreinte écologique","environmental footprint|footprint");
+V("regimes","expensive","cher","","≠ cheap");
+V("regimes","diabetes","le diabète","","to suffer from diabetes");
+V("regimes","to be allergic to","être allergique à","allergic to");
+V("regimes","pastry","la pâtisserie (la pâte)");
+V("regimes","to suffer from","souffrir de","suffer from");
+V("regimes","to avoid","éviter","avoid");
+V("regimes","to rely on","reposer sur, dépendre de","rely on");
+V("regimes","unlike","contrairement à");
+V("regimes","however","cependant","yet","= yet");
+V("regimes","moreover","de plus","furthermore|what's more");
+V("regimes","to be shipped from","être expédié de","shipped from");
+
+const VERBS=[
+["be","was / were","been","être","Yesterday, I ___ very tired after the match.|was","Have you ever ___ to a vegan restaurant?","My friends ___ at the canteen at noon yesterday.|were"],
+["have","had","had","avoir, prendre (un repas)","We ___ pizza for dinner last night.","I have ___ a cold for three days.","Did you ___ breakfast this morning?"],
+["go","went","gone","aller","Last Saturday, we ___ to the market.","She has ___ to the supermarket.","Did you ___ to the gym yesterday?"],
+["eat","ate","eaten","manger","Yesterday, I ___ a big salad for lunch.","Have you ever ___ snails?","I didn't ___ any sweets last week."],
+["drink","drank","drunk","boire","We ___ orange juice at breakfast.","I have never ___ coffee.","Did you ___ enough water yesterday?"],
+["make","made","made","faire, fabriquer","I ___ a strawberry crumble on Sunday.","Mum has ___ a delicious soup.","Did you ___ this cake yourself?"],
+["take","took","taken","prendre","He ___ some vitamins this morning.","Have you ___ your medicine?","She didn't ___ the bus to school."],
+["get","got","got (US gotten)","obtenir, devenir","He ___ fat after Christmas.","The weather has ___ colder.","Did you ___ a good mark in English?"],
+["buy","bought","bought","acheter","Last week, Dad ___ organic vegetables.","I have just ___ some fresh bread.","Did you ___ any milk?"],
+["give","gave","given","donner","My grandma ___ me an apple pie.","The doctor has ___ him some advice.","Did they ___ you a snack?"],
+["come","came","come","venir","My cousins ___ for lunch on Sunday.","Spring has ___: strawberries are back!","Did your friend ___ to the party?"],
+["see","saw","seen","voir","I ___ a cooking show on TV last night.","Have you ever ___ a mango tree?","Did you ___ the new burger restaurant?"],
+["do","did","done","faire","We ___ the shopping on Saturday.","Have you ___ your homework?","Did you ___ any sport yesterday?"],
+["know","knew","known","savoir, connaître","I ___ all the answers to the quiz.","I have ___ him since primary school.","Did you ___ that spinach contains iron?"],
+["think","thought","thought","penser","I ___ the soup was too salty.","Have you ___ about your menu?","Did you ___ the test was easy?"],
+["put","put","put","mettre","Oops! Yesterday I ___ too much salt in the soup.","Who has ___ the milk in the cupboard?","Did you ___ sugar in my tea?"],
+["cut","cut","cut","couper","Last night, the cook ___ the carrots into small pieces.","Have you ___ the bread?","Did you ___ your finger?"],
+["feel","felt","felt","(se) sentir","He ___ sick after eating junk food.","I have never ___ so full!","Did you ___ better after the herbal tea?"],
+["lose","lost","lost","perdre","She ___ three kilos last month.","He has ___ weight since January.","Did you ___ your lunch box?"],
+["keep","kept","kept","garder","We ___ the cake in the fridge.","She has ___ fit thanks to swimming.","Did you ___ some pie for me?"],
+["bring","brought","brought","apporter","He ___ some apples for the picnic.","Have you ___ your water bottle?","Did you ___ a snack for the trip?"],
+["find","found","found","trouver","I ___ a hair in my soup!","Scientists have ___ a new vitamin.","Did you ___ the recipe?"],
+["grow","grew","grown","pousser, cultiver, grandir","My grandmother ___ tomatoes last summer.","You have ___ so much this year!","Did your parents ___ vegetables in the garden?"],
+["choose","chose","chosen","choisir","We ___ a healthy snack after school.","Have you ___ your dessert?","Did you ___ the chocolate or the vanilla ice cream?"],
+["begin","began","begun","commencer","He ___ a low-carb diet in May.","The film has already ___.","Did the lesson ___ on time?"],
+["become","became","become","devenir","She ___ a vegetarian two years ago.","My brother has ___ a good cook.","Did he ___ a chef?"],
+["sell","sold","sold","vendre","The baker ___ all his bread this morning.","They have ___ all the strawberries.","Did the shop ___ organic food?"],
+["spend","spent","spent","dépenser, passer (du temps)","We ___ 30 euros at the supermarket.","I have ___ all my money on sweets!","Did you ___ the afternoon in the kitchen?"],
+["run","ran","run","courir","My brother ___ 5 km this morning.","Have you ever ___ a marathon?","Did you ___ to school?"],
+["swim","swam","swum","nager","We ___ in the lake last summer.","I have never ___ in the sea in winter.","Did you ___ at the pool yesterday?"],
+["sleep","slept","slept","dormir","The baby ___ after his bottle of milk.","I haven't ___ well this week.","Did you ___ well last night?"],
+["fall","fell","fallen","tomber","The cake ___ on the floor!","Prices have ___ this month.","Did the apple ___ from the tree?"],
+["feed","fed","fed","nourrir","I ___ the cat this morning.","Have you ___ the dog?","Did you ___ the fish?"],
+["throw","threw","thrown","jeter, lancer","He ___ the old yoghurts in the bin.","She has ___ away all the junk food.","Did you ___ the banana skin away?"],
+["win","won","won","gagner","Our team ___ the cooking contest.","She has ___ a prize for her cake.","Did you ___ the match?"],
+["say","said","said","dire","The doctor ___ I should eat more fruit.","What has she ___?","Did he ___ thank you?"],
+["tell","told","told","dire, raconter","Mum ___ me to drink more water.","Have you ___ him about the party?","Did you ___ your parents?"],
+["write","wrote","written","écrire","I ___ the shopping list yesterday.","She has ___ a recipe book.","Did you ___ the menu?"],
+["read","read","read","lire","Last night, I ___ the recipe twice.","Have you ___ the label on the box?","Did you ___ the instructions?"],
+["speak","spoke","spoken","parler","The chef ___ to us about healthy food.","Have you ever ___ to a nutritionist?","Did you ___ English at the restaurant?"],
+["leave","left","left","partir, laisser","He ___ the restaurant at 9 pm.","Who has ___ the fridge open?","Did you ___ some cake for me?"],
+["meet","met","met","rencontrer, retrouver","I ___ my friends at the café.","Have you ever ___ a famous chef?","Did you ___ your cousins at lunch?"],
+["pay","paid","paid","payer","Dad ___ for the pizzas.","Have you ___ for the drinks?","Did you ___ by card?"],
+["break","broke","broken","casser","I ___ a glass while washing up.","Who has ___ the plate?","Did you ___ the eggs into the bowl?"],
+["forget","forgot","forgotten","oublier","I ___ my lunch box at home.","Have you ___ the salt?","Did you ___ to buy milk?"],
+["teach","taught","taught","enseigner, apprendre à qqn","My grandma ___ me how to bake bread.","Who has ___ you to cook?","Did your dad ___ you this recipe?"],
+["drive","drove","driven","conduire","Mum ___ us to the farm shop.","Have you ever ___ a car?","Did she ___ to the market?"],
+["hurt","hurt","hurt","faire mal, blesser","I ___ my hand while cutting onions.","My stomach has ___ all day.","Did the injection ___?"]].map(a=>({b:a[0],p:a[1],pp:a[2],fr:a[3],sP:a[4],sPP:a[5],sD:a[6],ppMain:a[2].replace(/ \(.*\)/,"")}));
+
+const GAPS=[
+["I go to the gym three times a week to stay in ___.","shape","la forme"],
+["She wants to lose ___ before the summer holidays.","weight","du poids"],
+["He ate too many sweets and ___ weight.","put on","a pris"],
+["A ___ doesn't eat meat or fish, but eats eggs and cheese.","vegetarian","un végétarien"],
+["A ___ doesn't eat any animal products at all.","vegan","un végétalien"],
+["Milk, cheese and yoghurts are ___ products.","dairy","laitiers"],
+["Breakfast, lunch and ___ are the three main meals of the day.","dinner","le dîner"],
+["An apple is a healthy ___ between meals.","snack","un en-cas"],
+["Too much salt can cause high blood ___.","pressure","la tension"],
+["Don't drink ___ water here, buy bottled water.","tap","du robinet"],
+["Burgers, chips and sodas are ___ food.","junk|fast","la malbouffe"],
+["My grandmother makes ___ jam with fruit from her garden.","homemade|home-made","fait maison"],
+["___ food is grown without chemicals.","organic","bio"],
+["To bake a cake, you need eggs, sugar and ___.","flour","la farine"],
+["My favourite ice cream ___ is mint.","flavour|flavor","le parfum"],
+["This medicine has a ___: it makes you sleepy.","side-effect|side effect","un effet secondaire"],
+["Eating vegetables is good for your health in the long ___.","term","terme"],
+["___ food is kept in the freezer.","frozen","surgelé"],
+["Do you like to ___ cakes and cookies?","bake","faire de la pâtisserie"],
+["Herbal ___ is a hot drink made with plants.","tea","le thé"],
+["Pork, beef and lamb are types of ___.","meat","la viande"],
+["Strawberries and ___ are small red fruits.","raspberries","les framboises"],
+["Bread and pasta contain a lot of carbs, so they are not part of a low-___ diet.","carb","glucides"],
+["Oranges and kiwis are full of ___ C.","vitamin|vitamins","la vitamine"],
+["Coffee, tea and hot chocolate are hot ___.","drinks|beverages","les boissons"],
+["Food in a can is called ___ food.","canned","en conserve"],
+["A well-___ meal contains vegetables, proteins and a little fat.","balanced","équilibré"],
+["I'm not hungry, I'll just have a glass of orange ___.","juice","le jus"],
+["The Mediterranean diet increases life ___.","expectancy","l'espérance"],
+["Olive oil, herbs and cereals are typical of the ___ diet.","mediterranean|cretan","méditerranéen"],
+["The ketogenic diet is low in carbohydrates and high in ___.","lipids|fat|fats","les lipides"],
+["The ___ produces ketone bodies from stored fat.","liver","le foie"],
+["Vegans don't eat eggs, dairy products or even ___.","honey","le miel"],
+["Chicken, turkey and duck are types of ___.","poultry","la volaille"],
+["Shrimps, mussels and oysters are ___.","seafood","les fruits de mer"],
+["If you don't eat enough iron, you can have an iron ___.","deficiency","une carence"],
+["Eating raw meat or raw fish may lead to food ___.","poisoning","l'intoxication"],
+["Before starting a keto diet, talk to a doctor and a registered ___.","dietitian|dietician","diététicien"],
+["Organic food is produced without synthetic pesticides and ___.","fertilizers|fertilisers","les engrais"],
+["People who are allergic to gluten follow a gluten-___ diet.","free","sans"],
+["People who suffer from ___ must follow a low-sugar diet.","diabetes","le diabète"],
+["Many people become vegan because of animal ___ concerns.","welfare","le bien-être"],
+["Organic food is often more ___ than conventional food.","expensive","cher"],
+["Organic food shipped from faraway countries has a high environmental ___.","footprint","l'empreinte"],
+["People who have been on a raw food diet for a long time are often ___.","underweight","en sous-poids"],
+["___ other low-carb diets, the keto diet centers on fat.","unlike","contrairement à"]];
+
+
+const GRAMMAR=[
+{k:"much",t:"Much, many, a lot of · some, any",
+ rule:`<p>En anglais, certains noms se comptent (<b>dénombrables</b> : an apple, two carrots) et d'autres non (<b>indénombrables</b> : water, sugar, milk, bread, meat, cheese, food, fruit en général). Un indénombrable n'a pas de « s » et pas de « a ».</p>
+<div class="scroll"><table><tr><th></th><th>Dénombrable</th><th>Indénombrable</th></tr>
+<tr><td>beaucoup (question, négation)</td><td>many apples</td><td>much sugar</td></tr>
+<tr><td>combien ?</td><td>How many apples?</td><td>How much sugar?</td></tr>
+<tr><td>beaucoup (phrase affirmative)</td><td colspan="2">a lot of apples / a lot of sugar</td></tr>
+<tr><td>trop</td><td>too many sweets</td><td>too much salt</td></tr></table></div>
+<p><b>some</b> = du, de la, des dans une phrase affirmative (et pour proposer : <i>Would you like some tea?</i>). <b>any</b> dans les questions et les négations.</p>
+<div class="ex">There is <em>some</em> milk in the fridge. · There isn't <em>any</em> bread. · Are there <em>any</em> grapes?</div>`,
+ qs:[["How ___ sugar do you put in your tea?",["much","many"],0,"sugar est indénombrable"],
+ ["How ___ apples do you eat a day?",["much","many"],1,"apples se compte"],
+ ["There isn't ___ milk in the fridge.",["some","any"],1,"négation → any"],
+ ["I'd like ___ water, please.",["some","any"],0,"affirmatif / demande polie → some"],
+ ["He eats too ___ sweets.",["much","many"],1,"sweets se compte"],
+ ["You drink too ___ coffee.",["much","many"],0,"coffee est indénombrable"],
+ ["Are there ___ carrots left?",["some","any"],1,"question → any"],
+ ["She eats ___ vegetables every day.",["a lot of","much"],0,"phrase affirmative → a lot of"]]},
+{k:"should",t:"Donner des conseils : should, must",
+ rule:`<p><b>should / shouldn't + base verbale</b> = conseil (tu devrais, tu ne devrais pas). <b>must</b> = obligation forte, <b>mustn't</b> = interdiction. <b>don't have to</b> = pas obligé.</p>
+<div class="ex">You <em>should</em> eat five fruits and vegetables a day. · You <em>shouldn't</em> eat junk food every day. · You <em>mustn't</em> drink alcohol before you are 18. · It's Sunday, you <em>don't have to</em> get up early.</div>
+<p>Jamais de « to » après should et must : <i>you should <s>to</s> eat</i>.</p>`,
+ qs:[["You ___ eat more vegetables, they're good for you.",["should","shouldn't"],0,"conseil positif"],
+ ["You ___ drink so many sodas.",["should","shouldn't"],1,"conseil négatif"],
+ ["Children ___ drink alcohol. It's forbidden.",["mustn't","don't have to"],0,"interdiction → mustn't"],
+ ["People with high blood pressure ___ eat too much salt.",["should","shouldn't"],1,"conseil négatif"],
+ ["To stay in shape, you ___ do some exercise.",["should","shouldn't"],0,"conseil"],
+ ["It's the rule: you ___ wash your hands before lunch.",["must","should to"],0,"règle → must, et jamais « to » après"],
+ ["It's Sunday, you ___ get up early.",["mustn't","don't have to"],1,"pas obligé ≠ interdit"],
+ ["Which sentence is correct?",["You should to drink water.","You should drink water."],1,"pas de « to » après should"]]},
+{k:"comp",t:"Comparer : healthier, more expensive, the best",
+ rule:`<p><b>Adjectif court</b> (1 syllabe, ou 2 en -y) : <b>-er than</b> / <b>the -est</b>. Le -y devient -i : healthy → healthier → the healthiest.</p>
+<p><b>Adjectif long</b> : <b>more … than</b> / <b>the most …</b> : expensive → more expensive → the most expensive.</p>
+<p><b>Irréguliers</b> : good → better → the best · bad → worse → the worst.</p>
+<div class="ex">Fruit is <em>healthier than</em> sweets. · Organic food is <em>more expensive than</em> processed food. · Water is <em>the best</em> drink.</div>`,
+ qs:[["Fruit is ___ than sweets. (healthy)",["healthier","more healthy","healthyer"],0,"healthy → healthier"],
+ ["Organic food is ___ than processed food. (expensive)",["expensiver","more expensive"],1,"adjectif long → more"],
+ ["Homemade food is ___ than junk food. (good)",["gooder","better"],1,"good → better"],
+ ["Fast food is the ___ food for your health. (bad)",["worst","baddest"],0,"bad → worse → the worst"],
+ ["Water is the ___ drink. (healthy)",["healthiest","most healthy","healthyest"],0,"healthy → the healthiest"],
+ ["A smoothie is ___ than tea. (sweet)",["sweeter","more sweet"],0,"adjectif court → -er"],
+ ["Vegetables are the ___ food for children. (important)",["importantest","most important"],1,"adjectif long → the most"]]},
+{k:"simple",t:"Parler de ses habitudes : présent simple et fréquence",
+ rule:`<p>Pour une habitude, on utilise le <b>présent simple</b>. Avec he / she / it, on ajoute un <b>-s</b> : she drink<em>s</em>. Question et négation avec <b>do / does</b>, et le verbe perd son -s.</p>
+<p>Les adverbes de fréquence (<b>always, usually, often, sometimes, never</b>) se placent <b>avant le verbe</b>, mais <b>après be</b>.</p>
+<div class="ex">I <em>never</em> eat breakfast. · She <em>usually drinks</em> tea. · He <em>doesn't eat</em> meat. · <em>Does</em> your sister <em>like</em> spinach? · I am <em>always</em> hungry at 4 pm.</div>`,
+ qs:[["She ___ a lot of water every day.",["drink","drinks"],1,"she → -s"],
+ ["He ___ meat: he's a vegetarian.",["doesn't eat","doesn't eats"],0,"après doesn't, pas de -s"],
+ ["___ you eat fish?",["Do","Does"],0,"you → do"],
+ ["___ your sister like spinach?",["Do","Does"],1,"your sister = she → does"],
+ ["Which sentence is correct?",["I eat never junk food.","I never eat junk food."],1,"l'adverbe se place avant le verbe"],
+ ["Which sentence is correct?",["She always is hungry.","She is always hungry."],1,"après be"],
+ ["My parents ___ cook on Sundays.",["usually","usualy"],0,"orthographe : usually"]]}];
+
+GRAMMAR.push(
+{k:"preterit",t:"Raconter au passé : le prétérit",
+ rule:`<p>Pour une action <b>terminée</b> à un moment précis du passé (yesterday, last week, two days ago, in 2020), on utilise le <b>prétérit</b>.</p>
+<p><b>Verbes réguliers</b> : base + <b>-ed</b> (cook → cooked, bake → baked, stop → stopped, study → studied). <b>Verbes irréguliers</b> : il faut les apprendre (eat → ate, go → went). Voir l'onglet Verbes irréguliers.</p>
+<p><b>Négation</b> : didn't + base verbale. <b>Question</b> : Did + sujet + base verbale. Le verbe ne se met plus au passé, c'est did qui s'en charge.</p>
+<div class="ex">I <em>cooked</em> pasta last night. · She <em>went</em> to the market two days ago. · I <em>didn't eat</em> breakfast. · <em>Did</em> you <em>drink</em> milk?</div>`,
+ qs:[["Last night, we ___ pasta for dinner. (cook)",["cooked","cook","cooking"],0,"verbe régulier → -ed"],
+ ["I ___ breakfast this morning. I wasn't hungry.",["didn't eat","didn't ate","not ate"],0,"didn't + base verbale"],
+ ["___ you drink milk yesterday?",["Did","Do","Were"],0,"question au passé → Did"],
+ ["Did she ___ a cake for the party?",["bake","baked","bakes"],0,"après did, base verbale"],
+ ["She ___ to the market two days ago.",["went","goes","has gone"],0,"ago → prétérit"],
+ ["They ___ in Spain last summer. (be)",["were","was","been"],0,"they → were"],
+ ["We ___ the shopping on Saturday.",["did","done","do"],0,"do → did → done"],
+ ["stop au prétérit s'écrit…",["stoped","stopped","stopt"],1,"consonne doublée : stopped"]]},
+{k:"perfect",t:"Present perfect ou prétérit ?",
+ rule:`<p><b>have / has + participe passé</b> : le passé a un lien avec maintenant. Pour une expérience (<b>ever, never</b>), un résultat visible, ou avec <b>just, already, yet</b>.</p>
+<p>Dès qu'il y a une <b>date passée précise</b> (yesterday, last…, ago, in 2020), on revient au <b>prétérit</b>.</p>
+<p><b>since</b> + point de départ (since 2022, since Monday) · <b>for</b> + durée (for three weeks).</p>
+<div class="ex">Have you <em>ever eaten</em> sushi? · I <em>ate</em> sushi last Saturday. · She <em>has just lost</em> two kilos. · He has been a vegetarian <em>since</em> 2022, so <em>for</em> four years.</div>`,
+ qs:[["Have you ever ___ sushi?",["eaten","ate","eat"],0,"have + participe passé"],
+ ["I ___ sushi last Saturday.",["ate","have eaten"],0,"date précise → prétérit"],
+ ["Wow, she has ___ lost two kilos!",["just","yesterday"],0,"just va avec le present perfect"],
+ ["I ___ never ___ beer.",["have / drunk","did / drink","have / drank"],0,"have + participe passé (drunk)"],
+ ["He has been a vegetarian ___ 2022.",["since","for"],0,"since + point de départ"],
+ ["She has been on a diet ___ three weeks.",["since","for"],1,"for + durée"],
+ ["Have you finished your vegetables ___?",["yet","ago"],0,"yet en fin de question"],
+ ["My dad ___ to the gym yesterday.",["went","has gone"],0,"yesterday → prétérit"]]},
+{k:"continu",t:"Présent simple ou be + -ing ?",
+ rule:`<p><b>be + V-ing</b> (présent en -ing) : l'action est <b>en train de se passer</b> (now, right now, at the moment, Look!, Listen!).</p>
+<p><b>Présent simple</b> : habitudes et vérités générales (every day, usually, twice a week).</p>
+<p>Les verbes de goût et d'opinion ne se mettent pas en -ing : <b>like, love, hate, want, know, need</b>.</p>
+<div class="ex">Shh! Mum <em>is talking</em> on the phone. · I <em>eat</em> fruit every morning. · I <em>love</em> chocolate. · make → <em>making</em>, run → <em>running</em></div>`,
+ qs:[["Shh! Mum ___ on the phone.",["is talking","talks"],0,"en ce moment → be + -ing"],
+ ["I ___ fruit every morning.",["eat","am eating"],0,"habitude → présent simple"],
+ ["Look! The cake ___!",["is burning","burns"],0,"Look! → action en cours"],
+ ["He ___ to the gym twice a week.",["goes","is going"],0,"fréquence → présent simple"],
+ ["What ___ you ___ right now?",["are / doing","do / do"],0,"right now → be + -ing"],
+ ["I ___ chocolate ice cream.",["love","am loving"],0,"love ne se met pas en -ing"],
+ ["At the moment, we ___ a smoothie.",["are making","make"],0,"at the moment → -ing"],
+ ["make + -ing s'écrit…",["makeing","making"],1,"le e final tombe : making"]]},
+{k:"futur",t:"Parler du futur : will et be going to",
+ rule:`<p><b>will + base verbale</b> : prédiction, décision prise sur le moment, promesse. Négation : <b>won't</b>.</p>
+<p><b>be going to + base verbale</b> : projet déjà décidé, ou quelque chose qu'on voit arriver.</p>
+<div class="ex">I'm thirsty. — OK, I<em>'ll</em> get you some water. · We<em>'re going to</em> cook a pizza tonight. · In 2050, people <em>will</em> eat more insects. · I promise I <em>won't</em> eat sweets.</div>
+<p>Jamais de « to » après will : <i>he will <s>to</s> start</i>.</p>`,
+ qs:[["I'm thirsty. — OK, I ___ get you a glass of water.",["'ll","am going to"],0,"décision sur le moment → will"],
+ ["We ___ cook a pizza tonight, we bought everything this morning.",["are going to","will"],0,"projet préparé → be going to"],
+ ["In 2050, people ___ eat more insects.",["will","are going"],0,"prédiction → will"],
+ ["Look at those black clouds! It ___ rain.",["is going to","will to"],0,"on voit les signes → going to"],
+ ["I promise I ___ eat more vegetables.",["will","am going"],0,"promesse → will"],
+ ["She ___ like this soup, it's too spicy.",["won't","willn't"],0,"will not = won't"],
+ ["Which sentence is correct?",["He will to start a diet.","He is going to start a diet."],1,"jamais de « to » après will"]]},
+{k:"quant",t:"Trop, pas assez, quelques",
+ rule:`<p><b>too much</b> + indénombrable / <b>too many</b> + dénombrable = trop de.</p>
+<p><b>not enough</b> = pas assez : enough se place <b>avant un nom</b> (enough water) mais <b>après un adjectif</b> (old enough).</p>
+<p><b>a little</b> + indénombrable = un peu de · <b>a few</b> + dénombrable = quelques. Sans « a », <b>little / few</b> = peu de.</p>
+<div class="ex">There's <em>too much</em> salt. · You eat <em>too many</em> sweets. · You don't drink <em>enough</em> water. · <em>a little</em> milk, <em>a few</em> apples.</div>`,
+ qs:[["There's ___ salt in this soup, I can't eat it!",["too much","too many"],0,"salt est indénombrable"],
+ ["You eat ___ sweets.",["too much","too many"],1,"sweets se compte"],
+ ["Can I have ___ milk in my tea?",["a little","a few"],0,"milk indénombrable → a little"],
+ ["I bought ___ apples for the pie.",["a few","a little"],0,"apples se compte → a few"],
+ ["You don't drink ___ water.",["enough","too"],0,"pas assez → not enough"],
+ ["He isn't ___ to drink alcohol.",["old enough","enough old"],0,"enough après l'adjectif"],
+ ["Very ___ people drink 2 litres of water a day.",["few","little"],0,"people se compte → few"]]},
+{k:"wh",t:"Poser des questions",
+ rule:`<p>Ordre : <b>mot interrogatif + do / does / did + sujet + base verbale</b>. Avec be ou un modal, on inverse simplement (Where is…? Can you…?).</p>
+<div class="scroll"><table><tr><th>Mot</th><th>Sens</th></tr>
+<tr><td>What · Who · Where · When · Why</td><td>quoi · qui · où · quand · pourquoi (réponse : Because…)</td></tr>
+<tr><td>How often</td><td>à quelle fréquence</td></tr>
+<tr><td>How much · How many</td><td>combien (indénombrable, prix) · combien (dénombrable)</td></tr>
+<tr><td>How long</td><td>combien de temps</td></tr></table></div>
+<div class="ex"><em>How often do</em> you go to the gym? · <em>Where did</em> you buy this bread? · <em>How much is</em> it?</div>`,
+ qs:[["___ do you go to the gym? — Twice a week.",["How often","How much"],0,"fréquence"],
+ ["___ is this apple pie? — 5 euros.",["How much","How many"],0,"prix"],
+ ["___ glasses of water do you drink a day?",["How many","How much"],0,"glasses se compte"],
+ ["___ do you have lunch? — At 12.30.",["When","Where"],0,"moment"],
+ ["___ is your favourite dish? — Lasagne.",["What","Who"],0,"chose"],
+ ["___ don't you eat meat? — Because I'm a vegetarian.",["Why","How"],0,"cause → Why / Because"],
+ ["Which question is correct?",["Where you buy your bread?","Where do you buy your bread?"],1,"il faut l'auxiliaire do"],
+ ["Which question is correct?",["What did you eat yesterday?","What did you ate yesterday?"],0,"did + base verbale"]]},
+{k:"usedto",t:"Used to : les habitudes d'avant",
+ rule:`<p><b>used to + base verbale</b> = une habitude du passé qui est finie (« avant, je… »).</p>
+<p>Négation : <b>didn't use to</b> · Question : <b>Did you use to…?</b> (sans d, car did porte le passé).</p>
+<div class="ex">I <em>used to</em> eat a lot of sweets, but now I don't. · She <em>didn't use to</em> like vegetables. · <em>Did</em> you <em>use to</em> drink milk?</div>`,
+ qs:[["I ___ eat a lot of sweets, but now I don't.",["used to","use to"],0,"affirmatif → used to"],
+ ["She ___ like vegetables when she was little.",["didn't use to","didn't used to"],0,"après didn't → use to"],
+ ["___ you use to drink milk when you were a child?",["Did","Were"],0,"question → Did… use to"],
+ ["My grandfather used to ___ every day.",["walk","walked","walking"],0,"used to + base verbale"],
+ ["Which sentence means « Avant, il était gros » ?",["He used to be fat.","He is used to be fat."],0,"used to + base verbale"],
+ ["We used to ___ a lot of junk food. Now we cook.",["eat","ate"],0,"base verbale"]]},
+{k:"if",t:"If… : conditions et conséquences",
+ rule:`<p><b>If + présent, will + base verbale</b> : une condition et sa conséquence probable. Jamais de will juste après if.</p>
+<p>Vérité générale : <b>If + présent, présent</b>. <b>unless</b> = sauf si.</p>
+<div class="ex"><em>If</em> you <em>eat</em> too much sugar, you <em>will put</em> on weight. · <em>If</em> you heat ice, it <em>melts</em>. · You won't stay in shape <em>unless</em> you do some exercise.</div>`,
+ qs:[["If you eat too much sugar, you ___ put on weight.",["will","would to"],0,"if + présent → will"],
+ ["If it ___ tomorrow, we'll have a picnic.",["is sunny","will be sunny"],0,"pas de will après if"],
+ ["If you heat ice, it ___.",["melts","will melts"],0,"vérité générale → présent"],
+ ["You'll be hungry if you ___ breakfast.",["don't have","won't have"],0,"après if, présent"],
+ ["If I ___ to bed late, I'll be tired.",["go","will go"],0,"if + présent"],
+ ["You won't stay in shape ___ you do some exercise.",["unless","if"],0,"unless = sauf si"],
+ ["Which sentence is correct?",["If you will drink coffee, you won't sleep.","If you drink coffee, you won't sleep."],1,"jamais de will après if"]]});
+const GORDER=["simple","much","comp","should","preterit","quant","wh","continu","futur","perfect","usedto","if"];
+GRAMMAR.sort((a,b)=>GORDER.indexOf(a.k)-GORDER.indexOf(b.k));
+GRAMMAR.forEach(g=>g.items=g.qs.map((q,i)=>({id:g.k+"|"+i,q:q[0],opts:q[1],ans:q[2],why:q[3],lesson:g.k})));
+
+/* ---------- Outils ---------- */
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g,"'").replace(/[-_]/g," ").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim().replace(/^(a|an|the|some|to) /,"");}
+function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}}return m[b.length];}
+function grade(input,answers){const n=norm(input);if(!n)return 0;const list=answers.map(norm);if(list.includes(n))return 2;if(list.some(a=>a.length>4&&lev(n,a)<=1))return 1;return 0;}
+/* Indice avant la réponse : 2 = juste du premier coup, 1 = juste après l'indice, 0 = raté */
+const fmt=x=>String(x).replace(".",",");
+const mask=a=>String(a).split(" ").map(w=>w?w[0]+" _".repeat(Math.max(0,w.length-1)):"").join("   ");
+const hintMask=a=>`le mot s'écrit <b class="mask">${esc(mask(a))}</b>.`;
+function hideIn(text,ans){let t=String(text);[].concat(ans).forEach(a=>{if(a&&a.length>1)t=t.split(a).join(mask(a));});return t;}
+const hintHTML=h=>{h=String(h).trim();if(!/[.!?>]$/.test(h))h+=".";return `<p class="fb mid">Pas tout à fait. <b>Indice :</b> ${h} Essaie encore !</p>`;};
+function bindMCQ(zone,ans,hint,fb,done){let tries=0;const bs=[...zone.querySelectorAll(".opt")];
+ bs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+  if(k!==ans&&tries===0){tries=1;b.classList.add("wrong");b.disabled=true;fb.innerHTML=hintHTML(hint);return;}
+  bs.forEach(x=>{x.disabled=true;if(+x.dataset.k===ans)x.classList.add("right");});if(k!==ans)b.classList.add("wrong");
+  done(k===ans?(tries?1:2):0);});}
+function bindType(form,inputs,check,hint,fb,done){let tries=0;
+ form.onsubmit=e=>{e.preventDefault();if(form.dataset.done)return;const g=check();
+  if(!g&&tries===0){tries=1;inputs.forEach(x=>x.classList.add("ko"));fb.innerHTML=hintHTML(typeof hint==="function"?hint():hint);inputs[0].focus();inputs[0].select();return;}
+  form.dataset.done=1;inputs.forEach(x=>{x.classList.remove("ko");x.readOnly=true;});done(g?(tries?1:2):0,g);};}
+const resLine=(r,okTxt,koTxt)=>`<p class="fb ${r===2?"ok":r?"mid":"ko"}">${r===2?okTxt:r?"Bien, avec l'indice ! "+koTxt:"La réponse était : "+koTxt}</p>`;
+const VKEY="ilyan-voice-v1";
+const engVoices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));}catch(e){return [];}};
+function vScore(v){let s=0;const l=v.lang.replace("_","-").toLowerCase();
+ s+=l==="en-gb"?100:l==="en-ie"||l==="en-au"?55:l==="en-us"?50:40;
+ if(/google uk english|daniel|serena|kate|arthur|martha|oliver|libby|sonia|ryan|maisie|thomas|natural|online|neural|premium|enhanced/i.test(v.name))s+=30;
+ if(/compact|eloquence|espeak/i.test(v.name))s-=30;return s;}
+function bestVoice(){const list=engVoices();if(!list.length)return null;let saved=null;try{saved=localStorage.getItem(VKEY);}catch(e){}
+ if(saved){const f=list.find(v=>v.voiceURI===saved);if(f)return f;}return list.slice().sort((a,b)=>vScore(b)-vScore(a))[0];}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,""));const v=bestVoice();u.lang=v?v.lang.replace("_","-"):"en-GB";if(v)u.voice=v;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function fillVoices(){const sel=document.getElementById("voice-sel");if(!sel)return;const list=engVoices().sort((a,b)=>vScore(b)-vScore(a));const cur=bestVoice();
+ if(!list.length){sel.innerHTML=`<option>Aucune voix anglaise trouvée</option>`;sel.disabled=true;document.getElementById("voice-help").hidden=false;return;}
+ sel.disabled=false;document.getElementById("voice-help").hidden=true;
+ sel.innerHTML=list.map(v=>`<option value="${esc(v.voiceURI)}"${cur&&v.voiceURI===cur.voiceURI?" selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("");}
+try{fillVoices();speechSynthesis.addEventListener("voiceschanged",fillVoices);setTimeout(fillVoices,800);setTimeout(fillVoices,2500);}catch(e){}
+document.getElementById("voice-sel")?.addEventListener("change",e=>{try{localStorage.setItem(VKEY,e.target.value);}catch(err){}speak("Hello! Let's learn some English. Strawberries, vegetables, a healthy breakfast.");});
+document.getElementById("voice-test")?.addEventListener("click",()=>speak("Hello Ilyan! A well-balanced meal with fresh vegetables."));
+const canSpeak=typeof speechSynthesis!=="undefined";
+const sayBtn=t=>canSpeak?`<button class="say" data-say="${esc(t)}" aria-label="Écouter">Écouter</button>`:"";
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();speak(b.dataset.say);}});
+const byCat=c=>c==="all"?VOCAB:VOCAB.filter(v=>v.c===c);
+document.querySelectorAll("#fc-cat,#qz-cat,#wr-cat,#pr-cat").forEach(s=>{s.innerHTML=`<option value="all">Tous les thèmes</option>`+CATS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");});
+
+/* ---------- Leitner ---------- */
+const KEY="ilyan-leitner-v1";
+let L={};try{L=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){L={};}
+const box=id=>L[id]||1;
+function setBox(id,b){if(typeof rec==="function")rec("vocab",id,b>box(id));L[id]=Math.max(1,Math.min(5,b));try{localStorage.setItem(KEY,JSON.stringify(L));}catch(e){}drawBoxes();}
+function drawBoxes(){const c=$("#fc-cat").value;const list=byCat(c);const n=[0,0,0,0,0];list.forEach(v=>n[box(v.id)-1]++);
+ const lbl=["à apprendre","vu","presque","bien","appris ✓"];
+ $("#fc-boxes").innerHTML=n.map((k,i)=>`<div class="box${i===4?" full":""}"><b>${k}</b><small>Boîte ${i+1}<br>${lbl[i]}</small></div>`).join("");}
+
+/* ---------- Cartes ---------- */
+let fc={deck:[],i:0,ok:0};
+function fcStart(){const c=$("#fc-cat").value;const list=shuffle(byCat(c)).sort((a,b)=>box(a.id)-box(b.id));fc={deck:list.slice(0,12),i:0,ok:0};fcShow(false);}
+function fcShow(flipped){const z=$("#fc-zone");if(fc.i>=fc.deck.length){if(!fc.logged){fc.logged=1;logAct("cartes",fc.ok,fc.deck.length);}z.innerHTML=`<div class="panel rule"><p class="score">Série terminée : ${fc.ok} / ${fc.deck.length} sus</p><p class="note">Les mots ratés reviendront en premier à la prochaine série.</p><div><button id="fc-again">Nouvelle série</button></div></div>`;$("#fc-again").onclick=fcStart;return;}
+ const v=fc.deck[fc.i];let d=$("#fc-dir").value;if(d==="mix")d=(v.id.length+fc.i)%2?"en":"fr";
+ const front=d==="en"?v.en:v.fr,back=d==="en"?v.fr:v.en;
+ z.innerHTML=`<div class="row spread"><span class="tag">Carte ${fc.i+1} / ${fc.deck.length} · boîte ${box(v.id)}</span>${sayBtn(v.en)}</div>
+ <div class="progressbar"><i style="width:${fc.i/fc.deck.length*100}%"></i></div>
+ <div class="card${flipped?" back":""}" id="fc-card" tabindex="0" role="button" aria-label="Retourner la carte"><div><div class="w">${esc(flipped?back:front)}</div>
+ <div class="hint">${flipped?esc(v.note||(v.alt.length?"aussi : "+v.alt.join(", "):"")):"Touche pour retourner"}</div></div></div>
+ <div class="row" ${flipped?"":"hidden"}><button class="warn" id="fc-no">À revoir</button><button id="fc-yes">Je savais</button></div>`;
+ const flip=()=>{if(!flipped){fcShow(true);if(d==="fr")speak(v.en);}};
+ $("#fc-card").onclick=flip;$("#fc-card").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}};
+ if(flipped){$("#fc-yes").onclick=()=>{setBox(v.id,box(v.id)+1);fc.ok++;fc.i++;fcShow(false);};$("#fc-no").onclick=()=>{setBox(v.id,1);fc.i++;fcShow(false);};}
+ if(d==="en"&&!flipped)speak(v.en);}
+$("#fc-start").onclick=fcStart;$("#fc-cat").onchange=()=>{drawBoxes();fcStart();};$("#fc-dir").onchange=()=>fcShow(false);
+
+/* ---------- Quiz ---------- */
+let qz;
+function qzStart(){const c=$("#qz-cat").value;qz={qs:shuffle(byCat(c)).slice(0,10),i:0,ok:0,miss:[]};qzShow();}
+function qzShow(){const z=$("#qz-zone");if(qz.i>=qz.qs.length){qzEnd();return;}
+ const v=qz.qs[qz.i];const toFr=Math.random()<.5;
+ const pool=shuffle(VOCAB.filter(x=>x.c===v.c&&x.fr!==v.fr&&x.en!==v.en));const others=(pool.length>=3?pool:shuffle(VOCAB.filter(x=>x!==v))).slice(0,3);
+ const opts=shuffle([v,...others]);
+ z.innerHTML=`<div class="row spread"><span class="tag">Question ${qz.i+1} / ${qz.qs.length}</span><span class="score">${fmt(qz.ok)} pt${qz.ok>1?"s":""}</span></div>
+ <div class="progressbar"><i style="width:${qz.i/qz.qs.length*100}%"></i></div>
+ <div class="panel rule"><p class="note">${toFr?"Que veut dire…":"Comment dit-on en anglais…"}</p><div class="row"><p class="q">${esc(toFr?v.en:v.fr)}</p>${toFr?sayBtn(v.en):""}</div>
+ <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(toFr?o.fr:o.en)}</button>`).join("")}</div><div id="qz-fb"></div></div>`;
+ bindMCQ(z,opts.indexOf(v),hintMask(toFr?v.fr:v.en)+(toFr&&v.note?" Aide : "+esc(hideIn(v.note,v.fr)):""),$("#qz-fb"),r=>{
+  if(r===2){qz.ok++;setBox(v.id,box(v.id)+1);}else if(r===1){qz.ok+=.5;rec("vocab",v.id,false);}else{qz.miss.push(v);setBox(v.id,1);}
+  $("#qz-fb").innerHTML=resLine(r,"Bravo !",esc(v.en)+" = "+esc(v.fr))+`${v.note?`<p class="note">${esc(v.note)}</p>`:""}<div style="margin-top:10px"><button id="qz-next">${qz.i+1<qz.qs.length?"Suivante":"Voir le score"}</button></div>`;
+  speak(v.en);$("#qz-next").onclick=()=>{qz.i++;qzShow();};$("#qz-next").focus();});}
+function qzEnd(){logAct("quiz",qz.ok,qz.qs.length);const m=qz.ok>=9?"Excellent !":qz.ok>=7?"Très bien !":qz.ok>=5?"Pas mal, continue.":"Il faut revoir ces mots avec les Cartes.";
+ $("#qz-zone").innerHTML=`<div class="panel rule"><p class="score">${fmt(qz.ok)} / ${qz.qs.length} · ${m}</p>${qz.miss.length?`<div><span class="tag">À revoir</span><ul class="tips">${qz.miss.map(v=>`<li><b>${esc(v.en)}</b> : ${esc(v.fr)}</li>`).join("")}</ul></div>`:""}<div><button id="qz-again">Rejouer</button></div></div>`;$("#qz-again").onclick=qzStart;}
+$("#qz-start").onclick=qzStart;
+
+/* ---------- Écrire ---------- */
+let wr;
+function wrStart(){const c=$("#wr-cat").value;wr={qs:shuffle(byCat(c).filter(v=>v.en.split(" ").length<=4)).slice(0,10),i:0,ok:0,hint:0,miss:[]};wrShow();}
+function wrShow(){const z=$("#wr-zone");if(wr.i>=wr.qs.length){if(!wr.logged){wr.logged=1;logAct("ecrire",wr.ok,wr.qs.length);}z.innerHTML=`<div class="panel rule"><p class="score">${fmt(wr.ok)} / ${wr.qs.length} bien écrits</p>${wr.miss.length?`<ul class="tips">${wr.miss.map(v=>`<li><b>${esc(v.en)}</b> : ${esc(v.fr)}</li>`).join("")}</ul>`:""}<div><button id="wr-again">Nouvelle série</button></div></div>`;$("#wr-again").onclick=wrStart;return;}
+ const v=wr.qs[wr.i];wr.hint=0;const core=v.en.replace(/^(a|an|the) /i,"");
+ z.innerHTML=`<div class="row spread"><span class="tag">Mot ${wr.i+1} / ${wr.qs.length}</span><span class="score">${fmt(wr.ok)} pt${wr.ok>1?"s":""}</span></div>
+ <div class="progressbar"><i style="width:${wr.i/wr.qs.length*100}%"></i></div>
+ <form class="panel rule" id="wr-form"><p class="q">${esc(v.fr)}</p><p class="note" id="wr-hint">${core.split(" ").map(w=>"_".repeat(w.length)).join("  ")} · ${core.replace(/[^a-z]/gi,"").length} lettres</p>
+ <input type="text" id="wr-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse en anglais">
+ <div class="row"><button type="button" class="ghost" id="wr-h">Indice</button><button type="submit" id="wr-go">Valider</button></div><div id="wr-fb"></div></form>`;
+ const inp=$("#wr-in");inp.focus();
+ $("#wr-h").onclick=()=>{wr.hint=Math.min(core.length,wr.hint+1);$("#wr-hint").textContent=core.slice(0,wr.hint)+core.slice(wr.hint).replace(/[a-z]/gi,"_");inp.focus();};
+ const form=$("#wr-form");
+ bindType(form,[inp],()=>grade(inp.value,[v.en,...v.alt]),()=>hintMask(core)+(v.note?" Aide : "+esc(hideIn(v.note,[v.en,...v.alt])):""),$("#wr-fb"),(r,g)=>{$("#wr-h").disabled=true;
+  if(r===2&&g===2){wr.ok++;inp.classList.add("ok");setBox(v.id,box(v.id)+1);$("#wr-fb").innerHTML=`<p class="fb ok">Parfait ! ${esc(v.en)}</p>`;}
+  else if(r===2){wr.ok++;inp.classList.add("ok");$("#wr-fb").innerHTML=`<p class="fb mid">Presque : attention à l'orthographe, on écrit <b>${esc(v.en)}</b></p>`;}
+  else if(r===1){wr.ok+=.5;inp.classList.add("ok");rec("vocab",v.id,false);$("#wr-fb").innerHTML=resLine(1,"",esc(v.en));}
+  else{inp.classList.add("ko");wr.miss.push(v);setBox(v.id,1);$("#wr-fb").innerHTML=resLine(0,"",esc(v.en));}
+  if(v.note)$("#wr-fb").innerHTML+=`<p class="note">${esc(v.note)}</p>`;speak(v.en);
+  $("#wr-go").textContent="Suivant";$("#wr-go").focus();form.onsubmit=e=>{e.preventDefault();wr.i++;wrShow();};});}
+$("#wr-start").onclick=wrStart;
+
+/* ---------- Paires ---------- */
+let pr={t:0,err:0,timer:null,sel:null,left:0};
+function prStart(custom){clearInterval(pr.timer);const c=$("#pr-cat").value;const seen=new Set();const set=(Array.isArray(custom)?custom:shuffle(byCat(c))).filter(v=>{if(seen.has(v.fr)||seen.has(v.en))return false;seen.add(v.fr);seen.add(v.en);return true;}).slice(0,6);
+ pr={t:0,err:0,sel:null,left:set.length,timer:setInterval(()=>{pr.t++;prStat();},1000)};
+ const [L1,R1]=document.querySelectorAll("#pr-zone .col");$("#pr-end").innerHTML="";
+ L1.innerHTML=shuffle(set).map(v=>`<button class="tile" data-s="en" data-id="${esc(v.id)}">${esc(v.en)}</button>`).join("");
+ R1.innerHTML=shuffle(set).map(v=>`<button class="tile" data-s="fr" data-id="${esc(v.id)}">${esc(v.fr)}</button>`).join("");prStat();
+ document.querySelectorAll("#pr-zone .tile").forEach(b=>b.onclick=()=>prPick(b));}
+function prStat(){$("#pr-stat").textContent=`${pr.t} s · ${pr.err} erreur${pr.err>1?"s":""}`;}
+function prPick(b){if(b.classList.contains("done"))return;if(b.dataset.s==="en")speak(b.textContent);
+ if(!pr.sel||pr.sel.dataset.s===b.dataset.s){if(pr.sel)pr.sel.classList.remove("on");pr.sel=b;b.classList.add("on");return;}
+ const a=pr.sel;pr.sel=null;a.classList.remove("on");
+ if(a.dataset.id===b.dataset.id){[a,b].forEach(x=>{x.classList.add("done");x.disabled=true;});if(--pr.left===0){clearInterval(pr.timer);{const np=document.querySelectorAll("#pr-zone .tile").length/2;logAct("paires",np,np+pr.err);}$("#pr-end").innerHTML=`<p class="fb ok">Gagné en ${pr.t} secondes avec ${pr.err} erreur${pr.err>1?"s":""} !</p>`;}}
+ else{pr.err++;prStat();rec("vocab",a.dataset.id,false);[a,b].forEach(x=>{x.classList.remove("shake");void x.offsetWidth;x.classList.add("shake");});}}
+$("#pr-start").onclick=()=>prStart();$("#pr-cat").onchange=prStart;
+
+/* ---------- Phrases à trous ---------- */
+let trSet=[];
+let trLogged=false,trPass=0,trFirst=[];
+function trNew(){trLogged=false;trPass=0;trFirst=[];$("#tr-check").textContent="Corriger";trSet=shuffle(GAPS).slice(0,10);$("#tr-res").innerHTML="";
+ $("#tr-zone").innerHTML=trSet.map((g,i)=>{const [a,b]=g[0].split("___");return `<div class="gap"><div class="s">${i+1}. ${esc(a)}<input type="text" id="tr-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Mot manquant ${i+1}">${esc(b)}</div><div class="ans" id="tr-a${i}"></div></div>`;}).join("");
+ const intrus=shuffle(GAPS.filter(g=>!trSet.includes(g))).slice(0,5);
+ $("#tr-bankzone").innerHTML=shuffle([...trSet.map(g=>[g[2],0]),...intrus.map(g=>[g[2],1])]).map(([w,x])=>`<button type="button" class="bw" data-x="${x}">${esc(w)}</button>`).join("");
+ document.querySelectorAll("#tr-bankzone .bw").forEach(b=>b.onclick=()=>b.classList.toggle("used"));}
+function trCheck(){if(trPass>=2)return;
+ if(trPass===0){let bad=0;trSet.forEach((g,i)=>{const inp=$("#tr-"+i);const r=grade(inp.value,g[1].split("|"));trFirst[i]=r>0;inp.classList.remove("ok","ko");
+   if(r){inp.classList.add("ok");inp.readOnly=true;$("#tr-a"+i).textContent=r===1?"Presque : "+g[1].split("|")[0]:"";}
+   else{bad++;inp.classList.add("ko");const a=$("#tr-a"+i);a.className="ans hint";a.textContent="Indice : "+mask(g[1].split("|")[0])+" ("+g[2]+")";}});
+  if(bad){trPass=1;$("#tr-check").textContent="Corriger à nouveau";$("#tr-res").innerHTML=`<p class="fb mid">${bad} réponse${bad>1?"s":""} à revoir. Regarde les indices et essaie encore, puis touche « Corriger à nouveau ».</p>`;const f=trSet.findIndex((g,i)=>!trFirst[i]);$("#tr-"+f).focus();return;}}
+ trPass=2;let ok=0;trSet.forEach((g,i)=>{const inp=$("#tr-"+i);const a=$("#tr-a"+i);if(trFirst[i]){ok++;return;}
+  const r=grade(inp.value,g[1].split("|"));inp.classList.remove("ok","ko");inp.readOnly=true;a.className="ans";
+  if(r){ok+=.5;inp.classList.add("ok");a.className="ans okhint";a.textContent="Bien, avec l'indice : "+g[1].split("|")[0];}else{inp.classList.add("ko");a.textContent="Réponse : "+g[1].split("|")[0]+" ("+g[2]+")";}});
+ document.querySelectorAll("#tr-bankzone .bw").forEach(b=>{if(b.dataset.x==="1")b.classList.add("intrus");});
+ if(!trLogged){trLogged=true;logAct("trous",ok,trSet.length);}
+ $("#tr-check").textContent="Corrigé";$("#tr-res").innerHTML=`<p class="fb ${ok>=8?"ok":ok>=5?"mid":"ko"}">${fmt(ok)} / ${trSet.length}</p>`;}
+$("#tr-new").onclick=trNew;$("#tr-check").onclick=trCheck;
+
+/* ---------- Boîtes partagées (verbes, grammaire) ---------- */
+function load(key,def){try{const o=JSON.parse(localStorage.getItem(key)||"null");return o?Object.assign(def,o):def;}catch(e){return def;}}
+function persist(key,obj){try{localStorage.setItem(key,JSON.stringify(obj));}catch(e){}}
+const BOXLBL=["à apprendre","vu","presque","bien","appris ✓"];
+const boxesHTML=n=>`<div class="boxes">${n.map((k,i)=>`<div class="box${i===4?" full":""}"><b>${k}</b><small>Boîte ${i+1}<br>${BOXLBL[i]}</small></div>`).join("")}</div>`;
+const today=()=>{const d=new Date();return d.getDate()+"/"+(d.getMonth()+1);};
+function histHTML(h){if(!h.length)return `<p class="note">Pas encore de séance : les scores des 10 dernières séances s'afficheront ici.</p>`;
+ return `<div><span class="tag">Dernières séances</span><div class="hist">${h.slice(-10).map(s=>{const p=Math.round(s.s/s.n*100);return `<div class="bar" title="${s.d} : ${s.s}/${s.n}"><i style="height:${Math.max(3,p*0.75)}%"></i><small>${s.s}/${s.n}</small><small>${esc(s.d)}</small></div>`;}).join("")}</div></div>`;}
+const fbClass=(ok,n)=>ok>=n*0.8?"ok":ok>=n*0.5?"mid":"ko";
+
+/* ---------- Grammaire ---------- */
+const GS=load("ilyan-gram-v1",{box:{},hist:[]});
+const gbox=id=>GS.box[id]||1;
+const started=g=>g.items.some(it=>GS.box[it.id]);
+const mastery=g=>g.items.filter(it=>(GS.box[it.id]||0)>=3).length/g.items.length;
+function gStatus(g){if(!started(g))return `<span class="status">pas commencée</span>`;const m=mastery(g);return m>=0.8?`<span class="status done">maîtrisée</span>`:`<span class="status go">en cours</span>`;}
+function gMeter(g){const m=Math.round(mastery(g)*100);return `<span class="meter"><span class="progressbar"><i style="width:${m}%"></i></span>${m} %</span>`;}
+function grDash(){const st=GRAMMAR.filter(started);const n=[0,0,0,0,0];st.forEach(g=>g.items.forEach(it=>n[gbox(it.id)-1]++));
+ const mast=GRAMMAR.filter(g=>started(g)&&mastery(g)>=0.8).length;
+ const next=GRAMMAR.find(g=>!started(g));const weak=st.filter(g=>mastery(g)<0.6).sort((a,b)=>mastery(a)-mastery(b))[0];
+ const adv=weak?`Leçon à consolider : <b>${esc(weak.t)}</b>.`:next?`Prochaine leçon conseillée : <b>${esc(next.t)}</b>.`:"Toutes les leçons sont commencées. Continue la révision du jour.";
+ $("#gr-dash").innerHTML=`<div class="stats"><span><b>${st.length}</b> / ${GRAMMAR.length} leçons commencées</span><span><b>${mast}</b> maîtrisées</span></div>
+ ${st.length?boxesHTML(n):""}<p>${adv}</p>${histHTML(GS.hist)}
+ <div class="row"><button id="gr-rev" ${st.length?"":"disabled"}>Révision du jour (10 questions)</button>${st.length?"":`<span class="note">Commence par ouvrir une leçon ci-dessous.</span>`}</div>`;
+ $("#gr-rev").onclick=grReview;
+ GRAMMAR.forEach(g=>{const el=$("#gs-"+g.k);if(el)el.innerHTML=gStatus(g)+gMeter(g);});}
+function gAnswer(it,good){const r=good===true?2:good===false?0:good;rec("gram",it.id,r===2);if(r===1)GS.box[it.id]=GS.box[it.id]||1;else GS.box[it.id]=r===2?Math.min(5,(GS.box[it.id]||1)+1):1;persist("ilyan-gram-v1",GS);}
+function gDone(ok,n){GS.hist.push({d:today(),s:ok,n});GS.hist=GS.hist.slice(-30);persist("ilyan-gram-v1",GS);logAct("grammaire",ok,n);grDash();}
+function mcq(container,items,opt){opt=opt||{};let i=0,ok=0;const list=items;const miss=[];
+ const show=()=>{if(i>=list.length){opt.done&&opt.done(ok,list.length);
+   container.innerHTML=`<p class="fb ${fbClass(ok,list.length)}">${fmt(ok)} / ${list.length}</p>${miss.length?`<div><span class="tag">À retenir</span><ul class="tips">${miss.map(m=>`<li>${esc(m.q)} → <b>${esc(m.opts[m.ans])}</b> (${esc(m.why)})</li>`).join("")}</ul></div>`:""}<div><button class="ghost small">${opt.again||"Recommencer"}</button></div>`;
+   container.querySelector("button").onclick=()=>opt.restart?opt.restart():mcq(container,shuffle(items),opt);return;}
+  const it=list[i];const L=opt.showLesson?GRAMMAR.find(g=>g.k===it.lesson):null;
+  container.innerHTML=`<div class="row spread"><span class="tag">Question ${i+1} / ${list.length}${L?" · "+esc(L.t):""}</span><span class="tag">boîte ${gbox(it.id)}</span></div><div class="progressbar"><i style="width:${i/list.length*100}%"></i></div><p class="q" style="font-size:19px">${esc(it.q)}</p><div class="opts">${it.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="gfb"></div>`;
+  bindMCQ(container,it.ans,esc(hideIn(it.why,it.opts[it.ans])),container.querySelector(".gfb"),r=>{
+   if(r===2)ok++;else if(r===1)ok+=.5;else miss.push(it);gAnswer(it,r);
+   container.querySelector(".gfb").innerHTML=`<p class="fb ${r===2?"ok":r?"mid":"ko"}">${r===2?"Oui":r?"Bien, avec l'indice":"Non, c'est « "+esc(it.opts[it.ans])+" »"} : ${esc(it.why)}</p><div style="margin-top:8px"><button class="small">${i+1<list.length?"Suivante":"Voir le score"}</button></div>`;
+   const nb=container.querySelector(".gfb button");nb.onclick=()=>{i++;show();};nb.focus();});};show();}
+function grReview(){const pool=shuffle(GRAMMAR.filter(started).flatMap(g=>g.items)).sort((a,b)=>gbox(a.id)-gbox(b.id)).slice(0,10);
+ const z=$("#gr-review");z.innerHTML=`<div class="panel rule"><h3>Révision du jour</h3><div class="rule" id="gr-rq"></div></div>`;
+ mcq($("#gr-rq"),shuffle(pool),{showLesson:true,done:gDone,again:"Nouvelle révision",restart:grReview});z.scrollIntoView({block:"start",behavior:"smooth"});}
+$("#gr-zone").innerHTML=GRAMMAR.map((g,i)=>`<details class="lesson"><summary><h3>${i+1}. ${g.t}</h3><span class="row" id="gs-${g.k}"></span></summary><div class="inner rule">${g.rule}<div class="panel rule"><span class="tag">Entraînement (${g.items.length} questions)</span><div class="rule" id="gq-${g.k}"></div></div></div></details>`).join("");
+GRAMMAR.forEach(g=>mcq($("#gq-"+g.k),shuffle(g.items),{done:gDone}));
+
+/* ---------- Verbes ---------- */
+const VS=load("ilyan-verbs-v1",{box:{},unlocked:8,hist:[],fresh:[]});
+const vbox=b=>VS.box[b]||1;
+const unlocked=()=>VERBS.slice(0,VS.unlocked);
+const reg=b=>/e$/.test(b)?b+"d":/[^aeiou]y$/.test(b)?b.slice(0,-1)+"ied":b+"ed";
+function vbDash(msg){const u=unlocked();const n=[0,0,0,0,0];u.forEach(v=>n[vbox(v.b)-1]++);
+ const m=u.filter(v=>vbox(v.b)===5).length;const need=Math.max(0,Math.ceil(u.length*0.75)-u.filter(v=>vbox(v.b)>=3).length);
+ $("#vb-dash").innerHTML=`<div class="stats"><span><b>${u.length}</b> / ${VERBS.length} verbes débloqués</span><span><b>${m}</b> appris (boîte 5)</span></div>
+ <div class="progressbar" title="verbes appris"><i style="width:${m/VERBS.length*100}%"></i></div>
+ ${boxesHTML(n)}
+ <div class="chips">${u.map(v=>`<span class="chip b${vbox(v.b)}${VS.fresh.includes(v.b)?" new":""}" title="boîte ${vbox(v.b)}">${esc(v.b)}</span>`).join("")}</div>
+ ${msg?`<p class="fb ok">${msg}</p>`:""}
+ <p class="note">${VS.unlocked>=VERBS.length?"Tous les verbes sont débloqués. Objectif : les 48 en boîte 5 !":need?`Encore <b>${need}</b> verbe${need>1?"s":""} à faire monter en boîte 3 pour débloquer 4 nouveaux verbes.`:"Prochaine séance réussie : 4 nouveaux verbes !"}</p>
+ ${histHTML(VS.hist)}
+ <div><button id="vb-go">Séance de 10 questions</button></div>`;
+ $("#vb-go").onclick=vsStart;}
+function sPart(s,def){const [t,a]=s.split("|");return [t,a||def];}
+function vOpts(v,correct){const c=new Set([...v.p.split(" / "),v.ppMain,v.b,reg(v.b),v.b+"s"]);c.delete(correct);return shuffle([correct,...shuffle([...c]).slice(0,3)]);}
+function makeVQ(v){const bx=vbox(v.b);const types=bx<=2?["mP","mPP","mD","mP"]:["mPP","mD","tP","tPP","forms","forms"];const t=types[Math.random()*types.length|0];
+ if(t==="mP"||t==="tP"){const [s,a]=sPart(v.sP,v.p.split(" / ")[0]);return {v,t,s,ans:[a],hint:"prétérit"};}
+ if(t==="mPP"||t==="tPP"){const [s,a]=sPart(v.sPP,v.ppMain);return {v,t,s,ans:v.b==="get"?[a,"gotten"]:[a],hint:"participe passé"};}
+ if(t==="mD"){const [s,a]=sPart(v.sD,v.b);return {v,t,s,ans:[a],hint:a===v.b?"base verbale":"prétérit"};}
+ return {v,t:"forms"};}
+let vs;
+function vsStart(){VS.fresh=[];const u=shuffle(unlocked()).sort((a,b)=>vbox(a.b)-vbox(b.b));let picks=u.slice(0,10);while(picks.length<10)picks.push(u[Math.random()*u.length|0]);
+ vs={qs:shuffle(picks).map(makeVQ),i:0,ok:0,miss:[]};vsShow();$("#vb-session").scrollIntoView({block:"start",behavior:"smooth"});}
+function vAnswer(q,good){const r=good===true?2:good===false?0:good;rec("verb",q.v.b,r===2,VCAT[q.t]);if(r===2){vs.ok++;VS.box[q.v.b]=Math.min(5,vbox(q.v.b)+1);}else if(r===1){vs.ok+=.5;VS.box[q.v.b]=vbox(q.v.b);}else{vs.miss.push(q.v);VS.box[q.v.b]=1;}persist("ilyan-verbs-v1",VS);}
+function vsShow(){const z=$("#vb-session");if(vs.i>=vs.qs.length){vsEnd();return;}
+ const q=vs.qs[vs.i],v=q.v;
+ const head=`<div class="row spread"><span class="tag">Question ${vs.i+1} / ${vs.qs.length} · ${esc(v.b)} (${esc(v.fr)}) · boîte ${vbox(v.b)}</span><span class="score">${fmt(vs.ok)} pt${vs.ok>1?"s":""}</span></div><div class="progressbar"><i style="width:${vs.i/vs.qs.length*100}%"></i></div>`;
+ const next=(btn)=>{btn.textContent=vs.i+1<vs.qs.length?"Suivante":"Voir le bilan";btn.onclick=()=>{vs.i++;vsShow();};btn.focus();};
+ const say=()=>speak(v.b+", "+v.p.replace(" / ",", ")+", "+v.ppMain);
+ if(q.t[0]==="m"){const opts=vOpts(v,q.ans[0]);const [a,b]=q.s.split("___");
+  z.innerHTML=`<div class="panel rule">${head}<p class="note">Choisis la bonne forme du verbe.</p><p class="sentence">${esc(a)}<span class="blank">…</span>${esc(b)}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="vs-fb"></div></div>`;
+  const why=q.t==="mD"&&q.hint==="base verbale"?"après did / didn't, on garde la base verbale":q.t==="mPP"?"après have / has, on met le participe passé":"action terminée dans le passé → prétérit";
+  bindMCQ(z,opts.indexOf(q.ans[0]),esc(why)+".",$("#vs-fb"),r=>{vAnswer(q,r);
+   z.querySelector(".blank").textContent=q.ans[0];
+   $("#vs-fb").innerHTML=`<p class="fb ${r===2?"ok":r?"mid":"ko"}">${r===2?"Bravo !":r?"Bien, avec l'indice !":"Non, c'est « "+esc(q.ans[0])+" »."} ${esc(why)}. ${esc(v.b)} · ${esc(v.p)} · ${esc(v.pp)}</p><div style="margin-top:8px"><button>Suivante</button></div>`;say();next($("#vs-fb button"));});
+  return;}
+ if(q.t==="forms"){z.innerHTML=`<form class="panel rule" id="vs-form">${head}<p class="sentence">${esc(v.b)} <span class="note" style="font-family:var(--body);font-weight:400">(${esc(v.fr)})</span></p>
+  <div class="vq"><label class="rule" style="gap:4px"><span class="tag">Prétérit</span><input type="text" id="vs-p" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="rule" style="gap:4px"><span class="tag">Participe passé</span><input type="text" id="vs-pp" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
+  <div><button type="submit" id="vs-btn">Valider</button></div><div id="vs-fb"></div></form>`;
+  $("#vs-p").focus();const p=$("#vs-p"),pp=$("#vs-pp");
+  const okP=()=>grade(p.value,v.p.split(" / "))===2,okPP=()=>grade(pp.value,v.b==="get"?[v.ppMain,"gotten"]:[v.ppMain])===2;
+  bindType($("#vs-form"),[p,pp],()=>okP()&&okPP()?2:0,()=>{const h=[];if(okP())p.classList.add("ok");else h.push("prétérit : "+mask(v.p.split(" / ")[0]));if(okPP())pp.classList.add("ok");else h.push("participe passé : "+mask(v.ppMain));return `<b class="mask">${esc(h.join(" · "))}</b>.`;},$("#vs-fb"),r=>{
+   p.classList.remove("ok","ko");pp.classList.remove("ok","ko");p.classList.add(okP()?"ok":"ko");pp.classList.add(okPP()?"ok":"ko");vAnswer(q,r);
+   $("#vs-fb").innerHTML=`<p class="fb ${r===2?"ok":r?"mid":"ko"}">${r===1?"Bien, avec l'indice ! ":""}${esc(v.b)} · ${esc(v.p)} · ${esc(v.pp)}</p>`;say();
+   const btn=$("#vs-btn");btn.type="button";next(btn);});return;}
+ const [a,b]=q.s.split("___");
+ z.innerHTML=`<form class="panel rule" id="vs-form">${head}<p class="note">Écris le verbe <b>${esc(v.b)}</b> à la bonne forme.</p><p class="sentence">${esc(a)}<input type="text" id="vs-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="verbe">${esc(b)}</p><div><button type="submit" id="vs-btn">Valider</button></div><div id="vs-fb"></div></form>`;
+ const inp=$("#vs-in");inp.focus();
+ bindType($("#vs-form"),[inp],()=>grade(inp.value,q.ans)===2?2:0,"il faut le "+esc(q.hint)+" de « "+esc(v.b)+" » : "+hintMask(q.ans[0]),$("#vs-fb"),r=>{inp.classList.add(r?"ok":"ko");vAnswer(q,r);
+  $("#vs-fb").innerHTML=`<p class="fb ${r===2?"ok":r?"mid":"ko"}">${r===2?"Bravo !":r?"Bien, avec l'indice !":"La réponse était : "+esc(q.ans[0])+"."} (${esc(q.hint)}) · ${esc(v.b)} · ${esc(v.p)} · ${esc(v.pp)}</p>`;say();
+  const btn=$("#vs-btn");btn.type="button";next(btn);});}
+function vsEnd(){VS.hist.push({d:today(),s:vs.ok,n:vs.qs.length});VS.hist=VS.hist.slice(-30);
+ const u=unlocked();let msg="";
+ if(VS.unlocked<VERBS.length&&u.filter(v=>vbox(v.b)>=3).length>=u.length*0.75){const old=VS.unlocked;VS.unlocked=Math.min(VERBS.length,old+4);VS.fresh=VERBS.slice(old,VS.unlocked).map(v=>v.b);msg="Nouveaux verbes débloqués : "+VS.fresh.join(", ")+" !";}
+ persist("ilyan-verbs-v1",VS);
+ const miss=[...new Set(vs.miss)];
+ $("#vb-session").innerHTML=`<div class="panel rule"><p class="score">${fmt(vs.ok)} / ${vs.qs.length} · ${vs.ok>=9?"Excellent !":vs.ok>=7?"Très bien !":vs.ok>=5?"Pas mal, continue.":"On recommence demain, ça va venir."}</p>${miss.length?`<div><span class="tag">À revoir (retour en boîte 1)</span><ul class="tips">${miss.map(v=>`<li><b>${esc(v.b)}</b> · ${esc(v.p)} · ${esc(v.pp)} : ${esc(v.fr)}</li>`).join("")}</ul></div>`:""}</div>`;
+ logAct("verbes",vs.ok,vs.qs.length);vbDash(msg);vbTable();}
+let hideCol=-1;
+function vbTable(){$("#vb-table").innerHTML=VERBS.map((v,i)=>{const cells=[v.b,v.p,v.pp,v.fr];const open=i<VS.unlocked;
+ return `<tr>${cells.map((c,k)=>`<td class="${k===hideCol?"hid":""}">${esc(c)}</td>`).join("")}<td>${open?`<span class="chip b${vbox(v.b)}">${vbox(v.b)}</span>`:`<span class="chip lock">bientôt</span>`}</td><td>${sayBtn(v.b+", "+v.p.replace(" / ",", ")+", "+v.ppMain)}</td></tr>`;}).join("");
+ document.querySelectorAll("#vb-table td.hid").forEach(td=>td.onclick=()=>td.classList.toggle("peek"));
+ document.querySelectorAll("[data-hide]").forEach(b=>b.classList.toggle("ghost",+b.dataset.hide!==hideCol||hideCol===-1));}
+document.querySelectorAll("[data-hide]").forEach(b=>b.onclick=()=>{hideCol=+b.dataset.hide;vbTable();});
+
+/* ---------- Suivi du travail (calendrier) ---------- */
+const AS=load("ilyan-activity-v1",{days:{}});
+const KINDS={cartes:"Cartes",quiz:"Quiz",ecrire:"Écrire",paires:"Paires",trous:"Phrases à trous",grammaire:"Grammaire",verbes:"Verbes",faibles:"Points faibles"};
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function snapshot(){const u=unlocked();return {known:VOCAB.filter(v=>box(v.id)>=3).length,learned:VOCAB.filter(v=>box(v.id)===5).length,verbs:u.filter(v=>vbox(v.b)>=3).length,vUnl:u.length,lessons:GRAMMAR.filter(g=>started(g)&&mastery(g)>=0.8).length,lStart:GRAMMAR.filter(started).length};}
+function logAct(kind,ok,n){try{const k=dkey(new Date());const d=AS.days[k]||(AS.days[k]={quiz:0,ok:0,n:0,by:{}});d.quiz++;d.ok+=ok;d.n+=n;d.by[kind]=(d.by[kind]||0)+1;Object.assign(d,snapshot());persist("ilyan-activity-v1",AS);drawCal();}catch(e){}}
+const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+function level(d){if(!d)return 0;if($("#cal-mode").value==="known"){const r=d.known/VOCAB.length;return d.known===0?1:r<.25?1:r<.5?2:r<.75?3:4;}const q=d.quiz;return q>=6?4:q>=4?3:q>=2?2:1;}
+function prevDay(k){const ks=Object.keys(AS.days).filter(x=>x<k).sort();return ks.length?AS.days[ks[ks.length-1]]:null;}
+function tipHTML(date,d){const k=dkey(date);const title=`${JOURS[date.getDay()]} ${date.getDate()} ${MOIS[date.getMonth()]} ${date.getFullYear()}`;
+ if(!d)return `<b>${title}</b><br><span class="muted">Pas d'entraînement ce jour-là.</span>`;
+ const p=prevDay(k);const dk=p?d.known-p.known:d.known;const pct=d.n?Math.round(d.ok/d.n*100):0;
+ return `<b>${title}</b><br>${d.quiz} quiz réalisé${d.quiz>1?"s":""} · ${pct} % de bonnes réponses<br><span class="muted">${Object.entries(d.by).map(([a,n])=>KINDS[a]+" "+n).join(" · ")}</span><br>
+ Mots connus : <b>${d.known}</b> / ${VOCAB.length} ${dk>0?`(+${dk})`:""}<br>Mots appris (boîte 5) : ${d.learned}<br>Verbes connus : ${d.verbs} / ${d.vUnl} débloqués<br>Leçons maîtrisées : ${d.lessons} (${d.lStart} commencées)`;}
+function drawCal(){const wrap=$("#cal");if(!wrap)return;
+ const now=new Date();now.setHours(0,0,0,0);const W=Math.max(12,Math.min(53,Math.floor(((wrap.clientWidth||360)-26)/18)));
+ const start=new Date(now);const dow=(now.getDay()+6)%7;start.setDate(now.getDate()-dow-(W-1)*7);
+ let h=`<div class="cal" style="grid-template-columns:22px repeat(${W},15px);grid-template-rows:15px repeat(7,15px)">`;
+ ["L","","M","","V","","D"].forEach((l,i)=>h+=`<span class="dl" style="grid-column:1;grid-row:${i+2}">${l}</span>`);
+ let lastM=-1;const cells=[];
+ for(let w=0;w<W;w++){for(let r=0;r<7;r++){const d=new Date(start);d.setDate(start.getDate()+w*7+r);
+  if(r===0&&d.getMonth()!==lastM){lastM=d.getMonth();if(w<W-1)h+=`<span class="ml" style="grid-column:${w+2} / span 3;grid-row:1">${MOIS[lastM]}</span>`;}
+  const k=dkey(d),rec=AS.days[k],fut=d>now;cells.push(d);
+  h+=`<button class="c l${fut?0:level(rec)}${fut?" fut":""}${+d===+now?" today":""}" style="grid-column:${w+2};grid-row:${r+2}" data-i="${cells.length-1}" aria-label="${k}" ${fut?'tabindex="-1"':""}></button>`;}}
+ h+=`</div>`;wrap.innerHTML=h;
+ const host=wrap.parentElement;let tip=host.querySelector(".cal-tip");if(!tip){tip=document.createElement("div");tip.className="cal-tip";tip.hidden=true;host.appendChild(tip);}
+ const show=b=>{const d=cells[+b.dataset.i];tip.innerHTML=tipHTML(d,AS.days[dkey(d)]);tip.hidden=false;
+  const hr=host.getBoundingClientRect(),br=b.getBoundingClientRect();const x=Math.min(Math.max(8,br.left-hr.left-110),hr.width-238);tip.style.left=x+"px";tip.style.top=(br.bottom-hr.top+6)+"px";};
+ wrap.querySelectorAll(".c:not(.fut)").forEach(b=>{b.onmouseenter=()=>show(b);b.onfocus=()=>show(b);b.onclick=e=>{e.stopPropagation();show(b);};b.onmouseleave=b.onblur=()=>tip.hidden=true;});
+ // stats
+ const keys=Object.keys(AS.days).sort();let streak=0;const c=new Date(now);if(!AS.days[dkey(c)])c.setDate(c.getDate()-1);while(AS.days[dkey(c)]){streak++;c.setDate(c.getDate()-1);}
+ const total=keys.reduce((s,k)=>s+AS.days[k].quiz,0);const snap=snapshot();
+ const wk=new Date(now);wk.setDate(wk.getDate()-7);const before=keys.filter(k=>k<=dkey(wk)).pop();const gain=snap.known-(before?AS.days[before].known:0);
+ $("#cal-stats").innerHTML=`<span><b>${streak}</b> jour${streak>1?"s":""} d'affilée</span><span><b>${keys.length}</b> jour${keys.length>1?"s":""} actif${keys.length>1?"s":""}</span><span><b>${total}</b> quiz au total</span><span><b>${snap.known}</b> / ${VOCAB.length} mots connus${keys.length&&gain>0?` (+${gain} en 7 jours)`:""}</span>`;}
+document.addEventListener("click",e=>{const t=document.querySelector(".cal-tip");if(t&&!e.target.closest(".cal .c"))t.hidden=true;});
+$("#cal-mode").onchange=drawCal;
+let calRz;window.addEventListener("resize",()=>{clearTimeout(calRz);calRz=setTimeout(drawCal,200);});
+
+/* ---------- Points faibles ---------- */
+const WK=load("ilyan-weak-v1",{vocab:{},verb:{},gram:{}});
+function rec(type,id,good,cat){try{const r=WK[type][id]||(WK[type][id]={e:0,o:0});good?r.o++:r.e++;r.t=Date.now();
+ if(!good){cat=cat||(type==="vocab"?"v:"+String(id).split("|")[0]:type==="gram"?"g:"+String(id).split("|")[0]:"verb:pret");WK.cat=WK.cat||{};WK.cat[cat]=(WK.cat[cat]||0)+1;}
+ persist("ilyan-weak-v1",WK);}catch(e){}}
+const VCAT={mP:"verb:pret",tP:"verb:pret",mPP:"verb:pp",tPP:"verb:pp",mD:"verb:did",forms:"verb:forms"};
+function catLabel(k){if(k.startsWith("v:"))return "Vocabulaire · "+((CATS.find(c=>c[0]===k.slice(2))||[])[1]||k);
+ if(k.startsWith("g:")){const g=GRAMMAR.find(g=>g.k===k.slice(2));return "Grammaire · "+(g?g.t:k);}
+ return {"verb:pret":"Verbes · prétérit dans une phrase","verb:pp":"Verbes · participe passé après have / has","verb:did":"Verbes · base verbale après did / didn't","verb:forms":"Verbes · réciter les formes"}[k]||k;}
+/* compétences : 6 thèmes de vocabulaire, les verbes, les 12 leçons */
+function comps(){return [
+ ...CATS.map(([k,l])=>{const list=VOCAB.filter(v=>v.c===k);return {id:"v:"+k,name:"Vocabulaire · "+l,m:list.filter(v=>box(v.id)>=3).length/list.length,st:list.some(v=>L[v.id])};}),
+ (()=>{const u=unlocked();return {id:"verbs",name:"Verbes irréguliers ("+u.length+" débloqués)",m:u.filter(v=>vbox(v.b)>=3).length/u.length,st:u.some(v=>VS.box[v.b])};})(),
+ ...GRAMMAR.map(g=>({id:"g:"+g.k,name:"Grammaire · "+g.t,m:mastery(g),st:started(g)}))];}
+function inComp(x,id){return id==="verbs"?x.kind==="verb":id.startsWith("v:")?x.kind==="vocab"&&x.v.c===id.slice(2):x.kind==="gram"&&x.it.lesson===id.slice(2);}
+function stLab(c){if(!c.st)return ["","Pas commencé"];const m=c.m;return m>=.85?["ok","Maîtrisé"]:m>=.6?["","Presque"]:m>=.3?["warn","En cours"]:["ko","À travailler"];}
+const errs=(type,id,fallback)=>{const r=WK[type][id];return r?r.e:(fallback?1:0);};
+function weakLists(){
+ const vocab=VOCAB.filter(v=>L[v.id]&&box(v.id)<=2&&errs("vocab",v.id,L[v.id]===1)>0).map(v=>({kind:"vocab",v,e:errs("vocab",v.id,true),bx:box(v.id)}));
+ const verbs=unlocked().filter(v=>VS.box[v.b]&&vbox(v.b)<=2&&errs("verb",v.b,VS.box[v.b]===1)>0).map(v=>({kind:"verb",v,e:errs("verb",v.b,true),bx:vbox(v.b)}));
+ const gram=GRAMMAR.flatMap(g=>g.items).filter(it=>GS.box[it.id]&&gbox(it.id)<=2&&errs("gram",it.id,GS.box[it.id]===1)>0).map(it=>({kind:"gram",it,e:errs("gram",it.id,true),bx:gbox(it.id)}));
+ const rank=(a,b)=>b.e-a.e||a.bx-b.bx||Math.random()-.5;
+ return {vocab:vocab.sort(rank),verbs:verbs.sort(rank),gram:gram.sort(rank)};}
+function wkDash(){if(!$("#wk-dash"))return;const w=weakLists();const total=w.vocab.length+w.verbs.length+w.gram.length;const all=[...w.vocab,...w.verbs,...w.gram];
+ const chips=(arr,label)=>arr.length?`<div class="rule" style="gap:6px"><span class="tag">${label} · ${arr.length}</span><div class="chips">${arr.slice(0,18).map(x=>`<span class="chip b${x.bx}" title="${x.e} erreur${x.e>1?"s":""}">${esc(x.kind==="vocab"?x.v.en:x.kind==="verb"?x.v.b:x.it.q.slice(0,38)+(x.it.q.length>38?"…":""))}${x.e>1?` ×${x.e}`:""}</span>`).join("")}${arr.length>18?`<span class="chip lock">+${arr.length-18}</span>`:""}</div></div>`:"";
+ $("#wk-go").disabled=!total;
+ $("#wk-dash").innerHTML=!total?`<p class="note">Aucun point faible pour l'instant. Fais quelques Cartes, Quiz, séances de verbes ou leçons de grammaire : chaque erreur apparaîtra ici.</p>`:
+ `<div class="stats"><span><b>${total}</b> point${total>1?"s":""} faible${total>1?"s":""}</span><span><b>${w.vocab.length}</b> mot${w.vocab.length>1?"s":""}</span><span><b>${w.verbs.length}</b> verbe${w.verbs.length>1?"s":""}</span><span><b>${w.gram.length}</b> question${w.gram.length>1?"s":""} de grammaire</span></div>
+ ${chips(w.vocab,"Mots")}${chips(w.verbs,"Verbes irréguliers")}${chips(w.gram,"Grammaire")}
+ <div class="row"><span class="tag">Ou seulement :</span><button class="ghost small" data-wk="vocab" ${w.vocab.length?"":"disabled"}>Mots</button>
+ <button class="ghost small" data-wk="verbs" ${w.verbs.length?"":"disabled"}>Verbes</button>
+ <button class="ghost small" data-wk="gram" ${w.gram.length?"":"disabled"}>Grammaire</button>
+ <button class="ghost small" data-wk="pairs" ${w.vocab.length?"":"disabled"}>Paires avec mes mots difficiles</button></div>`;
+ document.querySelectorAll("#wk-dash [data-wk]").forEach(b=>b.onclick=()=>wkStart(b.dataset.wk));
+ const cl=comps();const row=c=>{const [k,lab]=stLab(c);const n=all.filter(x=>inComp(x,c.id)).length;const pc=Math.round(c.m*100);
+  return `<div class="crow"><div class="cname">${esc(c.name)}<div class="cmeta"><span class="mbar"><i class="st-${k||"mid"}" style="width:${pc}%"></i></span><span class="pc">${pc} %</span><span class="chip ${k}">${lab}</span>${n?`<span class="chip ko">${n} point${n>1?"s":""} faible${n>1?"s":""}</span>`:""}</div></div><button class="ghost small" data-tr="${c.id}">S'entraîner</button></div>`;};
+ const on=cl.filter(c=>c.st),off=cl.filter(c=>!c.st);
+ $("#wk-comp").innerHTML=on.map(row).join("")+(off.length?`<details><summary>${off.length} compétence${off.length>1?"s":""} pas encore commencée${off.length>1?"s":""}</summary><div class="crows">${off.map(row).join("")}</div></details>`:"");
+ $("#wk-comp").querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>wkStart("c:"+b.dataset.tr));
+ const er=Object.entries(WK.cat||{}).sort((a,b)=>b[1]-a[1]).slice(0,8);const mx=er.length?er[0][1]:1;
+ $("#wk-err").innerHTML=er.length?er.map(([k,v],i)=>`<div class="erow"><span>${esc(catLabel(k))}</span><span class="progressbar"><i class="${i===0?"lo":"mid"}" style="width:${v/mx*100}%"></i></span><span class="pc">${v}</span></div>`).join(""):`<p class="note">Pas encore d'erreur enregistrée. Le classement commence avec les prochaines activités.</p>`;}
+function gapFor(v){const words=norm(v.en).split(" ");return GAPS.find(g=>g[1].split("|").some(a=>norm(a).length>2&&words.includes(norm(a))));}
+function wkQuestions(x){const out=[];
+ if(x.kind==="vocab"){const v=x.v;const g=gapFor(v);const types=["mcq","write"].concat(g?["gap"]:[]);
+  shuffle(types).forEach(t=>{
+   if(t==="mcq"){const pool=shuffle(VOCAB.filter(o=>o.c===v.c&&o.fr!==v.fr&&o.en!==v.en)).slice(0,3);const toFr=Math.random()<.5;const opts=shuffle([v,...pool]);
+    out.push({type:"mcq",x,label:toFr?"Que veut dire…":"Comment dit-on en anglais…",q:toFr?v.en:v.fr,opts:opts.map(o=>toFr?o.fr:o.en),ans:opts.indexOf(v),why:v.en+" = "+v.fr+(v.note?" · "+v.note:""),say:v.en});}
+   else if(t==="write")out.push({type:"type",x,label:"Écris en anglais",q:v.fr,answers:[v.en,...v.alt],why:v.en+(v.note?" · "+v.note:""),say:v.en});
+   else{const [a,b]=g[0].split("___");out.push({type:"type",x,label:"Complète la phrase en anglais (indice : "+g[2]+")",parts:[a,b],answers:g[1].split("|"),why:"réponse : "+g[1].split("|")[0],say:g[0].replace("___",g[1].split("|")[0])});}});}
+ else if(x.kind==="verb"){const v=x.v;["m","t"].forEach(k=>{const which=shuffle(["sP","sPP","sD"])[0];const def=which==="sP"?v.p.split(" / ")[0]:which==="sPP"?v.ppMain:v.b;const [s,ans]=sPart(v[which],def);const [a,b]=s.split("___");
+   const why=which==="sPP"?"après have / has → participe passé":which==="sD"&&ans===v.b?"après did / didn't → base verbale":"passé terminé → prétérit";
+   const cat={sP:"verb:pret",sPP:"verb:pp",sD:ans===v.b?"verb:did":"verb:pret"}[which];
+   if(k==="m"){const opts=vOpts(v,ans);out.push({type:"mcq",x,cat,label:"Choisis la bonne forme de « "+v.b+" »",parts:[a,b],opts,ans:opts.indexOf(ans),why:why+" · "+v.b+", "+v.p+", "+v.pp,say:v.b+", "+v.p.replace(" / ",", ")+", "+v.ppMain});}
+   else out.push({type:"type",x,cat,label:"Écris « "+v.b+" » à la bonne forme",parts:[a,b],answers:v.b==="get"&&which==="sPP"?[ans,"gotten"]:[ans],why:why+" · "+v.b+", "+v.p+", "+v.pp,say:v.b+", "+v.p.replace(" / ",", ")+", "+v.ppMain});});}
+ else{const it=x.it;const L1=GRAMMAR.find(g=>g.k===it.lesson);out.push({type:"mcq",x,label:L1.t,q:it.q,opts:it.opts,ans:it.ans,why:it.why});}
+ return out;}
+function wkApply(x,good,q){const r=good===true?2:good===false?0:good;if(r===1){rec(x.kind==="vocab"?"vocab":x.kind==="verb"?"verb":"gram",x.kind==="vocab"?x.v.id:x.kind==="verb"?x.v.b:x.it.id,false,q&&q.cat);return;}good=r===2;
+ if(x.kind==="vocab"){setBox(x.v.id,good?box(x.v.id)+1:1);}
+ else if(x.kind==="verb"){rec("verb",x.v.b,good,q&&q.cat);VS.box[x.v.b]=good?Math.min(5,vbox(x.v.b)+1):1;persist("ilyan-verbs-v1",VS);}
+ else gAnswer(x.it,good);}
+let wk;
+function wkStart(mode){const w=weakLists();
+ if(mode==="pairs"){let list=w.vocab.map(x=>x.v);if(list.length<6)list=list.concat(shuffle(VOCAB.filter(v=>!list.includes(v)&&L[v.id]&&box(v.id)<=2)));if(list.length<6)list=list.concat(shuffle(VOCAB.filter(v=>!list.includes(v))));prStart(list.slice(0,6));location.hash="paires";return;}
+ let pool;if(mode.startsWith("c:")){const id=mode.slice(2);pool=[...w.vocab,...w.verbs,...w.gram].filter(x=>inComp(x,id));
+  if(pool.length<6){const extra=id==="verbs"?shuffle(unlocked()).sort((a,b)=>vbox(a.b)-vbox(b.b)).map(v=>({kind:"verb",v,e:0,bx:vbox(v.b)})):id.startsWith("v:")?shuffle(VOCAB.filter(v=>v.c===id.slice(2))).sort((a,b)=>box(a.id)-box(b.id)).map(v=>({kind:"vocab",v,e:0,bx:box(v.id)})):shuffle(GRAMMAR.find(g=>g.k===id.slice(2)).items).sort((a,b)=>gbox(a.id)-gbox(b.id)).map(it=>({kind:"gram",it,e:0,bx:gbox(it.id)}));
+   const has=new Set(pool.map(x=>x.v||x.it));pool=pool.concat(extra.filter(x=>!has.has(x.v||x.it)&&x.bx<5).slice(0,6-pool.length));}}
+ else pool=mode==="mix"?[...w.vocab,...w.verbs,...w.gram].sort((a,b)=>b.e-a.e||Math.random()-.5):mode==="vocab"?w.vocab:mode==="verbs"?w.verbs:w.gram;
+ if(!pool.length)return;
+ const per=pool.map(x=>shuffle(wkQuestions(x)));let qs=[];
+ for(let round=0;qs.length<12&&round<3;round++){per.forEach(list=>{if(qs.length<12&&list[round])qs.push(list[round]);});}
+ qs=shuffle(qs);const cs=comps().filter(c=>qs.some(q=>inComp(q.x,c.id)));
+ wk={qs,i:0,ok:0,mode,items:new Set(qs.map(q=>q.x)),before:Object.fromEntries(cs.map(c=>[c.id,c.m]))};
+ $("#wk-lead").textContent=(mode.startsWith("c:")?"Objectif : "+cs.map(c=>c.name).join(", ")+". ":"")+qs.length+" questions de tous les types (choix multiples, mots à écrire, phrases à compléter), choisies d'après les erreurs enregistrées.";
+ location.hash="seance";wkShow();}
+function wkShow(){const z=$("#wk-zone");if(wk.i>=wk.qs.length){wkEnd();return;}
+ const q=wk.qs[wk.i];const head=`<div class="row spread"><span class="tag">Question ${wk.i+1} / ${wk.qs.length} · ${q.x.kind==="vocab"?"mot":q.x.kind==="verb"?"verbe":"grammaire"}</span><span class="score">${fmt(wk.ok)} pt${wk.ok>1?"s":""}</span></div><div class="progressbar"><i style="width:${wk.i/wk.qs.length*100}%"></i></div>`;
+ const body=q.parts?`<p class="sentence">${esc(q.parts[0])}${q.type==="type"?`<input type="text" id="wk-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="réponse">`:`<span class="blank">…</span>`}${esc(q.parts[1])}</p>`:`<div class="row"><p class="q">${esc(q.q)}</p>${q.label.startsWith("Que veut")?sayBtn(q.say):""}</div>${q.type==="type"?`<input type="text" id="wk-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="réponse">`:""}`;
+ const finish=r=>{if(r===2)wk.ok++;else if(r===1)wk.ok+=.5;else wk.miss=(wk.miss||[]).concat([q]);wkApply(q.x,r,q);
+  const sol=q.type==="mcq"?q.opts[q.ans]:q.answers[0];
+  $("#wk-fb").innerHTML=`<p class="fb ${r===2?"ok":r?"mid":"ko"}">${r===2?"Bravo !":r?"Bien, avec l'indice !":"Non, c'est « "+esc(sol)+" »."} ${esc(q.why)}</p><div style="margin-top:8px"><button type="button" id="wk-next">${wk.i+1<wk.qs.length?"Suivante":"Voir le bilan"}</button></div>`;
+  if(q.say)speak(q.say);const nb=$("#wk-next");nb.onclick=()=>{wk.i++;wkShow();};nb.focus();};
+ if(q.type==="mcq"){z.innerHTML=`<div class="panel rule">${head}<p class="note">${esc(q.label)}</p>${body}<div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="wk-fb"></div></div>`;
+  bindMCQ(z,q.ans,q.x.kind==="vocab"?hintMask(q.opts[q.ans]):q.x.kind==="verb"?esc(q.why.split(" · ")[0]):esc(hideIn(q.why,q.opts[q.ans])),$("#wk-fb"),r=>{const bl=z.querySelector(".blank");if(bl)bl.textContent=q.opts[q.ans];finish(r);});}
+ else{z.innerHTML=`<form class="panel rule" id="wk-form">${head}<p class="note">${esc(q.label)}</p>${body}<div><button type="submit" id="wk-submit">Valider</button></div><div id="wk-fb"></div></form>`;
+  const inp=$("#wk-in");inp.focus();
+  bindType($("#wk-form"),[inp],()=>grade(inp.value,q.answers),hintMask(q.answers[0]),$("#wk-fb"),r=>{inp.classList.add(r?"ok":"ko");$("#wk-submit").hidden=true;finish(r);});}}
+function wkEnd(){logAct("faibles",wk.ok,wk.qs.length);
+ const fixed=[...wk.items].filter(x=>(x.kind==="vocab"?box(x.v.id):x.kind==="verb"?vbox(x.v.b):gbox(x.it.id))>=3);
+ const name=x=>x.kind==="vocab"?x.v.en:x.kind==="verb"?x.v.b:x.it.q;
+ const now=Object.fromEntries(comps().map(c=>[c.id,c]));
+ $("#wk-zone").innerHTML=`<div class="panel rule"><h3>Séance terminée</h3><p class="score">${fmt(wk.ok)} / ${wk.qs.length} · ${wk.ok>=wk.qs.length*.8?"Excellent !":wk.ok>=wk.qs.length*.5?"Ça progresse.":"On recommence demain, ça va venir."}</p>
+ ${fixed.length?`<p class="fb ok">Points faibles corrigés : ${fixed.map(x=>esc(name(x))).join(", ")}</p>`:""}
+ ${wk.miss&&wk.miss.length?`<div><span class="tag">Encore à retravailler</span><ul class="tips">${[...new Set(wk.miss.map(q=>q.x))].map(x=>`<li>${esc(name(x))}${x.kind==="vocab"?" : "+esc(x.v.fr):x.kind==="verb"?" · "+esc(x.v.p)+" · "+esc(x.v.pp):""}</li>`).join("")}</ul></div>`:""}
+ <div class="scroll"><table class="comp-t">${Object.keys(wk.before).map(id=>`<tr><td>${esc(now[id].name)}</td><td class="pc">${Math.round(wk.before[id]*100)} % → ${Math.round(now[id].m*100)} %</td></tr>`).join("")}</table></div>
+ <div class="row"><button id="wk-again">Nouvelle séance</button><button class="ghost" id="wk-back">Voir le Suivi</button></div></div>`;
+ $("#wk-again").onclick=()=>wkStart(wk.mode);$("#wk-back").onclick=()=>{location.hash="suivi";};}
+
+$("#wk-go").onclick=()=>wkStart("mix");
+/* ---------- Navigation ---------- */
+const VIEWS=["programme","suivi","seance","cartes","quiz","ecrire","paires","trous","grammaire","verbes"];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"programme";
+ document.querySelectorAll("section[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
+ document.querySelectorAll("nav.tabs a").forEach(a=>{const on=a.getAttribute("href")==="#"+v;on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");if(on)a.scrollIntoView({block:"nearest",inline:"nearest"});});
+ if(v==="paires"&&pr.left===0)prStart();if(v==="suivi"){drawCal();wkDash();}if(v==="seance"&&!wk)location.hash="suivi";}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);});
+
+try{$("#nwords").textContent=VOCAB.length;}catch(e){}
+drawBoxes();fcStart();qzStart();wrStart();trNew();grDash();vbDash();vbTable();route();drawCal();
+</script>
+
+</body></html>

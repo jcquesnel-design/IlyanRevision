@@ -1,0 +1,1337 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="../config.js"></script><script src="../sync.js"></script></head><body>
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les équa diff d'Ilyan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* VOICE : carnet de révision, même famille que le labo des ions.
+   IDEA : le cahier à grands carreaux d'Ilyan, encre bleue et marge rouge.
+   PICTURE : la famille de courbes k·e^(rt) + g(t) qu'on manipule.
+   COLOUR and TYPE : encre bleue, marge rouge, surligneur violet ; Sora + Source Sans 3.
+   LAYOUT : onglets collants, une activité à la fois, colonne de 820px. */
+:root{
+  color-scheme:light;
+  --bg:#f3f5fb; --paper:#ffffff; --ink:#171c33; --muted:#565d76; --line:#d6dbeb;
+  --acc:#cf3543; --acc-soft:#fbe2e5; --deep:#2c3c9e; --deep-soft:#e2e6f8; --vio:#7a4cc6; --vio-soft:#ece4fa;
+  --ok:#1f7a5c; --ok-soft:#ddf1e9; --warn:#a86400; --warn-soft:#fbecd3; --ko:#c0392b; --ko-soft:#f9e0dc;
+  --h0:#e2e6f0; --h1:#c4ccf0; --h2:#8e9be0; --h3:#4f5fc4; --h4:#26338c;
+  --display:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10131f; --paper:#181d2e; --ink:#e6e9f4; --muted:#9aa2bd; --line:#2b3249;
+  --acc:#ff7d88; --acc-soft:#3d1d22; --deep:#9cabff; --deep-soft:#1e2647; --vio:#c3a3ff; --vio-soft:#2b2147;
+  --ok:#5fcfa4; --ok-soft:#173329; --warn:#f2b35a; --warn-soft:#3a2c17; --ko:#ff8a7a; --ko-soft:#3d201c;
+  --h0:#222a3d; --h1:#28366d; --h2:#3c4fa8; --h3:#6f82e6; --h4:#b4c0ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10131f; --paper:#181d2e; --ink:#e6e9f4; --muted:#9aa2bd; --line:#2b3249;
+  --acc:#ff7d88; --acc-soft:#3d1d22; --deep:#9cabff; --deep-soft:#1e2647; --vio:#c3a3ff; --vio-soft:#2b2147;
+  --ok:#5fcfa4; --ok-soft:#173329; --warn:#f2b35a; --warn-soft:#3a2c17; --ko:#ff8a7a; --ko-soft:#3d201c;
+  --h0:#222a3d; --h1:#28366d; --h2:#3c4fa8; --h3:#6f82e6; --h4:#b4c0ff; color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;overflow-x:clip}
+img{max-width:100%}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 14px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(26px,5.5vw,38px);font-weight:800;letter-spacing:-.015em}
+h1 span{color:var(--acc)}
+.sub{color:var(--muted);margin:6px 0 0}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;padding:8px 13px;border-radius:8px;font-size:15px}
+nav.tabs a[aria-current="page"]{background:var(--deep);color:var(--paper)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{padding-block:24px 64px}
+section[data-view]{display:grid;gap:18px}
+[hidden]{display:none!important}
+section[data-view]>*,.panel>*{min-width:0}
+h2{font-size:25px;font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.lead{color:var(--muted);max-width:64ch}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spread{justify-content:space-between}
+label.sel{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:15px}
+label.sel{min-width:0;max-width:100%}label.sel select{min-width:0;max-width:100%;flex:1 1 auto}
+select,input[type=text],textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0;max-width:100%}
+textarea{width:100%;min-height:80px;font-family:var(--mono);font-size:13px}
+input.num{width:10em;font-family:var(--mono);font-size:16px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.ko,select.ko{border-color:var(--ko);background:var(--ko-soft)}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:8px;border:2px solid var(--deep);background:var(--deep);color:var(--paper);padding:8px 16px}
+button.ghost{background:transparent;color:var(--deep)}
+button.hot{border-color:var(--acc);background:var(--acc);color:var(--paper)}
+button:disabled{opacity:.45;cursor:default}
+.tag{display:inline-block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-family:var(--display);font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.fb{padding:10px 14px;border-radius:8px;font-weight:600}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.ko{background:var(--ko-soft);color:var(--ko)}
+.fb.mid{background:var(--warn-soft);color:var(--ink)}
+.note{color:var(--muted);font-size:15px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nu{text-transform:none;letter-spacing:0}
+td.v{font-family:var(--mono);font-size:14px;white-space:nowrap}
+.scroll{overflow-x:auto;min-width:0}
+.formula{font-family:var(--body);font-size:16px;background:var(--deep-soft);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:normal}
+ul.tips,ol.tips{margin:0;padding-left:20px;display:grid;gap:6px}
+details.blk{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+details.blk>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.blk>summary::-webkit-details-marker{display:none}
+details.blk>summary::after{content:"+";font-family:var(--mono);font-weight:700;color:var(--acc)}
+details.blk[open]>summary::after{content:"−"}
+details.blk[open]>summary{border-bottom:1px solid var(--line)}
+details.blk .inner{padding:14px 16px;display:grid;gap:12px;min-width:0}
+.ion-c{color:var(--deep);font-weight:700}.ion-a{color:var(--acc);font-weight:700}
+
+/* Programme */
+.weekhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.weekhead .tag{color:var(--acc)}
+.seances{display:grid;gap:8px}
+.seance{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;align-items:start}
+.seance.done{background:var(--ok-soft);border-color:var(--ok)}
+.seance input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok)}
+.seance .code{font-family:var(--mono);font-weight:700;color:var(--acc);font-size:14px;margin-right:6px}
+.seance b{font-family:var(--display)}
+.seance .todo{grid-column:2;font-size:15px}
+.seance .src{grid-column:2;font-size:13px;color:var(--muted)}
+.seance .when{font-size:13px;color:var(--ok);font-weight:700}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.method div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}
+.method b{display:block;font-family:var(--mono);font-size:20px;color:var(--deep)}
+.prio{display:grid;grid-template-columns:2em 1fr;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prio:last-child{border-bottom:0}
+.prio .n{font-family:var(--mono);font-weight:700;color:var(--acc);font-size:18px;grid-row:span 2}
+.prio .where{font-size:13px;color:var(--muted)}
+.prio .par{grid-column:2;font-size:15px;background:var(--ok-soft);border-radius:6px;padding:4px 8px}
+
+/* Cartes */
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.box b{font-family:var(--mono);font-size:20px;display:block}
+.box small{color:var(--muted);font-size:12px;line-height:1.2;display:block}
+.card{min-height:200px;display:grid;place-items:center;text-align:center;cursor:pointer;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:22px;user-select:none}
+.card.back{border-color:var(--deep);background:var(--deep-soft)}
+.card .w{font-family:var(--display);font-size:clamp(19px,4vw,25px);font-weight:700;overflow-wrap:anywhere}
+.card .hint{color:var(--muted);font-size:14px;margin-top:8px}
+.progressbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progressbar i{display:block;height:100%;background:var(--deep);width:0;transition:width .3s}
+
+/* QCM */
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--paper);color:var(--ink);border:2px solid var(--line);font-weight:400}
+.opt.right{border-color:var(--ok);background:var(--ok-soft);font-weight:700}
+.opt.wrong{border-color:var(--ko);background:var(--ko-soft)}
+.q{font-family:var(--display);font-size:20px;font-weight:700;overflow-wrap:anywhere}
+
+/* Calculs */
+.enonce{background:var(--deep-soft);border-radius:10px;padding:12px 14px}
+.fields{display:grid;gap:10px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.field label{font-weight:600}
+.field .inp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.field .unit{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.field .ans{grid-column:1/-1;font-size:14px;color:var(--ko);font-weight:700}
+.field .ans:empty{display:none}
+.diag{margin-top:6px;background:var(--warn-soft);color:var(--ink);font-weight:400;font-size:15px;border-radius:8px;padding:10px 12px;display:grid;gap:6px}
+.diag b{color:var(--ink)}
+.corr{border-left:4px solid var(--acc);padding:8px 0 8px 14px;display:grid;gap:6px;font-size:15px;min-width:0}
+@media (max-width:560px){.field{grid-template-columns:1fr}.field select{width:100%}}
+
+/* Suivi */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{font-family:var(--mono);font-size:24px;display:block;font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-size:13px}
+.themes{display:grid;gap:10px}
+.theme{display:grid;grid-template-columns:minmax(0,11em) 1fr 5.5em;gap:10px;align-items:center;font-size:15px}
+.theme .progressbar{height:12px}
+.theme .progressbar i.lo{background:var(--ko)}.theme .progressbar i.mid{background:var(--warn)}.theme .progressbar i.hi{background:var(--ok)}
+.theme .pc{font-family:var(--mono);font-size:13px;text-align:right;color:var(--muted)}
+.hist{display:flex;gap:6px;align-items:flex-end;height:110px}
+.hist .bar{flex:1;max-width:46px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.hist .bar i{display:block;width:100%;background:var(--deep);border-radius:4px 4px 0 0;min-height:3px}
+.hist .bar small{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.selfcheck{display:grid;gap:6px}
+.selfcheck label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.selfcheck input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ok)}
+.cal-host{position:relative}
+.cal-wrap{overflow-x:auto;padding-bottom:4px}
+.cal{display:grid;gap:3px;width:max-content}
+.cal .c{width:15px;height:15px;border-radius:3px;background:var(--h0);border:0;padding:0;cursor:pointer}
+.cal .c.fut{visibility:hidden}
+.cal .c.today{outline:2px solid var(--acc);outline-offset:1px}
+.cal .ml,.cal .dl{font-size:11px;color:var(--muted);line-height:15px;white-space:nowrap}
+.l0{background:var(--h0)!important}.l1{background:var(--h1)!important}.l2{background:var(--h2)!important}.l3{background:var(--h3)!important}.l4{background:var(--h4)!important}
+.legend{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.cal-tip{position:absolute;z-index:3;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.45;width:230px;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.cal-tip b{font-family:var(--display)}
+.cal-tip .muted{opacity:.75;font-size:13px}
+
+/* Contrôle */
+.cq{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cq:last-child{border-bottom:0}
+.cq .qt{font-weight:700}
+.cq label{display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer;padding:4px 8px;border-radius:6px}
+.cq label.right{background:var(--ok-soft);font-weight:700}
+.cq label.wrong{background:var(--ko-soft)}
+.cq .why{font-size:14px;color:var(--muted)}
+.timer{font-family:var(--mono);font-weight:700;font-size:20px}
+@media (max-width:480px){.boxes small{font-size:10px}.theme{grid-template-columns:1fr 4.5em}.theme .progressbar{grid-column:1/-1;grid-row:2}}
+mjx-container[display="true"]{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:6px 0!important;padding:2px 0}
+.formula mjx-container[display="true"]{margin:0!important}
+/* Accueil, compétences, gamification */
+.today{gap:14px}
+.today .lvl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.today .lvl b{font-family:var(--display);font-size:19px}
+.today .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.today .acts button{text-align:left;display:grid;gap:2px}
+.today .acts button small{font-weight:400;font-size:13px;opacity:.85}
+.due{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--deep-soft);color:var(--deep)}
+.chip.warn{background:var(--warn-soft);color:var(--ink)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.ko{background:var(--ko-soft);color:var(--ko)}
+table.comp td{vertical-align:middle}
+table.comp .bar{display:inline-block;width:90px;height:8px;border-radius:99px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:6px}
+table.comp .bar i{display:block;height:100%}
+.st0{background:var(--ko)}.st1{background:var(--warn)}.st2{background:var(--deep)}.st3{background:var(--ok)}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.badge{border:1px dashed var(--line);border-radius:10px;padding:10px;display:grid;gap:2px;font-size:14px;color:var(--muted)}
+.badge b{font-family:var(--display);font-size:15px}
+.badge.on{border:1px solid var(--acc);background:var(--acc-soft);color:var(--ink)}
+.errtag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--paper);color:var(--muted);margin-left:4px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--ink);color:var(--bg);font-weight:700;border-radius:99px;padding:8px 16px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.hints{display:grid;gap:6px}
+.hint{background:var(--deep-soft);border-radius:8px;padding:8px 12px;font-size:15px}
+/* Ajouts maths */
+header.top{background:var(--paper);border-bottom:1px solid var(--line);background-image:linear-gradient(90deg,transparent 0 calc(max(16px,(100% - 820px)/2) - 10px),var(--acc) calc(max(16px,(100% - 820px)/2) - 10px) calc(max(16px,(100% - 820px)/2) - 8px),transparent 0),repeating-linear-gradient(0deg,transparent 0 23px,var(--deep-soft) 23px 24px)}
+.hl{background:var(--vio-soft);border-radius:4px;padding:0 4px}
+.step{display:grid;grid-template-columns:1.8em minmax(0,1fr);gap:4px 8px;align-items:start}
+.step .n{font-family:var(--mono);font-weight:700;color:var(--acc)}
+.poly{display:grid;gap:10px}
+.pq{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px}
+.pq:first-child{border-top:0;padding-top:0}
+.pq .qn{font-weight:700}
+.pq .ra{background:var(--ok-soft);border-radius:8px;padding:6px 10px}
+.pq>p,.pq .qn,.pq details>p,.enonce{overflow-x:auto;overflow-y:hidden;max-width:100%}
+details.blk .inner>*,.poly>*,.pq>*{min-width:0}
+.selfrate{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.selfrate button{background:var(--paper);color:var(--ink);border:2px solid var(--line);font-weight:600;padding:6px 12px}
+.selfrate button[aria-pressed="true"]{border-color:var(--deep);background:var(--deep-soft)}
+.pstate{font-size:13px;font-weight:700}
+.fig{position:relative;height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;touch-action:none}
+.plot .gr{stroke:var(--line);stroke-width:1}.plot .ax{stroke:var(--muted);stroke-width:1.2}
+.plot .fam{fill:none;stroke:var(--h2);stroke-width:1.2;opacity:.7}
+.plot .main{fill:none;stroke:var(--acc);stroke-width:3}
+.plot .part{fill:none;stroke:var(--vio);stroke-width:2;stroke-dasharray:6 5}
+.plot .tgt{fill:var(--paper);stroke:var(--deep);stroke-width:3}
+.plot text{fill:var(--muted);font-size:12px;font-family:var(--mono)}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.kread{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--acc)}
+@media (max-width:560px){.fig{height:280px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head><body>
+
+<header class="top"><div class="wrap">
+  <h1>Les équa diff <span>d'Ilyan</span></h1>
+  <p class="sub">2e année BTS BM · mathématiques · thème 6, équations différentielles linéaires du 1er ordre à coefficients constants · 8 séances, fiches, cartes, quiz, exercices, poly corrigé, 15 nouveaux exercices corrigés, courbes et contrôles</p>
+</div></header>
+
+<nav class="tabs" aria-label="Rubriques"><div class="wrap">
+  <a href="#programme">Programme</a>
+  <a href="#suivi">Suivi</a>
+  <a href="#fiches">Fiches</a>
+  <a href="#cartes">Cartes</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#exos">Exercices</a>
+  <a href="#poly">Poly corrigé</a>
+  <a href="#courbes">Courbes</a>
+  <a href="#controle">Contrôle</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- PROGRAMME -->
+<section data-view="programme">
+  <div class="panel today" id="today"></div>
+  <h2>Programme sur 2 semaines</h2>
+  <p class="lead">4 séances d'1 heure par semaine. Semaine 1 : forme de l'équation, équation homogène, dérivées et théorème fondamental. Semaine 2 : solutions particulières à déterminer, condition initiale, sujet de BTS et examen blanc. Coche une séance quand elle est faite : elle apparaît dans le Suivi.</p>
+  <div class="method">
+    <div><b>15 min</b>Fiche du jour, puis Cartes : réciter les formules sans regarder</div>
+    <div><b>35 min</b>Exercices du poly sur papier, puis onglet Exercices</div>
+    <div><b>10 min</b>Correction : onglet Poly corrigé, noter ses erreurs</div>
+  </div>
+  <p class="note"><b>Règle d'or</b> : on écrit toujours l'équation sous la forme \(ay'+by=c(x)\) avant de lire \(a\) et \(b\), avec leur signe. Et chaque réponse finit par une phrase : « les solutions sont les fonctions définies par … avec \(k\in\mathbb R\) ».</p>
+  <div id="prog-zone" style="display:grid;gap:18px"></div>
+  <details class="blk" open>
+    <summary><h3>Les 10 points faibles à travailler en priorité</h3></summary>
+    <div class="inner">
+      <p class="note">Repérés dans les notes d'Ilyan (feuilles « Thème 6 ») et dans les questions du poly qui piègent le plus souvent. Les deux premiers viennent directement de ses notes.</p>
+      <div id="prio-zone"></div>
+    </div>
+  </details>
+</section>
+
+<!-- SUIVI -->
+<section data-view="suivi" hidden>
+  <h2>Suivi du travail</h2>
+  <div class="stats" id="st-stats"></div>
+  <div class="panel cal-host">
+    <div class="row spread"><h3>Jours de travail</h3><div class="legend" aria-hidden="true">Moins <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> Plus</div></div>
+    <p class="note">Une case par jour. Plus elle est foncée, plus Ilyan a fait d'activités ce jour-là. Touche une case pour le détail.</p>
+    <div class="cal-wrap" id="cal"></div>
+  </div>
+  <div class="panel" id="st-focus-panel">
+    <div class="row spread"><h3>Travailler mes points faibles</h3><button class="hot" id="st-weak">Lancer la séance ciblée</button></div>
+    <p class="note">5 activités courtes (10 à 15 minutes) choisies d'après les scores de maîtrise, les révisions prévues et les erreurs les plus fréquentes. Le bilan montre la maîtrise avant et après.</p>
+    <div id="st-focus"></div>
+  </div>
+  <div class="panel">
+    <h3>Compétences</h3>
+    <p class="note">Score de maîtrise de 0 à 100 %. Il tient compte des réussites, des indices utilisés et des révisions espacées : une compétence ne passe « Maîtrisé » (85 %) qu'après au moins deux réussites à plusieurs jours d'écart.</p>
+    <div class="scroll"><table class="comp" id="st-comp"></table></div>
+  </div>
+  <div class="panel">
+    <h3>Exercices du poly et nouveaux exercices</h3>
+    <p class="note">Ce qu'Ilyan a déclaré après chaque exercice du poly : réussi seul, réussi avec la correction, ou pas réussi.</p>
+    <div id="st-poly"></div>
+  </div>
+  <div class="panel">
+    <h3>Mes erreurs les plus fréquentes</h3>
+    <p class="note">Chaque réponse fausse dans les Exercices et les Contrôles est classée par type d'erreur.</p>
+    <div class="themes" id="st-err"></div>
+  </div>
+  <div class="panel">
+    <h3>Niveau et badges</h3>
+    <div id="st-xp"></div>
+    <div class="badges" id="st-badges"></div>
+  </div>
+  <div class="panel">
+    <h3>Réussite par thème</h3>
+    <p class="note">Pourcentage de bonnes réponses sur les 30 derniers jours (cartes, quiz, exercices, poly et contrôles). Le rouge signale le thème à reprendre en premier.</p>
+    <div class="themes" id="st-themes"></div>
+  </div>
+  <div class="panel">
+    <h3>Notes aux contrôles</h3>
+    <div id="st-hist"></div>
+  </div>
+  <div class="panel">
+    <h3>Grille d'auto-évaluation</h3>
+    <p class="note">Cocher seulement ce qui est réussi de mémoire, sans support.</p>
+    <div class="selfcheck" id="st-self"></div>
+  </div>
+  <details class="blk">
+    <summary><h3>Sauvegarder ou transférer la progression</h3></summary>
+    <div class="inner">
+      <p class="note">La progression est enregistrée dans ce navigateur seulement. Pour la retrouver sur un autre appareil, copie le code ici, puis colle-le dans la même case sur l'autre appareil.</p>
+      <div class="row"><button class="ghost" id="bk-copy">Copier le code de sauvegarde</button><button class="ghost" id="bk-load">Charger le code collé</button></div>
+      <textarea id="bk-text" aria-label="Code de sauvegarde"></textarea>
+      <p class="note" id="bk-msg"></p>
+    </div>
+  </details>
+</section>
+
+<!-- FICHES -->
+<section data-view="fiches" hidden>
+  <h2>Fiches mémo</h2>
+  <p class="lead">Ce qu'il faut savoir écrire sans support. Lis une fiche, ferme-la, réécris les formules sur une feuille, puis passe aux Cartes.</p>
+
+  <details class="blk" open>
+    <summary><h3>1. Forme de l'équation et vocabulaire</h3></summary>
+    <div class="inner">
+      <div class="formula">\[(E)\ :\ ay'+by=c(x)\qquad a\neq 0,\ b\ \text{réels},\ c\ \text{fonction continue sur } I\]</div>
+      <p>L'inconnue est une <b>fonction</b> \(y\) ; \(y'\) est sa dérivée. On dit « du premier ordre » parce que seule la dérivée première apparaît, « à coefficients constants » parce que \(a\) et \(b\) sont des nombres.</p>
+      <p><b>Équation homogène associée</b> (ou sans second membre) : on remplace \(c(x)\) par 0.</p>
+      <div class="formula">\[(E_0)\ :\ ay'+by=0\]</div>
+      <p><b>Résoudre</b>, c'est trouver <i>toutes</i> les fonctions qui vérifient l'égalité, pas une seule.</p>
+      <p><b>Lire \(a\) et \(b\)</b> : on ramène d'abord tout sous la forme \(ay'+by\), avec les signes.</p>
+      <div class="scroll"><table>
+        <tr><th>Équation écrite</th><th>Forme \(ay'+by\)</th><th>\(a\)</th><th>\(b\)</th></tr>
+        <tr><td>\(2y+y'=0\)</td><td>\(y'+2y=0\)</td><td class="v">1</td><td class="v">2</td></tr>
+        <tr><td>\(3y'=8y\)</td><td>\(3y'-8y=0\)</td><td class="v">3</td><td class="v">−8</td></tr>
+        <tr><td>\(-5y'+2y=0\)</td><td>\(-5y'+2y=0\)</td><td class="v">−5</td><td class="v">2</td></tr>
+        <tr><td>\(f'(t)-0{,}2f(t)=3t\)</td><td>\(y'-0{,}2y=3t\)</td><td class="v">1</td><td class="v">−0,2</td></tr>
+        <tr><td>\(\dfrac{dy}{dt}+3y=2e^{-3t}\)</td><td>\(y'+3y=2e^{-3t}\)</td><td class="v">1</td><td class="v">3</td></tr>
+      </table></div>
+      <p class="note">\(f'(t)\), \(y'\) et \(\dfrac{dy}{dt}\) désignent la même chose. La variable s'appelle \(x\) ou \(t\) selon l'énoncé : garde celle de l'énoncé jusqu'au bout.</p>
+    </div>
+  </details>
+
+  <details class="blk">
+    <summary><h3>2. Résoudre l'équation homogène</h3></summary>
+    <div class="inner">
+      <div class="formula">\[ay'+by=0\quad\Longrightarrow\quad h(t)=k\,e^{-\frac{b}{a}t}\qquad k\in\mathbb R\]</div>
+      <div class="scroll"><table>
+        <tr><th>Équation</th><th>\(-\dfrac ba\)</th><th>Solutions</th></tr>
+        <tr><td>\(y'-4y=0\)</td><td class="v">4</td><td>\(h(t)=ke^{4t}\)</td></tr>
+        <tr><td>\(y'+5y=0\)</td><td class="v">−5</td><td>\(h(t)=ke^{-5t}\)</td></tr>
+        <tr><td>\(3y'=8y\)</td><td class="v">8/3</td><td>\(h(t)=ke^{\frac83 t}\)</td></tr>
+        <tr><td>\(2y'+7y=0\)</td><td class="v">−7/2</td><td>\(h(x)=ke^{-\frac72 x}\)</td></tr>
+        <tr><td>\(5y'+y=0\)</td><td class="v">−0,2</td><td>\(h(t)=ke^{-0{,}2t}\)</td></tr>
+      </table></div>
+      <p class="fb mid">Deux pièges vus dans tes notes : l'exposant est \(-\dfrac{b}{a}\,t\), pas \(-\dfrac{b}{t}\) ; et la variable \(t\) doit apparaître dans l'exposant : \(ke^{-\frac72}\) est un nombre, pas une fonction.</p>
+      <p><b>Vérification en 10 secondes</b> : si \(h=ke^{rt}\) alors \(h'=r\,h\), donc \(ah'+bh=(ar+b)h\). C'est nul quand \(r=-\dfrac ba\).</p>
+      <p><b>Rédaction</b> : « Les solutions de \((E_0)\) sont les fonctions \(h\) définies sur \(\mathbb R\) par \(h(t)=ke^{4t}\), avec \(k\in\mathbb R\). »</p>
+    </div>
+  </details>
+
+  <details class="blk">
+    <summary><h3>3. Dérivées utiles et vérifier une solution</h3></summary>
+    <div class="inner">
+      <div class="formula">\[(e^{\lambda t})'=\lambda e^{\lambda t}\qquad (ke^{\lambda t})'=k\lambda e^{\lambda t}\qquad (uv)'=u'v+uv'\]</div>
+      <div class="formula">\[(t\,e^{\lambda t})'=e^{\lambda t}+\lambda t\,e^{\lambda t}=(1+\lambda t)\,e^{\lambda t}\]</div>
+      <div class="formula">\[\big((\alpha t+\beta)e^{\lambda t}\big)'=\big(\alpha\lambda\,t+\alpha+\beta\lambda\big)\,e^{\lambda t}\]</div>
+      <p class="note">Exemple du poly (exo 14) : \(f(t)=0{,}2te^{-0{,}2t}\) donne \(f'(t)=0{,}2e^{-0{,}2t}-0{,}04te^{-0{,}2t}\).</p>
+      <p><b>Vérifier qu'une fonction \(f\) est solution de \(ay'+by=c(x)\)</b> :</p>
+      <ol class="tips">
+        <li>Calculer \(f'(x)\).</li>
+        <li>Calculer \(af'(x)+bf(x)\) et simplifier (factoriser par l'exponentielle).</li>
+        <li>Comparer avec \(c(x)\) : si c'est égal pour tout \(x\), \(f\) est <b>une</b> solution particulière.</li>
+      </ol>
+      <p class="note">Exemple (application 1) : \(f(x)=\frac57\), \(f'(x)=0\), \(2\times0+7\times\frac57=5\). Donc \(f\) est solution de \(2y'+7y=5\).</p>
+    </div>
+  </details>
+
+  <details class="blk">
+    <summary><h3>4. Trouver une solution particulière</h3></summary>
+    <div class="inner">
+      <p>Au BTS, l'énoncé donne toujours la <b>forme</b> à chercher. On dérive, on remplace dans \((E)\), puis on <b>identifie</b> les coefficients.</p>
+      <div class="scroll"><table>
+        <tr><th>Second membre \(c(x)\)</th><th>Forme cherchée</th><th>Exemple du poly</th></tr>
+        <tr><td>constante \(c\)</td><td>\(g=\dfrac cb\)</td><td>Application 1 : \(\frac57\)</td></tr>
+        <tr><td>\(mx+n\)</td><td>\(g(x)=\alpha x+\beta\)</td><td>Exo 8 : \(x+\frac12\)</td></tr>
+        <tr><td>\(Ce^{\lambda t}\), \(\lambda\neq-\frac ba\)</td><td>\(g(t)=Ae^{\lambda t}\)</td><td>Exo 9 : \(-3e^{-t}\)</td></tr>
+        <tr><td>\(Ce^{rt}\) avec \(r=-\frac ba\)</td><td>\(g(t)=At\,e^{rt}\)</td><td>Exo 7, 14 : \(2te^{-3t}\), \(0{,}2te^{-0{,}2t}\)</td></tr>
+        <tr><td>\((mt+n)e^{\lambda t}\)</td><td>\((\alpha t+\beta)e^{\lambda t}\)</td><td>Exo 10 : \((-2t-3)e^{-t}\)</td></tr>
+        <tr><td>\(Ce^{x/2}+D\)</td><td>\(Ae^{x/2}+B\)</td><td>Exo 12 : \(e^{x/2}-1\)</td></tr>
+      </table></div>
+      <p><b>Identifier</b> : deux expressions sont égales pour tout \(x\) quand les coefficients de chaque « morceau » (\(x\), constante, \(e^{\dots}\), \(te^{\dots}\)) sont égaux.</p>
+      <div class="formula">\[\text{Exo 8 : } 2a+4(ax+b)=4x+4\iff 4ax+(2a+4b)=4x+4\iff \begin{cases}4a=4\\2a+4b=4\end{cases}\iff a=1,\ b=\tfrac12\]</div>
+    </div>
+  </details>
+
+  <details class="blk">
+    <summary><h3>5. Théorème fondamental : solution générale</h3></summary>
+    <div class="inner">
+      <div class="formula">\[\underbrace{y}_{\text{solutions de }(E)}=\underbrace{k\,e^{-\frac ba t}}_{\text{solution générale de }(E_0)}+\underbrace{g(t)}_{\text{une solution particulière de }(E)}\]</div>
+      <p>Méthode en 3 temps, celle de presque tous les exercices du poly :</p>
+      <ol class="tips">
+        <li>Résoudre \((E_0)\) : \(ke^{-\frac ba t}\).</li>
+        <li>Trouver ou vérifier <b>une</b> solution particulière \(g\).</li>
+        <li>Additionner : \(y(t)=ke^{-\frac ba t}+g(t)\), \(k\in\mathbb R\).</li>
+      </ol>
+      <p class="note">Exemple (exo 4) : \(3y'-y=2x-11\). \(f(x)=-2x+5\) est solution particulière, \((E_0)\) donne \(ke^{\frac x3}\), donc \(y(x)=ke^{\frac x3}-2x+5\), \(k\in\mathbb R\).</p>
+      <p class="fb mid">Quand \(g\) contient la même exponentielle que la solution homogène, on peut factoriser : \(ke^{5t}+te^{5t}=(t+k)e^{5t}\).</p>
+    </div>
+  </details>
+
+  <details class="blk">
+    <summary><h3>6. Condition initiale</h3></summary>
+    <div class="inner">
+      <p>Avec une condition \(f(x_0)=y_0\), l'équation a <b>une seule</b> solution. On l'applique à la <b>solution générale</b> de \((E)\), jamais à la seule solution homogène.</p>
+      <ol class="tips">
+        <li>Écrire \(f(x)=ke^{rx}+g(x)\).</li>
+        <li>Remplacer \(x\) par \(x_0\) ; se souvenir que \(e^0=1\).</li>
+        <li>Résoudre l'équation en \(k\), puis réécrire \(f\) avec cette valeur.</li>
+      </ol>
+      <div class="formula">\[\text{Exo 6 : } f(x)=ke^{-\frac x2}+x^2-x+2,\quad f(0)=k+2=5\iff k=3,\quad f(x)=3e^{-\frac x2}+x^2-x+2\]</div>
+      <p class="note">« S'annule en 1 » veut dire \(f(1)=0\). Exemple (application 2) : \((1+k)e^{5}=0\), et comme \(e^5\neq0\), \(k=-1\).</p>
+    </div>
+  </details>
+
+  <details class="blk">
+    <summary><h3>7. Étude de la fonction trouvée (sujet de BTS)</h3></summary>
+    <div class="inner">
+      <p>La partie B de l'exo 14 étudie \(f(t)=0{,}2te^{-0{,}2t}\), la quantité de médicament (mL) au temps \(t\) (min).</p>
+      <ul class="tips">
+        <li><b>Limite</b> : \(\lim\limits_{t\to+\infty}0{,}2te^{-0{,}2t}=0\) (l'exponentielle l'emporte). La courbe admet l'axe des abscisses comme <b>asymptote horizontale</b> en \(+\infty\) : à long terme, le médicament est éliminé.</li>
+        <li><b>Dérivée</b> : \(f'(t)=0{,}2e^{-0{,}2t}-0{,}04te^{-0{,}2t}=(0{,}2-0{,}04t)e^{-0{,}2t}\).</li>
+        <li><b>Signe</b> : \(e^{-0{,}2t}>0\), donc \(f'\) a le signe de \(0{,}2-0{,}04t\) : positif avant \(t=5\), négatif après.</li>
+        <li><b>Variations</b> : \(f\) croît sur \([0;5]\), décroît sur \([5;+\infty[\). Maximum \(f(5)=e^{-1}\approx0{,}37\) mL, à la fin des 5 minutes d'injection.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<!-- CARTES -->
+<section data-view="cartes" hidden>
+  <h2>Cartes mémoire</h2>
+  <p class="lead">Lis la question, réponds dans ta tête (ou au brouillon), retourne la carte, puis sois honnête. Une carte sue monte d'une boîte, une carte ratée retourne en boîte 1. Les petites boîtes reviennent plus souvent.</p>
+  <div class="panel"><div class="row spread">
+    <label class="sel">Thème <select id="fc-cat"></select></label>
+    <button id="fc-start">Nouvelle série de 12</button>
+  </div></div>
+  <div class="boxes" id="fc-boxes"></div>
+  <div id="fc-zone" style="display:grid;gap:12px"></div>
+</section>
+
+<!-- QUIZ -->
+<section data-view="quiz" hidden>
+  <h2>Quiz</h2>
+  <p class="lead">10 questions à choix multiple, avec l'explication après chaque réponse. Le thème « Chasse aux erreurs » reprend des copies fausses à repérer.</p>
+  <div class="panel"><div class="row spread">
+    <label class="sel">Thème <select id="qz-cat"></select></label>
+    <button id="qz-start">Lancer le quiz</button>
+  </div></div>
+  <div id="qz-zone" style="display:grid;gap:12px"></div>
+</section>
+
+<!-- EXERCICES -->
+<section data-view="exos" hidden>
+  <h2>Exercices</h2>
+  <p class="lead">Les coefficients changent à chaque exercice. Fais le calcul au brouillon, saisis tes résultats, puis corrige : la correction détaille chaque étape. Tu peux écrire une fraction (<span class="mono">8/3</span>, <span class="mono">-7/2</span>) ou un décimal (<span class="mono">-3,5</span>), arrondi au centième.</p>
+  <div class="panel"><div class="row spread">
+    <label class="sel">Exercice <select id="cx-type"></select></label>
+    <button id="cx-new">Nouvel exercice</button>
+  </div><p class="note" id="cx-desc"></p></div>
+  <div id="cx-zone" class="panel"></div>
+</section>
+
+<!-- POLY -->
+<section data-view="poly" hidden>
+  <h2>Poly corrigé</h2>
+  <p class="lead">Les 2 applications du cours et les 14 exercices de la feuille, puis 15 nouveaux exercices du plus simple au sujet type BTS (médicament, perfusion, refroidissement, condensateur). Cherche d'abord sur papier, ouvre la correction ensuite, puis dis honnêtement comment ça s'est passé : c'est enregistré dans le Suivi.</p>
+  <div class="panel"><div class="row spread">
+    <label class="sel">Afficher <select id="pl-filter"><option value="all">Tout</option><option value="todo">À faire ou à refaire</option><option value="prio">Cochés par Ilyan (11, 13, 14)</option><option value="feuille">Feuille du cours seulement</option><option value="new">Nouveaux exercices seulement</option><option value="1">Nouveaux · Échauffement</option><option value="2">Nouveaux · Standard</option><option value="3">Nouveaux · Type BTS</option><option value="4">Nouveaux · Chasse aux erreurs</option></select></label>
+    <span class="note" id="pl-count"></span>
+  </div></div>
+  <div id="pl-zone" style="display:grid;gap:10px"></div>
+</section>
+
+
+<!-- COURBES -->
+<section data-view="courbes" hidden>
+  <h2>Courbes des solutions</h2>
+  <p class="lead">Une équation différentielle a une infinité de solutions : une courbe par valeur de \(k\). La condition initiale choisit <b>la</b> courbe qui passe par un point. Déplace le curseur pour faire passer la courbe rouge par le point bleu.</p>
+  <div class="panel">
+    <label class="sel">Équation <select id="cv-preset"></select></label>
+    <div class="formula" id="cv-eq"></div>
+    <div class="fig"><svg class="plot" id="cv-svg" role="img" aria-label="Courbes des solutions"></svg></div>
+    <div class="row spread"><span>\(k=\) <span class="kread" id="cv-kv">0</span></span><span class="readout note" id="cv-read"></span></div>
+    <input type="range" id="cv-k" min="-6" max="6" step="0.05" value="0" aria-label="Valeur de k">
+    <p id="cv-goal"></p>
+    <div class="row"><button id="cv-check">Valider ma valeur de k</button><button class="ghost" id="cv-show">Voir le calcul</button></div>
+    <div id="cv-fb"></div>
+    <p class="note">En gris : les solutions pour k = −3, −2, …, 3. En violet pointillé : la solution particulière (k = 0).</p>
+  </div>
+</section>
+
+<!-- SEANCE CIBLEE -->
+<section data-view="seance" hidden>
+  <h2>Séance ciblée</h2>
+  <p class="lead" id="se-lead"></p>
+  <div class="progressbar"><i id="se-bar"></i></div>
+  <div id="se-zone" class="panel"></div>
+</section>
+
+<!-- CONTROLE -->
+<section data-view="controle" hidden>
+  <h2>Contrôle des connaissances</h2>
+  <p class="lead">Un contrôle noté sur 20 : 10 questions de cours (1 point chacune) et 2 exercices (5 points chacun), une résolution complète et une solution particulière à déterminer. Fais-le en conditions d'examen, sans les fiches, avec une calculatrice. La note est enregistrée dans le Suivi.</p>
+  <div class="panel"><div class="row spread">
+    <span class="timer" id="ct-timer">00:00</span>
+    <button class="hot" id="ct-start">Commencer un contrôle</button>
+  </div></div>
+  <div id="ct-zone" style="display:grid;gap:14px"></div>
+</section>
+</main>
+<script>
+const R=String.raw;
+const THEMES=[["forme","Forme et vocabulaire"],["homo","Équation homogène"],["deriv","Dérivées et vérification"],["part","Solution particulière"],["gen","Solution générale"],["ci","Condition initiale"],["etude","Étude de fonction (BTS)"],["pieges","Chasse aux erreurs"]];
+const TNAME=Object.fromEntries(THEMES);
+
+/* ---------- Programme ---------- */
+const SEANCES=[
+["S1.1","Forme de l'équation et vocabulaire",R`Fiche 1. Réécrire de mémoire la définition, l'équation homogène associée et « résoudre ». Mettre sous la forme \(ay'+by\) et lire \(a\), \(b\) pour les 5 équations de l'exo 2. Quiz : thème Forme et vocabulaire.`,"Cours p. 1 · exo 2 (lecture de a et b)","forme"],
+["S1.2","Résoudre l'équation homogène",R`Fiche 2. Exemples 1, 2, 3 du cours, puis exo 1 et exo 2 (a à e) en entier, avec la phrase de conclusion. Onglet Exercices : Équation homogène, 5 exercices. Onglet Courbes : la première équation.`,"Cours p. 1 · exos 1 et 2","homo"],
+["S1.3","Dérivées et vérification d'une solution",R`Fiche 3. Revoir \((uv)'\) et \((e^{\lambda t})'\). Exo 3 (a à d) sur papier. Onglets Exercices : Dériver un produit, puis Vérifier une solution.`,"Fiche 3 · exo 3","deriv"],
+["S1.4","Théorème fondamental",R`Fiche 5. Application 1, puis exos 4 et 5 : homogène + particulière. Cartes : thème Solution générale. Onglet Courbes : Application 1.`,"Cours p. 1 · application 1 · exos 4 et 5","gen"],
+["S2.1","Condition initiale",R`Fiche 6. Application 2, exos 6 et 11 (coché par Ilyan). Onglet Exercices : Condition initiale, 5 exercices. Onglet Courbes : Exo 6.`,"Application 2 · exos 6 et 11","ci"],
+["S2.2","Solution particulière à déterminer",R`Fiche 4. Exos 8 et 12 (forme \(ax+b\), \(Ae^{x/2}+B\)) puis exos 7, 9 et 13 (exponentielles). Onglets Exercices : Solution particulière affine, exponentielle, puis en \(Ate^{rt}\).`,"Exos 7, 8, 9, 12, 13","part"],
+["S2.3","Exercices complets",R`Exo 10 (\((at+b)e^{-t}\)), puis exo 14 partie A sans regarder la correction. Onglet Exercices : Résolution complète, 3 exercices. Poly corrigé : nouveaux exos 4 à 10 (niveau Standard).`,"Exos 10 et 14 A · nouveaux exos 4 à 10","gen"],
+["S2.4","Sujet de BTS et examen blanc",R`Fiche 7. Exo 14 partie B (limite, dérivée, tableau de variations, interprétation). Onglet Courbes : Exo 14. Poly corrigé : nouveaux exos 11 à 15 (type BTS). Puis un Contrôle, 45 min chrono.`,"Exo 14 B · nouveaux exos 11 à 15 · onglet Contrôle","etude"]];
+const WEEKS=[["Semaine 1","Forme, homogène, dérivées, théorème fondamental"],["Semaine 2","Condition initiale, solutions particulières, BTS et examen blanc"]];
+const PRIOS=[
+[R`Exposant écrit \(-\frac{b}{t}\) au lieu de \(-\frac{b}{a}t\)`,R`Tes notes, page « Thème 6 » : \(g(t)=ke^{-\frac{b}{t}}\)`,R`La formule est \(h(t)=k\,e^{-\frac ba t}\) : \(a\) est au dénominateur, \(t\) multiplie la fraction.`],
+[R`Variable oubliée dans l'exposant`,R`Tes notes, application 1 : \(h(t)=\frac57+ke^{-\frac72}\)`,R`Il faut \(ke^{-\frac72 t}\). Sans \(t\), \(e^{-\frac72}\) est un nombre fixe et ce n'est plus une fonction solution.`],
+[R`Lire \(a\) et \(b\) sans remettre l'équation en forme`,R`Exemple 3 du cours (\(3y'=8y\)), exo 2 b et d`,R`\(3y'=8y\iff 3y'-8y=0\) : \(a=3\), \(b=-8\), donc \(ke^{\frac83 t}\). Pour \(2y+y'=0\) : \(a=1\), \(b=2\).`],
+[R`Signe de \(-\frac ba\)`,R`Exo 2 c : \(-5y'+2y=0\)`,R`\(a=-5\), \(b=2\), \(-\frac ba=-\frac{2}{-5}=\frac25\) : \(ke^{0{,}4x}\). Deux signes moins donnent un plus.`],
+[R`Dérivée d'un produit \(t\,e^{\lambda t}\)`,R`Application 2, exos 7, 11, 13 et 14`,R`\((te^{\lambda t})'=1\times e^{\lambda t}+t\times\lambda e^{\lambda t}\). Oublier le premier terme est l'erreur classique.`],
+[R`Condition initiale appliquée à la mauvaise fonction`,R`Exos 6, 8, 9, 11, 13`,R`On remplace dans la solution générale \(ke^{rt}+g(t)\), pas dans \(ke^{rt}\) seul. Exo 6 : \(k+2=5\), donc \(k=3\), et non \(k=5\).`],
+[R`\(e^0\) et résolution en \(k\)`,R`Exos 8 et 9`,R`\(e^0=1\). Exo 8 : \(k\times1+\frac12=2\iff k=\frac32\).`],
+[R`Identification des coefficients`,R`Exos 8, 10 et 12`,R`Regrouper par « morceaux » (\(x\), constante, \(e^{\dots}\), \(te^{\dots}\)) avant d'égaler. Exo 10 : \(-3a=6\) et \(a-3b=7\).`],
+[R`Rédaction incomplète`,R`Cours : « l'ensemble des fonctions solutions »`,R`Toujours finir par : « les solutions sont les fonctions définies sur \(\mathbb R\) par \(y(x)=\dots\) avec \(k\in\mathbb R\) ».`],
+[R`« Une » solution particulière n'est pas « la » solution`,R`Application 1, exos 3 à 6`,R`Vérifier que \(g\) est solution ne suffit pas : il faut encore ajouter \(ke^{rt}\) pour obtenir toutes les solutions.`]];
+const SELF=[
+R`Je reconnais une équation \(ay'+by=c(x)\) et j'écris son équation homogène`,
+R`Je ramène n'importe quelle écriture à la forme \(ay'+by\) et je lis \(a\) et \(b\) avec leur signe`,
+R`Je résous \(ay'+by=0\) et je rédige la phrase de conclusion avec \(k\in\mathbb R\)`,
+R`Je dérive \(ke^{\lambda t}\), \(te^{\lambda t}\) et \((\alpha t+\beta)e^{\lambda t}\)`,
+R`Je vérifie qu'une fonction donnée est solution de \((E)\)`,
+R`J'énonce le théorème fondamental (homogène + particulière)`,
+R`Je trouve les coefficients d'une solution particulière de forme imposée`,
+R`J'utilise une condition initiale pour trouver \(k\)`,
+R`Je calcule la limite de \(te^{-0{,}2t}\) et je l'interprète (asymptote)`,
+R`Je dresse le tableau de variations de \(0{,}2te^{-0{,}2t}\)`];
+
+/* ---------- Cartes ---------- */
+const CARDS=[];
+function C(t,q,a){CARDS.push({id:t+"|"+q,t,q,a});}
+C("forme",R`Forme générale d'une équation différentielle linéaire du 1er ordre à coefficients constants ?`,R`\(ay'+by=c(x)\), avec \(a\neq0\), \(b\) réel et \(c\) fonction continue sur \(I\)`);
+C("forme",R`Qu'est-ce que l'inconnue d'une équation différentielle ?`,R`Une fonction \(y\) (et \(y'\) est sa dérivée)`);
+C("forme",R`Équation homogène associée à \(ay'+by=c(x)\) ?`,R`\(ay'+by=0\) (sans second membre)`);
+C("forme",R`Que veut dire « résoudre » une équation différentielle ?`,R`Trouver l'ensemble de toutes les fonctions qui vérifient l'égalité`);
+C("forme",R`Équation homogène associée à \(f'(t)-0{,}2f(t)=3t\) ?`,R`\(y'-0{,}2y=0\)`);
+C("forme",R`\(a\) et \(b\) pour \(2y+y'=0\) ?`,R`\(a=1\), \(b=2\) (on réécrit \(y'+2y=0\))`);
+C("forme",R`\(a\) et \(b\) pour \(3y'=8y\) ?`,R`\(3y'-8y=0\) donc \(a=3\), \(b=-8\)`);
+C("forme",R`Que signifie \(\dfrac{dy}{dt}\) ?`,R`La dérivée de \(y\) par rapport à \(t\), c'est-à-dire \(y'\)`);
+C("forme",R`Pourquoi « premier ordre » ?`,R`Seule la dérivée première \(y'\) apparaît`);
+C("homo",R`Solutions de \(ay'+by=0\) ?`,R`\(h(t)=k\,e^{-\frac ba t}\), avec \(k\in\mathbb R\)`);
+C("homo",R`Solutions de \(y'-4y=0\) ?`,R`\(ke^{4t}\), \(k\in\mathbb R\)`);
+C("homo",R`Solutions de \(y'+5y=0\) ?`,R`\(ke^{-5t}\), \(k\in\mathbb R\)`);
+C("homo",R`Solutions de \(3y'=8y\) ?`,R`\(ke^{\frac83 t}\), \(k\in\mathbb R\)`);
+C("homo",R`Solutions de \(2y'+7y=0\) ?`,R`\(ke^{-\frac72 x}\), \(k\in\mathbb R\)`);
+C("homo",R`Solutions de \(-5y'+2y=0\) ?`,R`\(ke^{\frac25 x}=ke^{0{,}4x}\), \(k\in\mathbb R\)`);
+C("homo",R`Solutions de \(3y'-0{,}6y=0\) ?`,R`\(ke^{0{,}2x}\), \(k\in\mathbb R\)`);
+C("homo",R`Solutions de \(5y'+y=0\) ?`,R`\(ke^{-0{,}2t}\), \(k\in\mathbb R\)`);
+C("homo",R`Solutions de \(4v'+v=0\) ?`,R`\(ke^{-\frac x4}\), \(k\in\mathbb R\)`);
+C("homo",R`Comment vérifier vite que \(ke^{rt}\) est solution de \(ay'+by=0\) ?`,R`\(h'=rh\), donc \(ah'+bh=(ar+b)h\), nul si \(r=-\frac ba\)`);
+C("homo",R`Pourquoi \(ke^{-\frac72}\) n'est pas une solution de \(2y'+7y=0\) ?`,R`C'est un nombre, pas une fonction de \(t\) : il manque \(t\) dans l'exposant`);
+C("deriv",R`\((e^{\lambda t})'\) ?`,R`\(\lambda e^{\lambda t}\)`);
+C("deriv",R`\((uv)'\) ?`,R`\(u'v+uv'\)`);
+C("deriv",R`\((te^{\lambda t})'\) ?`,R`\(e^{\lambda t}+\lambda te^{\lambda t}=(1+\lambda t)e^{\lambda t}\)`);
+C("deriv",R`\((te^{5t})'\) ?`,R`\(e^{5t}+5te^{5t}\)`);
+C("deriv",R`\((xe^{-x})'\) ?`,R`\(e^{-x}-xe^{-x}\)`);
+C("deriv",R`\((0{,}2te^{-0{,}2t})'\) ?`,R`\(0{,}2e^{-0{,}2t}-0{,}04te^{-0{,}2t}\)`);
+C("deriv",R`\(\big((2t+1)e^{2t}\big)'\) ?`,R`\(2e^{2t}+2(2t+1)e^{2t}=(4t+4)e^{2t}\)`);
+C("deriv",R`\((Ae^{\frac x2}+B)'\) ?`,R`\(\frac A2 e^{\frac x2}\)`);
+C("deriv",R`Méthode pour vérifier que \(f\) est solution de \((E)\) ?`,R`Calculer \(f'\), puis \(af'+bf\), simplifier et comparer à \(c(x)\)`);
+C("deriv",R`\(f(x)=\frac57\) est-elle solution de \(2y'+7y=5\) ?`,R`Oui : \(f'=0\) et \(7\times\frac57=5\)`);
+C("part",R`Forme d'une solution particulière si \(c\) est une constante ?`,R`Une constante \(g=\frac cb\)`);
+C("part",R`Second membre \(mx+n\) : forme cherchée ?`,R`\(g(x)=\alpha x+\beta\)`);
+C("part",R`Second membre \(Ce^{\lambda t}\) avec \(\lambda\neq-\frac ba\) : forme ?`,R`\(g(t)=Ae^{\lambda t}\)`);
+C("part",R`Second membre \(Ce^{rt}\) avec \(r=-\frac ba\) : forme ?`,R`\(g(t)=Ate^{rt}\) (il faut le facteur \(t\))`);
+C("part",R`Comment trouver les coefficients d'une solution particulière ?`,R`Dériver, remplacer dans \((E)\), regrouper, puis identifier les coefficients`);
+C("part",R`Exo 8 : \(g=ax+b\) solution de \(2y'+4y=4x+4\) ?`,R`\(4a=4\) et \(2a+4b=4\), donc \(g(x)=x+\frac12\)`);
+C("part",R`Exo 9 : \(ae^{-t}\) solution de \(y'+0{,}4y=1{,}8e^{-t}\) ?`,R`\(-0{,}6a=1{,}8\), donc \(a=-3\)`);
+C("part",R`Exo 7 : \(ate^{-3t}\) solution de \(y'+3y=2e^{-3t}\) ?`,R`\(a=2\)`);
+C("part",R`Exo 14 : \(ate^{-0{,}2t}\) solution de \(5y'+y=e^{-0{,}2t}\) ?`,R`\(5a=1\), donc \(a=0{,}2\)`);
+C("part",R`Exo 12 : \(Ae^{\frac x2}+B\) solution de \(4v'+v=3e^{\frac x2}-1\) ?`,R`\(3A=3\) et \(B=-1\) : \(e^{\frac x2}-1\)`);
+C("gen",R`Énoncé du théorème fondamental ?`,R`Solutions de \((E)\) = solution générale de \((E_0)\) + une solution particulière de \((E)\)`);
+C("gen",R`Solutions de \(2y'+7y=5\) ?`,R`\(ke^{-\frac72 x}+\frac57\), \(k\in\mathbb R\)`);
+C("gen",R`Solutions de \(3y'-y=2x-11\) ?`,R`\(ke^{\frac x3}-2x+5\), \(k\in\mathbb R\)`);
+C("gen",R`Solutions de \(2y'-4y=4x+10\) ?`,R`\(ke^{2x}-x-3\), \(k\in\mathbb R\)`);
+C("gen",R`Solutions de \(y'-5y=e^{5t}\) ?`,R`\(ke^{5t}+te^{5t}=(t+k)e^{5t}\), \(k\in\mathbb R\)`);
+C("gen",R`Solutions de \(y'+y=e^{-x}\) ?`,R`\((x+k)e^{-x}\), \(k\in\mathbb R\)`);
+C("gen",R`Pourquoi ajoute-t-on \(ke^{rt}\) à la solution particulière ?`,R`Pour obtenir toutes les solutions, pas une seule`);
+C("ci",R`Combien de solutions vérifient une condition initiale \(f(x_0)=y_0\) ?`,R`Une seule`);
+C("ci",R`À quelle fonction applique-t-on la condition initiale ?`,R`À la solution générale de \((E)\), \(ke^{rt}+g(t)\)`);
+C("ci",R`Valeur de \(e^0\) ?`,R`1`);
+C("ci",R`Exo 6 : \(ke^{-\frac x2}+x^2-x+2\) avec \(f(0)=5\) ?`,R`\(k+2=5\), \(k=3\)`);
+C("ci",R`Que veut dire « s'annule en 1 » ?`,R`\(f(1)=0\)`);
+C("ci",R`Application 2 : \((t+k)e^{5t}\) qui s'annule en 1 ?`,R`\((1+k)e^5=0\iff k=-1\) : \(f(t)=(t-1)e^{5t}\)`);
+C("ci",R`Exo 14 : pourquoi \(f(0)=0\) ?`,R`Aucune trace de médicament avant l'injection, qui commence à \(t=0\)`);
+C("etude",R`\(\lim\limits_{t\to+\infty}te^{-0{,}2t}\) ?`,R`0 : l'exponentielle l'emporte`);
+C("etude",R`Limite nulle en \(+\infty\) : conséquence graphique ?`,R`Asymptote horizontale d'équation \(y=0\) (l'axe des abscisses)`);
+C("etude",R`Exo 14 : interprétation de \(\lim f=0\) ?`,R`À long terme, le médicament est totalement éliminé`);
+C("etude",R`Signe de \(f'(t)=(0{,}2-0{,}04t)e^{-0{,}2t}\) ?`,R`Celui de \(0{,}2-0{,}04t\) : positif sur \([0;5[\), nul en 5, négatif après`);
+C("etude",R`Maximum de \(f(t)=0{,}2te^{-0{,}2t}\) ?`,R`En \(t=5\) : \(f(5)=e^{-1}\approx0{,}37\) mL`);
+C("etude",R`Signe de \(e^{u}\) ?`,R`Toujours strictement positif`);
+
+/* ---------- QCM ---------- */
+const QCM=[];
+function Q(t,q,opts,a,why){QCM.push({id:t+"|"+q,t,q,opts,a,why});}
+Q("forme",R`Laquelle est une équation différentielle linéaire du 1er ordre à coefficients constants ?`,[R`\(2y'+7y=5\)`,R`\(y''+y=0\)`,R`\(y'=y^2\)`],0,R`\(y''\) est une dérivée seconde ; \(y^2\) n'est pas linéaire.`);
+Q("forme",R`L'équation homogène associée à \(3y'-y=2x-11\) est…`,[R`\(3y'-y=0\)`,R`\(3y'=2x-11\)`,R`\(-y=2x-11\)`],0,R`On remplace le second membre par 0.`);
+Q("forme",R`Dans \(3y'=8y\), \(a\) et \(b\) valent…`,[R`\(a=3,\ b=8\)`,R`\(a=3,\ b=-8\)`,R`\(a=8,\ b=3\)`],1,R`On réécrit \(3y'-8y=0\).`);
+Q("forme",R`Dans \(2y+y'=0\), \(a\) vaut…`,[R`2`,R`1`,R`0`],1,R`\(a\) est le coefficient de \(y'\) : \(y'+2y=0\).`);
+Q("forme",R`Résoudre une équation différentielle, c'est trouver…`,[R`un nombre`,R`une seule fonction`,R`toutes les fonctions solutions`],2,R`Définition du cours.`);
+Q("forme",R`Dans \(ay'+by=c(x)\), on exige…`,[R`\(a\neq0\)`,R`\(b\neq0\)`,R`\(c\neq0\)`],0,R`Sinon il n'y a plus de \(y'\).`);
+Q("homo",R`Solutions de \(y'-4y=0\) ?`,[R`\(ke^{-4t}\)`,R`\(ke^{4t}\)`,R`\(4e^{kt}\)`],1,R`\(-\frac ba=-\frac{-4}{1}=4\).`);
+Q("homo",R`Solutions de \(2y'+7y=0\) ?`,[R`\(ke^{-\frac72 x}\)`,R`\(ke^{-\frac27 x}\)`,R`\(ke^{-\frac72}\)`],0,R`\(-\frac ba=-\frac72\), et la variable doit être dans l'exposant.`);
+Q("homo",R`Solutions de \(-5y'+2y=0\) ?`,[R`\(ke^{-\frac25 x}\)`,R`\(ke^{\frac25 x}\)`,R`\(ke^{\frac52 x}\)`],1,R`\(a=-5\), \(b=2\) : \(-\frac{2}{-5}=\frac25\).`);
+Q("homo",R`Solutions de \(2y'=6y\) ?`,[R`\(ke^{3x}\)`,R`\(ke^{-3x}\)`,R`\(ke^{12x}\)`],0,R`\(2y'-6y=0\) : \(-\frac{-6}{2}=3\).`);
+Q("homo",R`Solutions de \(3y'-0{,}6y=0\) ?`,[R`\(ke^{0{,}2x}\)`,R`\(ke^{-0{,}2x}\)`,R`\(ke^{1{,}8x}\)`],0,R`\(\frac{0{,}6}{3}=0{,}2\).`);
+Q("homo",R`Dans \(h(t)=ke^{-\frac ba t}\), \(k\) est…`,[R`un réel quelconque`,R`toujours positif`,R`égal à \(a\)`],0,R`\(k\in\mathbb R\) : une solution pour chaque valeur.`);
+Q("homo",R`\(f(x)=3e^{0{,}5x}\) est-elle solution de \(y'-0{,}5y=0\) ?`,[R`Oui`,R`Non, seul \(e^{0{,}5x}\) l'est`,R`Non, il faudrait \(k=0{,}5\)`],0,R`C'est \(ke^{0{,}5x}\) avec \(k=3\) (exo 1).`);
+Q("deriv",R`\((e^{-0{,}2t})'\) = ?`,[R`\(e^{-0{,}2t}\)`,R`\(-0{,}2e^{-0{,}2t}\)`,R`\(-0{,}2te^{-0{,}2t}\)`],1,R`\((e^{\lambda t})'=\lambda e^{\lambda t}\).`);
+Q("deriv",R`\((te^{5t})'\) = ?`,[R`\(5te^{5t}\)`,R`\(e^{5t}\)`,R`\(e^{5t}+5te^{5t}\)`],2,R`Produit : \(1\times e^{5t}+t\times5e^{5t}\).`);
+Q("deriv",R`\((xe^{-x})'\) = ?`,[R`\(-xe^{-x}\)`,R`\(e^{-x}-xe^{-x}\)`,R`\(e^{-x}+xe^{-x}\)`],1,R`\((e^{-x})'=-e^{-x}\).`);
+Q("deriv",R`Pour vérifier que \(f\) est solution de \(ay'+by=c(x)\), on calcule…`,[R`\(f(0)\)`,R`\(af'(x)+bf(x)\) et on compare à \(c(x)\)`,R`\(f'(x)\) seulement`],1,R`Méthode de l'exo 3.`);
+Q("deriv",R`\(u(x)=-e^{0{,}2x}\) : \(u'(x)-u(x)\) = ?`,[R`\(0{,}8e^{0{,}2x}\)`,R`\(-1{,}2e^{0{,}2x}\)`,R`\(0\)`],0,R`\(-0{,}2e^{0{,}2x}+e^{0{,}2x}=0{,}8e^{0{,}2x}\) (exo 3 b).`);
+Q("deriv",R`\(\theta(t)=(2t+1)e^{2t}\) : \(\theta'(t)\) = ?`,[R`\(2e^{2t}\)`,R`\((4t+4)e^{2t}\)`,R`\((4t+2)e^{2t}\)`],1,R`\(2e^{2t}+2(2t+1)e^{2t}=(4t+4)e^{2t}\).`);
+Q("part",R`Pour \(2y'+7y=5\), la solution constante est…`,[R`\(\frac52\)`,R`\(\frac57\)`,R`\(5\)`],1,R`\(y'=0\) donc \(7y=5\).`);
+Q("part",R`Exo 8 : \(g(x)=ax+b\) solution de \(2y'+4y=4x+4\). On obtient…`,[R`\(a=1,\ b=\frac12\)`,R`\(a=1,\ b=1\)`,R`\(a=2,\ b=2\)`],0,R`\(4ax+2a+4b=4x+4\) : \(4a=4\), \(2a+4b=4\).`);
+Q("part",R`Exo 9 : \(g(t)=ae^{-t}\) solution de \(y'+0{,}4y=1{,}8e^{-t}\). \(a\) = ?`,[R`\(4{,}5\)`,R`\(-3\)`,R`\(3\)`],1,R`\(-a+0{,}4a=-0{,}6a=1{,}8\).`);
+Q("part",R`Exo 7 : \(\theta(t)=ate^{-3t}\) solution de \(y'+3y=2e^{-3t}\). \(a\) = ?`,[R`\(2\)`,R`\(-\frac23\)`,R`\(6\)`],0,R`\(\theta'+3\theta=ae^{-3t}\) : les termes en \(te^{-3t}\) s'annulent.`);
+Q("part",R`Pourquoi cherche-t-on \(ate^{-3t}\) et pas \(ae^{-3t}\) pour \(y'+3y=2e^{-3t}\) ?`,[R`Parce que \(ae^{-3t}\) est solution de l'homogène : \(y'+3y\) donnerait 0`,R`Par habitude`,R`Parce que \(a\) doit être négatif`],0,R`\(-3\) est déjà la racine de l'homogène.`);
+Q("part",R`Exo 10 : \(p=(at+b)e^{-t}\), \(p'-2p=(-3at+a-3b)e^{-t}\). Avec \((6t+7)e^{-t}\) :`,[R`\(a=-2,\ b=-3\)`,R`\(a=2,\ b=3\)`,R`\(a=6,\ b=7\)`],0,R`\(-3a=6\) et \(a-3b=7\).`);
+Q("part",R`Exo 12 : \(u=Ae^{\frac x2}+B\), \(4u'+u=3e^{\frac x2}-1\) donne…`,[R`\(A=1,\ B=-1\)`,R`\(A=3,\ B=-1\)`,R`\(A=\frac34,\ B=-1\)`],0,R`\(4\times\frac A2+A=3A=3\) et \(B=-1\).`);
+Q("gen",R`Les solutions de \((E)\) s'obtiennent en faisant…`,[R`le produit homogène × particulière`,R`la somme homogène + particulière`,R`la différence`],1,R`Théorème fondamental.`);
+Q("gen",R`Solutions de \(2y'+7y=5\) ?`,[R`\(ke^{-\frac72 x}+\frac57\)`,R`\(\frac57e^{-\frac72 x}\)`,R`\(ke^{\frac72 x}+\frac57\)`],0,R`Application 1.`);
+Q("gen",R`Solutions de \(2y'-4y=4x+10\) sachant que \(-x-3\) en est une ?`,[R`\(ke^{2x}-x-3\)`,R`\(ke^{-2x}-x-3\)`,R`\(-x-3\) seulement`],0,R`\(-\frac{-4}{2}=2\) (exo 5).`);
+Q("gen",R`Solutions de \(y'-2y=e^{2x}\) sachant que \(xe^{2x}\) en est une ?`,[R`\((x+k)e^{2x}\)`,R`\(kxe^{2x}\)`,R`\((x+k)e^{-2x}\)`],0,R`\(ke^{2x}+xe^{2x}\), factorisé (exo 13).`);
+Q("ci",R`Exo 8 : \(y=ke^{-2x}+x+\frac12\) avec \(y(0)=2\). \(k\) = ?`,[R`\(2\)`,R`\(\frac32\)`,R`\(\frac52\)`],1,R`\(k+\frac12=2\).`);
+Q("ci",R`Exo 11 : \((x+k)e^{-x}\) prend la valeur 3 en 0. \(k\) = ?`,[R`\(3\)`,R`\(-3\)`,R`\(e^3\)`],0,R`\((0+k)\times1=3\).`);
+Q("ci",R`Exo 7 : \((2t+k)e^{-3t}\) s'annule en 1. \(k\) = ?`,[R`\(2\)`,R`\(-2\)`,R`\(0\)`],1,R`\((2+k)e^{-3}=0\) et \(e^{-3}\neq0\).`);
+Q("ci",R`Exo 9 : \(ke^{-0{,}4t}-3e^{-t}\) avec \(h(0)=0\). \(k\) = ?`,[R`\(3\)`,R`\(-3\)`,R`\(0\)`],0,R`\(k-3=0\).`);
+Q("ci",R`Exo 12 : \(ke^{-\frac x4}+e^{\frac x2}-1\) avec \(v_0(0)=0\). \(k\) = ?`,[R`\(1\)`,R`\(0\)`,R`\(-1\)`],1,R`\(k+1-1=0\).`);
+Q("etude",R`\(\lim\limits_{t\to+\infty}0{,}2te^{-0{,}2t}=0\). Conséquence graphique ?`,[R`Asymptote verticale \(t=0\)`,R`Asymptote horizontale \(y=0\)`,R`La courbe passe par l'origine`],1,R`Limite finie en \(+\infty\).`);
+Q("etude",R`\(f'(t)=(0{,}2-0{,}04t)e^{-0{,}2t}\) s'annule en…`,[R`\(t=0{,}2\)`,R`\(t=5\)`,R`\(t=25\)`],1,R`\(0{,}2/0{,}04=5\).`);
+Q("etude",R`Sur \([5;+\infty[\), \(f\) est…`,[R`croissante`,R`décroissante`,R`constante`],1,R`\(f'(t)<0\) pour \(t>5\).`);
+Q("etude",R`Le maximum de \(f(t)=0{,}2te^{-0{,}2t}\) vaut…`,[R`\(e^{-1}\approx0{,}37\)`,R`\(1\)`,R`\(0{,}2\)`],0,R`\(f(5)=0{,}2\times5\times e^{-1}\).`);
+Q("pieges",R`Copie : « solutions de \(2y'+7y=0\) : \(ke^{-\frac72}\) ». L'erreur ?`,[R`Il manque la variable dans l'exposant`,R`Le signe`,R`Aucune`],0,R`Erreur relevée dans tes notes : il faut \(ke^{-\frac72 x}\).`);
+Q("pieges",R`Copie : « \(ay'+by=0\) a pour solutions \(ke^{-\frac bt}\) ». L'erreur ?`,[R`Il faut \(ke^{-\frac ba t}\)`,R`Il faut \(ke^{\frac bt}\)`,R`Aucune`],0,R`Formule du cours.`);
+Q("pieges",R`Copie : « \(3y'=8y\), donc \(a=3\), \(b=8\), solutions \(ke^{-\frac83 t}\) ». L'erreur ?`,[R`Il fallait passer \(8y\) à gauche : \(b=-8\)`,R`\(a=8\)`,R`Aucune`],0,R`\(3y'-8y=0\) : solutions \(ke^{\frac83 t}\).`);
+Q("pieges",R`Copie : « \((te^{5t})'=5te^{5t}\) ». L'erreur ?`,[R`Oubli du terme \(e^{5t}\) de la dérivée du produit`,R`Il faut \(5e^{5t}\)`,R`Aucune`],0,R`\((uv)'=u'v+uv'\).`);
+Q("pieges",R`Copie (exo 6) : « \(f(0)=5\) donc \(k=5\) ». L'erreur ?`,[R`Oubli de la solution particulière : \(k+2=5\)`,R`\(e^0=0\)`,R`Aucune`],0,R`La condition s'applique à la solution générale.`);
+Q("pieges",R`Copie : « \(f\) est une solution particulière, donc les solutions sont \(f\) ». L'erreur ?`,[R`Il faut ajouter \(ke^{rt}\)`,R`Il faut multiplier par \(k\)`,R`Aucune`],0,R`Théorème fondamental.`);
+</script>
+<script>
+/* ---------- Poly : applications du cours et exercices 1 à 14 ---------- */
+const POLY=[
+{id:"A1",t:"Application 1",th:"gen",en:R`\((E)\ :\ 2y'+7y=5\) sur \(\mathbb R\).`,qs:[
+ [R`Vérifier que \(f(x)=\frac57\) est une solution particulière.`,R`Oui`,R`\(f'(x)=0\), donc \(2f'(x)+7f(x)=0+7\times\frac57=5\). \(f\) est une solution particulière de \((E)\).`],
+ [R`Solutions de \(2y'+7y=0\).`,R`\(h(x)=ke^{-\frac72 x}\)`,R`\(a=2\), \(b=7\), \(-\frac ba=-\frac72\). Les solutions sont les fonctions \(h(x)=ke^{-\frac72 x}\), \(k\in\mathbb R\). Attention : le \(x\) dans l'exposant (oublié dans tes notes).`],
+ [R`Solutions de \((E)\).`,R`\(g(x)=ke^{-\frac72 x}+\frac57\)`,R`Théorème fondamental : homogène + particulière. \(g(x)=ke^{-\frac72 x}+\frac57\), \(k\in\mathbb R\).`]]},
+{id:"A2",t:"Application 2",th:"ci",en:R`\((E)\ :\ y'-5y=e^{5t}\) sur \(]0;+\infty[\).`,qs:[
+ [R`Solutions de \(y'-5y=0\).`,R`\(ke^{5t}\)`,R`\(a=1\), \(b=-5\), \(-\frac ba=5\) : \(h(t)=ke^{5t}\), \(k\in\mathbb R\).`],
+ [R`Prouver que \(g(t)=te^{5t}\) est solution particulière.`,R`Oui`,R`\(g'(t)=e^{5t}+5te^{5t}\). \(g'(t)-5g(t)=e^{5t}+5te^{5t}-5te^{5t}=e^{5t}\).`],
+ [R`Ensemble des solutions de \((E)\).`,R`\((t+k)e^{5t}\)`,R`\(y(t)=ke^{5t}+te^{5t}=(t+k)e^{5t}\), \(k\in\mathbb R\).`],
+ [R`Solution qui s'annule en 1.`,R`\((t-1)e^{5t}\)`,R`\(y(1)=(1+k)e^{5}=0\). Comme \(e^5\neq0\) : \(k=-1\). \(f(t)=(t-1)e^{5t}\).`]]},
+{id:"E1",t:"Exercice 1",th:"homo",en:R`\(y'-0{,}5y=0\).`,qs:[
+ [R`\(f(x)=e^{0{,}5x}\) est-elle solution ?`,R`Oui`,R`\(f'(x)=0{,}5e^{0{,}5x}\) ; \(f'(x)-0{,}5f(x)=0\).`],
+ [R`\(g(x)=3e^{0{,}5x}\) est-elle solution ?`,R`Oui`,R`\(g'(x)=1{,}5e^{0{,}5x}\) ; \(1{,}5e^{0{,}5x}-0{,}5\times3e^{0{,}5x}=0\). C'est \(ke^{0{,}5x}\) avec \(k=3\).`]]},
+{id:"E2",t:"Exercice 2",th:"homo",en:R`Solutions des équations homogènes.`,qs:[
+ [R`a) \(y'+y=0\)`,R`\(ke^{-x}\)`,R`\(a=1\), \(b=1\), \(-\frac ba=-1\).`],
+ [R`b) \(2y+y'=0\)`,R`\(ke^{-2x}\)`,R`On réécrit \(y'+2y=0\) : \(a=1\), \(b=2\).`],
+ [R`c) \(-5y'+2y=0\)`,R`\(ke^{0{,}4x}\)`,R`\(a=-5\), \(b=2\) : \(-\frac{2}{-5}=\frac25=0{,}4\).`],
+ [R`d) \(2y'=6y\)`,R`\(ke^{3x}\)`,R`\(2y'-6y=0\) : \(a=2\), \(b=-6\), \(-\frac{-6}{2}=3\).`],
+ [R`e) \(3y'-0{,}6y=0\)`,R`\(ke^{0{,}2x}\)`,R`\(-\frac{-0{,}6}{3}=0{,}2\).`]]},
+{id:"E3",t:"Exercice 3",th:"deriv",en:R`Vérifier que la fonction donnée est une solution.`,qs:[
+ [R`a) \(f(x)=e^{-x}+2x\), \(y'+y=2x+2\)`,R`Oui`,R`\(f'(x)=-e^{-x}+2\). \(f'+f=-e^{-x}+2+e^{-x}+2x=2x+2\).`],
+ [R`b) \(u(x)=-e^{0{,}2x}\), \(y'-y=0{,}8e^{0{,}2x}\)`,R`Oui`,R`\(u'(x)=-0{,}2e^{0{,}2x}\). \(u'-u=-0{,}2e^{0{,}2x}+e^{0{,}2x}=0{,}8e^{0{,}2x}\).`],
+ [R`c) \(g(x)=\frac13(5e^{3x}-2)\), \(y'-3y=2\)`,R`Oui`,R`\(g'(x)=\frac13\times15e^{3x}=5e^{3x}\). \(g'-3g=5e^{3x}-(5e^{3x}-2)=2\).`],
+ [R`d) \(\theta(t)=(2t+1)e^{2t}\), \(y'-4y=-4te^{2t}\)`,R`Oui`,R`\(\theta'(t)=2e^{2t}+2(2t+1)e^{2t}=(4t+4)e^{2t}\). \(\theta'-4\theta=(4t+4-8t-4)e^{2t}=-4te^{2t}\).`]]},
+{id:"E4",t:"Exercice 4",th:"gen",en:R`\((E)\ :\ 3y'-y=2x-11\).`,qs:[
+ [R`\(f(x)=-2x+5\) est solution particulière.`,R`Oui`,R`\(f'(x)=-2\). \(3\times(-2)-(-2x+5)=-6+2x-5=2x-11\).`],
+ [R`Résoudre \(3y'-y=0\).`,R`\(ke^{\frac x3}\)`,R`\(a=3\), \(b=-1\), \(-\frac ba=\frac13\).`],
+ [R`Solutions de \((E)\).`,R`\(ke^{\frac x3}-2x+5\)`,R`\(y(x)=ke^{\frac x3}-2x+5\), \(k\in\mathbb R\).`]]},
+{id:"E5",t:"Exercice 5",th:"gen",en:R`\((E)\ :\ 2y'-4y=4x+10\).`,qs:[
+ [R`\(h(x)=-x-3\) est solution.`,R`Oui`,R`\(h'(x)=-1\). \(2\times(-1)-4(-x-3)=-2+4x+12=4x+10\).`],
+ [R`Solution générale de l'homogène.`,R`\(ke^{2x}\)`,R`\(-\frac{-4}{2}=2\).`],
+ [R`Toutes les solutions de \((E)\).`,R`\(ke^{2x}-x-3\)`,R`\(y(x)=ke^{2x}-x-3\), \(k\in\mathbb R\).`]]},
+{id:"E6",t:"Exercice 6",th:"ci",en:R`\((E)\ :\ 2y'+y=x^2+3x\).`,qs:[
+ [R`\(h(x)=x^2-x+2\) est solution.`,R`Oui`,R`\(h'(x)=2x-1\). \(2(2x-1)+x^2-x+2=x^2+3x\).`],
+ [R`Solution générale de l'homogène.`,R`\(ke^{-\frac x2}\)`,R`\(a=2\), \(b=1\), \(-\frac12\).`],
+ [R`Toutes les solutions de \((E)\).`,R`\(ke^{-\frac x2}+x^2-x+2\)`,R`Homogène + particulière, \(k\in\mathbb R\).`],
+ [R`Solution avec \(f(0)=5\).`,R`\(3e^{-\frac x2}+x^2-x+2\)`,R`\(f(0)=k\times1+0-0+2=k+2=5\iff k=3\).`]]},
+{id:"E7",t:"Exercice 7",th:"part",en:R`\((E)\ :\ \dfrac{dy}{dt}+3y=2e^{-3t}\).`,qs:[
+ [R`Solutions de \(y'+3y=0\).`,R`\(ke^{-3t}\)`,R`\(-\frac31=-3\).`],
+ [R`Réel \(a\) tel que \(\theta(t)=ate^{-3t}\) soit solution.`,R`\(a=2\)`,R`\(\theta'(t)=ae^{-3t}-3ate^{-3t}\). \(\theta'+3\theta=ae^{-3t}\). On veut \(ae^{-3t}=2e^{-3t}\), donc \(a=2\).`],
+ [R`Toutes les solutions de \((E)\).`,R`\((2t+k)e^{-3t}\)`,R`\(ke^{-3t}+2te^{-3t}=(2t+k)e^{-3t}\), \(k\in\mathbb R\).`],
+ [R`Solution qui s'annule en 1.`,R`\((2t-2)e^{-3t}\)`,R`\((2+k)e^{-3}=0\iff k=-2\).`]]},
+{id:"E8",t:"Exercice 8",th:"part",en:R`\((E)\ :\ 2y'+4y=4x+4\).`,qs:[
+ [R`Résoudre \(2y'+4y=0\).`,R`\(ke^{-2x}\)`,R`\(-\frac42=-2\).`],
+ [R`\(a\) et \(b\) pour que \(g(x)=ax+b\) soit solution.`,R`\(a=1\), \(b=\frac12\)`,R`\(g'(x)=a\). \(2a+4ax+4b=4x+4\) : \(4a=4\) donc \(a=1\) ; \(2a+4b=4\) donc \(b=\frac12\).`],
+ [R`Résoudre \((E)\).`,R`\(ke^{-2x}+x+\frac12\)`,R`\(k\in\mathbb R\).`],
+ [R`Solution avec \(y(0)=2\).`,R`\(\frac32e^{-2x}+x+\frac12\)`,R`\(k+\frac12=2\iff k=\frac32\).`]]},
+{id:"E9",t:"Exercice 9",th:"part",en:R`\((E)\ :\ \dfrac{dy}{dt}+0{,}4y=1{,}8e^{-t}\).`,qs:[
+ [R`Résoudre l'homogène.`,R`\(ke^{-0{,}4t}\)`,R`\(-\frac{0{,}4}{1}=-0{,}4\).`],
+ [R`\(a\) tel que \(g(t)=ae^{-t}\) soit solution.`,R`\(a=-3\)`,R`\(g'=-ae^{-t}\). \(-ae^{-t}+0{,}4ae^{-t}=-0{,}6ae^{-t}=1{,}8e^{-t}\iff a=-3\).`],
+ [R`Résoudre \((E)\) puis \(h\) avec \(h(0)=0\).`,R`\(h(t)=3e^{-0{,}4t}-3e^{-t}\)`,R`\(y(t)=ke^{-0{,}4t}-3e^{-t}\). \(h(0)=k-3=0\iff k=3\).`]]},
+{id:"E10",t:"Exercice 10",th:"part",en:R`\((E)\ :\ y'-2y=(6t+7)e^{-t}\).`,qs:[
+ [R`Résoudre \(y'-2y=0\).`,R`\(ke^{2t}\)`,R`\(-\frac{-2}{1}=2\).`],
+ [R`\(p(t)=(at+b)e^{-t}\) : trouver \(a\) et \(b\).`,R`\(a=-2\), \(b=-3\)`,R`\(p'(t)=ae^{-t}-(at+b)e^{-t}=(-at+a-b)e^{-t}\). \(p'-2p=(-3at+a-3b)e^{-t}\). Identification : \(-3a=6\) donc \(a=-2\) ; \(a-3b=7\) donc \(b=-3\).`],
+ [R`Toutes les solutions de \((E)\).`,R`\(ke^{2t}-(2t+3)e^{-t}\)`,R`\(k\in\mathbb R\).`]]},
+{id:"E11",t:"Exercice 11",th:"ci",prio:1,en:R`\((E)\ :\ y'+y=e^{-x}\).`,qs:[
+ [R`Résoudre \(y'+y=0\).`,R`\(ke^{-x}\)`,R`\(-\frac11=-1\).`],
+ [R`\(g(x)=xe^{-x}\) est solution particulière.`,R`Oui`,R`\(g'(x)=e^{-x}-xe^{-x}\). \(g'+g=e^{-x}\).`],
+ [R`Solution générale de \((E)\).`,R`\((x+k)e^{-x}\)`,R`\(ke^{-x}+xe^{-x}\), \(k\in\mathbb R\).`],
+ [R`Solution \(f\) qui vaut 3 en 0.`,R`\((x+3)e^{-x}\)`,R`\(f(0)=(0+k)\times1=k=3\).`]]},
+{id:"E12",t:"Exercice 12",th:"part",en:R`\((E)\ :\ 4v'+v=3e^{\frac x2}-1\) (écoulement dans un tube).`,qs:[
+ [R`Résoudre \(4v'+v=0\).`,R`\(ke^{-\frac x4}\)`,R`\(-\frac14\).`],
+ [R`\(A\), \(B\) pour \(u(x)=Ae^{\frac x2}+B\).`,R`\(A=1\), \(B=-1\)`,R`\(u'=\frac A2e^{\frac x2}\). \(4u'+u=2Ae^{\frac x2}+Ae^{\frac x2}+B=3Ae^{\frac x2}+B\). Donc \(3A=3\), \(B=-1\).`],
+ [R`Résoudre \((E)\).`,R`\(ke^{-\frac x4}+e^{\frac x2}-1\)`,R`\(k\in\mathbb R\).`],
+ [R`\(v_0\) avec \(v_0(0)=0\).`,R`\(v_0(x)=e^{\frac x2}-1\)`,R`\(k+1-1=0\iff k=0\).`]]},
+{id:"E13",t:"Exercice 13",th:"ci",prio:1,en:R`\((E)\ :\ y'-2y=e^{2x}\).`,qs:[
+ [R`\(u(x)=xe^{2x}\) est solution.`,R`Oui`,R`\(u'(x)=e^{2x}+2xe^{2x}\). \(u'-2u=e^{2x}\).`],
+ [R`Résoudre \(y'-2y=0\).`,R`\(ke^{2x}\)`,R`\(-\frac{-2}{1}=2\).`],
+ [R`Toutes les solutions de \((E)\).`,R`\((x+k)e^{2x}\)`,R`\(k\in\mathbb R\).`],
+ [R`Solution qui vaut 1 en 0.`,R`\((x+1)e^{2x}\)`,R`\(k=1\).`]]},
+{id:"E14A",t:"Exercice 14 · partie A",th:"part",prio:1,en:R`Perfusion de 5 minutes. \(f(t)\) en mL, \(t\) en min. \((E)\ :\ 5y'+y=e^{-0{,}2t}\).`,qs:[
+ [R`Solutions de \(5y'+y=0\) sur \([0;+\infty[\).`,R`\(ke^{-0{,}2t}\)`,R`\(-\frac15=-0{,}2\).`],
+ [R`\(a\) pour que \(h(t)=ate^{-0{,}2t}\) soit solution.`,R`\(a=0{,}2\)`,R`\(h'(t)=ae^{-0{,}2t}-0{,}2ate^{-0{,}2t}\). \(5h'+h=5ae^{-0{,}2t}-ate^{-0{,}2t}+ate^{-0{,}2t}=5ae^{-0{,}2t}\). Donc \(5a=1\), \(a=0{,}2\).`],
+ [R`Toutes les solutions de \((E)\).`,R`\(ke^{-0{,}2t}+0{,}2te^{-0{,}2t}\)`,R`\(k\in\mathbb R\).`],
+ [R`Expression de \(f(t)\).`,R`\(f(t)=0{,}2te^{-0{,}2t}\)`,R`Aucune trace de médicament à \(t=0\) : \(f(0)=0\), donc \(k=0\).`]]},
+{id:"E14B",t:"Exercice 14 · partie B",th:"etude",prio:1,en:R`\(f(t)=0{,}2te^{-0{,}2t}\) sur \([0;+\infty[\), courbe \((C)\).`,qs:[
+ [R`Limite en \(+\infty\) : sens, graphique, interprétation.`,R`\(\lim f=0\)`,R`La quantité tend vers 0. \((C)\) admet l'axe des abscisses (\(y=0\)) comme asymptote horizontale en \(+\infty\). À long terme, le médicament est éliminé de l'organisme.`],
+ [R`Prouver \(f'(t)=0{,}2e^{-0{,}2t}-0{,}04te^{-0{,}2t}\), signe, variations.`,R`max en \(t=5\)`,R`\(u=0{,}2t\), \(u'=0{,}2\) ; \(v=e^{-0{,}2t}\), \(v'=-0{,}2e^{-0{,}2t}\). \(f'=0{,}2e^{-0{,}2t}+0{,}2t\times(-0{,}2)e^{-0{,}2t}\). \(f'(t)=(0{,}2-0{,}04t)e^{-0{,}2t}\), du signe de \(0{,}2-0{,}04t\) : positif sur \([0;5[\), nul en 5, négatif ensuite. \(f\) croît de \(f(0)=0\) à \(f(5)=e^{-1}\approx0{,}37\) mL, puis décroît vers 0.`]]}];
+
+/* ---------- Nouveaux exercices corrigés (15 exercices, 4 niveaux) ---------- */
+const LVL={1:"Échauffement",2:"Standard",3:"Type BTS",4:"Chasse aux erreurs"};
+const EXTRA=[
+{id:"X1",t:"Nouvel exo 1 · Homogènes en série",th:"homo",lvl:1,en:R`Résoudre chaque équation homogène. Pense à remettre sous la forme \(ay'+by=0\) avant de lire \(a\) et \(b\).`,qs:[
+ [R`a) \(y'=3y\)`,R`\(ke^{3x}\)`,R`\(y'-3y=0\) : \(a=1\), \(b=-3\), \(-\frac ba=3\). Solutions : \(h(x)=ke^{3x}\), \(k\in\mathbb R\).`],
+ [R`b) \(4y'+2y=0\)`,R`\(ke^{-\frac x2}\)`,R`\(a=4\), \(b=2\), \(-\frac ba=-\frac24=-\frac12\). Solutions : \(h(x)=ke^{-\frac x2}\), \(k\in\mathbb R\).`],
+ [R`c) \(-2y'+y=0\)`,R`\(ke^{\frac x2}\)`,R`\(a=-2\), \(b=1\), \(-\frac ba=-\frac{1}{-2}=\frac12\). Deux signes moins donnent un plus : \(h(x)=ke^{\frac x2}\).`],
+ [R`d) \(y'+0{,}25y=0\)`,R`\(ke^{-0{,}25x}\)`,R`\(a=1\), \(b=0{,}25\) : \(h(x)=ke^{-0{,}25x}\), \(k\in\mathbb R\).`],
+ [R`e) \(0{,}5y'=-y\)`,R`\(ke^{-2x}\)`,R`On passe \(-y\) à gauche : \(0{,}5y'+y=0\). \(a=0{,}5\), \(b=1\), \(-\frac{1}{0{,}5}=-2\). Solutions : \(h(x)=ke^{-2x}\).`]]},
+{id:"X2",t:"Nouvel exo 2 · Élimination d'un médicament",th:"ci",lvl:1,en:R`On injecte 50 mg d'un médicament. La quantité \(q(t)\) (en mg) présente dans le sang au temps \(t\) (en heures) vérifie \(q'(t)=-0{,}1\,q(t)\) et \(q(0)=50\).`,qs:[
+ [R`Résoudre l'équation \(q'=-0{,}1q\).`,R`\(q(t)=ke^{-0{,}1t}\)`,R`On réécrit \(q'+0{,}1q=0\) : \(a=1\), \(b=0{,}1\), \(-\frac ba=-0{,}1\). Les solutions sont \(q(t)=ke^{-0{,}1t}\), \(k\in\mathbb R\).`],
+ [R`Déterminer \(q\) avec la condition \(q(0)=50\).`,R`\(q(t)=50e^{-0{,}1t}\)`,R`\(q(0)=k\times e^0=k=50\). Donc \(q(t)=50e^{-0{,}1t}\).`],
+ [R`Quantité restante au bout de 10 h (arrondie au centième).`,R`\(\approx18{,}39\) mg`,R`\(q(10)=50e^{-0{,}1\times10}=50e^{-1}\approx18{,}39\) mg.`],
+ [R`Au bout de combien de temps la quantité a-t-elle diminué de moitié (demi-vie) ?`,R`\(t=10\ln2\approx6{,}93\) h`,R`\(50e^{-0{,}1t}=25\iff e^{-0{,}1t}=\frac12\), donc \(-0{,}1t=\ln\frac12=-\ln2\), d'où \(t=10\ln2\approx6{,}93\) h, soit environ 6 h 56 min.`]]},
+{id:"X3",t:"Nouvel exo 3 · Solution ou pas ?",th:"deriv",lvl:1,en:R`Dans chaque cas, dire si la fonction est solution de l'équation. Attention : une des fonctions n'est <b>pas</b> solution.`,qs:[
+ [R`a) \(f(x)=3e^{-2x}+1\) et \(y'+2y=2\)`,R`Oui`,R`\(f'(x)=-6e^{-2x}\). \(f'+2f=-6e^{-2x}+6e^{-2x}+2=2\). C'est bien le second membre.`],
+ [R`b) \(g(t)=(t+1)e^{2t}\) et \(y'-2y=e^{2t}\)`,R`Oui`,R`Produit : \(g'(t)=1\times e^{2t}+(t+1)\times2e^{2t}=(2t+3)e^{2t}\). \(g'-2g=(2t+3-2t-2)e^{2t}=e^{2t}\).`],
+ [R`c) \(h(x)=x^2\) et \(y'-y=2x-x^2\)`,R`Oui`,R`\(h'(x)=2x\). \(h'-h=2x-x^2\). Égal au second membre pour tout \(x\).`],
+ [R`d) \(u(x)=e^{x}\) et \(y'+y=e^{x}\)`,R`Non`,R`\(u'(x)=e^x\). \(u'+u=2e^x\neq e^x\). La bonne solution exponentielle serait \(\frac12e^x\).`]]},
+{id:"X4",t:"Nouvel exo 4 · Second membre constant",th:"gen",lvl:2,en:R`\((E)\ :\ 4y'+2y=6\).`,qs:[
+ [R`Résoudre \((E_0)\ :\ 4y'+2y=0\).`,R`\(ke^{-\frac x2}\)`,R`\(-\frac ba=-\frac24=-\frac12\) : \(h(x)=ke^{-\frac x2}\), \(k\in\mathbb R\).`],
+ [R`Déterminer la solution constante \(g\) de \((E)\).`,R`\(g=3\)`,R`Une constante a une dérivée nulle : \(4\times0+2g=6\iff g=3\).`],
+ [R`En déduire les solutions de \((E)\).`,R`\(y(x)=ke^{-\frac x2}+3\)`,R`Théorème fondamental : \(y(x)=ke^{-\frac x2}+3\), \(k\in\mathbb R\).`],
+ [R`Solution \(f\) telle que \(f(0)=1\).`,R`\(f(x)=-2e^{-\frac x2}+3\)`,R`\(f(0)=k+3=1\iff k=-2\). Donc \(f(x)=3-2e^{-\frac x2}\).`]]},
+{id:"X5",t:"Nouvel exo 5 · Solution particulière affine",th:"part",lvl:2,en:R`\((E)\ :\ y'+3y=6x+5\).`,qs:[
+ [R`Résoudre \(y'+3y=0\).`,R`\(ke^{-3x}\)`,R`\(-\frac31=-3\) : \(h(x)=ke^{-3x}\), \(k\in\mathbb R\).`],
+ [R`Déterminer \(a\) et \(b\) pour que \(g(x)=ax+b\) soit solution de \((E)\).`,R`\(a=2\), \(b=1\)`,R`\(g'(x)=a\). \(a+3(ax+b)=3ax+(a+3b)=6x+5\). Identification : \(3a=6\) donc \(a=2\) ; \(a+3b=5\) donc \(b=1\). \(g(x)=2x+1\).`],
+ [R`Solutions de \((E)\).`,R`\(y(x)=ke^{-3x}+2x+1\)`,R`\(k\in\mathbb R\).`],
+ [R`Solution qui vérifie \(f(0)=0\).`,R`\(f(x)=-e^{-3x}+2x+1\)`,R`\(f(0)=k+1=0\iff k=-1\).`]]},
+{id:"X6",t:"Nouvel exo 6 · Affine avec a ≠ 1",th:"part",lvl:2,en:R`\((E)\ :\ 2y'-y=-x+3\).`,qs:[
+ [R`Résoudre \(2y'-y=0\).`,R`\(ke^{\frac x2}\)`,R`\(a=2\), \(b=-1\), \(-\frac ba=\frac12\) : \(h(x)=ke^{\frac x2}\).`],
+ [R`Trouver \(g(x)=ax+b\) solution de \((E)\).`,R`\(g(x)=x-1\)`,R`\(g'=a\). \(2a-(ax+b)=-ax+(2a-b)=-x+3\). Donc \(-a=-1\), \(a=1\) ; \(2a-b=3\), \(b=-1\).`],
+ [R`Solutions de \((E)\).`,R`\(y(x)=ke^{\frac x2}+x-1\)`,R`Vérification rapide de \(g\) : \(g'=1\), \(2\times1-(x-1)=3-x\). Juste. Donc \(y(x)=ke^{\frac x2}+x-1\), \(k\in\mathbb R\).`]]},
+{id:"X7",t:"Nouvel exo 7 · Exponentielle « différente »",th:"part",lvl:2,en:R`\((E)\ :\ y'+2y=6e^{x}\).`,qs:[
+ [R`Résoudre l'homogène.`,R`\(ke^{-2x}\)`,R`\(-\frac21=-2\).`],
+ [R`Trouver \(A\) pour que \(g(x)=Ae^{x}\) soit solution.`,R`\(A=2\)`,R`\(g'=Ae^x\). \(Ae^x+2Ae^x=3Ae^x=6e^x\iff A=2\). L'exposant \(x\) est différent de \(-2x\) : la forme \(Ae^x\) suffit.`],
+ [R`Solutions de \((E)\), puis celle qui vaut 5 en 0.`,R`\(f(x)=3e^{-2x}+2e^{x}\)`,R`\(y(x)=ke^{-2x}+2e^x\). \(y(0)=k+2=5\iff k=3\).`]]},
+{id:"X8",t:"Nouvel exo 8 · Même exponentielle : facteur t",th:"part",lvl:2,en:R`\((E)\ :\ 2y'+y=4e^{-0{,}5t}\).`,qs:[
+ [R`Résoudre \(2y'+y=0\).`,R`\(ke^{-0{,}5t}\)`,R`\(-\frac12=-0{,}5\). C'est la même exponentielle que dans le second membre : on cherchera donc une solution avec un facteur \(t\).`],
+ [R`Trouver \(A\) pour que \(g(t)=At\,e^{-0{,}5t}\) soit solution.`,R`\(A=2\)`,R`\(g'(t)=Ae^{-0{,}5t}-0{,}5At\,e^{-0{,}5t}\). \(2g'+g=2Ae^{-0{,}5t}-At\,e^{-0{,}5t}+At\,e^{-0{,}5t}\), soit \(2g'+g=2Ae^{-0{,}5t}\). Donc \(2A=4\), \(A=2\).`],
+ [R`Solutions de \((E)\).`,R`\((2t+k)e^{-0{,}5t}\)`,R`\(ke^{-0{,}5t}+2te^{-0{,}5t}=(2t+k)e^{-0{,}5t}\), \(k\in\mathbb R\).`],
+ [R`Solution telle que \(f(0)=1\).`,R`\(f(t)=(2t+1)e^{-0{,}5t}\)`,R`\(f(0)=(0+k)\times1=k=1\).`]]},
+{id:"X9",t:"Nouvel exo 9 · Forme (at + b)eᵗ",th:"part",lvl:2,en:R`\((E)\ :\ y'+y=(2t+3)e^{t}\).`,qs:[
+ [R`Résoudre \(y'+y=0\).`,R`\(ke^{-t}\)`,R`\(-\frac11=-1\).`],
+ [R`Trouver \(a\) et \(b\) pour que \(g(t)=(at+b)e^{t}\) soit solution.`,R`\(a=1\), \(b=1\)`,R`\(g'(t)=ae^t+(at+b)e^t=(at+a+b)e^t\). \(g'+g=(2at+a+2b)e^t\). Identification avec \((2t+3)e^t\) : \(2a=2\) donc \(a=1\) ; \(a+2b=3\) donc \(b=1\).`],
+ [R`Solutions de \((E)\).`,R`\(y(t)=ke^{-t}+(t+1)e^{t}\)`,R`\(k\in\mathbb R\). Ici on ne peut pas factoriser : les deux exponentielles sont différentes.`]]},
+{id:"X10",t:"Nouvel exo 10 · Forme Aeˣ + B",th:"ci",lvl:2,en:R`\((E)\ :\ 2y'+y=3e^{x}+4\).`,qs:[
+ [R`Résoudre l'homogène.`,R`\(ke^{-\frac x2}\)`,R`\(-\frac12\).`],
+ [R`Trouver \(A\) et \(B\) pour que \(g(x)=Ae^x+B\) soit solution.`,R`\(A=1\), \(B=4\)`,R`\(g'=Ae^x\). \(2Ae^x+Ae^x+B=3Ae^x+B=3e^x+4\). Donc \(3A=3\), \(A=1\) et \(B=4\).`],
+ [R`Solutions de \((E)\).`,R`\(ke^{-\frac x2}+e^x+4\)`,R`\(k\in\mathbb R\).`],
+ [R`Solution qui s'annule en 0.`,R`\(f(x)=-5e^{-\frac x2}+e^x+4\)`,R`\(f(0)=k+1+4=0\iff k=-5\). Piège : ne pas oublier \(e^0=1\) dans le terme \(e^x\).`]]},
+{id:"X11",t:"Nouvel exo 11 · Refroidissement d'un échantillon",th:"etude",lvl:3,en:R`Un échantillon sort d'un bain à 80 °C et refroidit dans une pièce à 20 °C. Sa température \(\theta(t)\) (en °C, \(t\) en minutes) vérifie \((E)\ :\ \theta'+0{,}05\,\theta=1\) et \(\theta(0)=80\).`,qs:[
+ [R`Résoudre l'équation homogène associée.`,R`\(ke^{-0{,}05t}\)`,R`\(-\frac{0{,}05}{1}=-0{,}05\) : \(h(t)=ke^{-0{,}05t}\), \(k\in\mathbb R\).`],
+ [R`Déterminer la solution constante de \((E)\).`,R`\(g=20\)`,R`\(0{,}05g=1\iff g=20\). C'est la température de la pièce.`],
+ [R`Exprimer \(\theta(t)\).`,R`\(\theta(t)=60e^{-0{,}05t}+20\)`,R`Solutions : \(ke^{-0{,}05t}+20\). \(\theta(0)=k+20=80\iff k=60\).`],
+ [R`Limite de \(\theta\) en \(+\infty\) et interprétation.`,R`\(\lim\theta=20\)`,R`\(\lim\limits_{t\to+\infty}e^{-0{,}05t}=0\), donc \(\lim\theta=20\). La courbe a une asymptote horizontale d'équation \(y=20\) : l'échantillon finit à la température de la pièce.`],
+ [R`Au bout de combien de temps l'échantillon est-il à 40 °C ?`,R`\(t=20\ln3\approx21{,}97\) min`,R`\(60e^{-0{,}05t}+20=40\iff e^{-0{,}05t}=\frac13\), donc \(-0{,}05t=-\ln3\), d'où \(t=20\ln3\approx21{,}97\) min, soit environ 22 min.`]]},
+{id:"X12",t:"Nouvel exo 12 · Perfusion de glucose",th:"etude",lvl:3,en:R`Pendant une perfusion à débit constant, la concentration \(C(t)\) de glucose ajouté (en g/L, \(t\) en heures) vérifie \((E)\ :\ C'+0{,}2C=0{,}4\) et \(C(0)=0\).`,qs:[
+ [R`Résoudre \((E)\).`,R`\(C(t)=ke^{-0{,}2t}+2\)`,R`Homogène : \(ke^{-0{,}2t}\). Constante : \(0{,}2g=0{,}4\iff g=2\). Solutions : \(ke^{-0{,}2t}+2\), \(k\in\mathbb R\).`],
+ [R`Exprimer \(C(t)\).`,R`\(C(t)=2-2e^{-0{,}2t}\)`,R`\(C(0)=k+2=0\iff k=-2\).`],
+ [R`Calculer \(C'(t)\) et en déduire le sens de variation.`,R`croissante`,R`\(C'(t)=-2\times(-0{,}2)e^{-0{,}2t}=0{,}4e^{-0{,}2t}>0\) car une exponentielle est toujours positive. \(C\) est croissante sur \([0;+\infty[\).`],
+ [R`Limite en \(+\infty\) et interprétation.`,R`\(\lim C=2\) g/L`,R`\(e^{-0{,}2t}\to0\), donc \(C(t)\to2\). La concentration se stabilise à 2 g/L (asymptote \(y=2\)).`],
+ [R`À partir de quand la concentration dépasse-t-elle 1,8 g/L ?`,R`\(t>5\ln10\approx11{,}51\) h`,R`\(2-2e^{-0{,}2t}>1{,}8\iff e^{-0{,}2t}<0{,}1\), donc \(-0{,}2t<\ln0{,}1=-\ln10\), d'où \(t>5\ln10\approx11{,}51\) h. Attention : diviser par \(-0{,}2\) change le sens de l'inégalité.`]]},
+{id:"X13",t:"Nouvel exo 13 · Prise orale d'un médicament (type BTS)",th:"etude",lvl:3,en:R`<b>Partie A.</b> La concentration \(f(t)\) d'un médicament dans le sang (en mg/L, \(t\) en heures) est solution de \((E)\ :\ y'+0{,}5y=2e^{-0{,}5t}\) avec \(f(0)=0\).<br><b>Partie B.</b> Étude de \(f\) sur \([0;+\infty[\).`,qs:[
+ [R`A1. Résoudre \(y'+0{,}5y=0\).`,R`\(ke^{-0{,}5t}\)`,R`\(-\frac{0{,}5}{1}=-0{,}5\).`],
+ [R`A2. Trouver \(a\) pour que \(g(t)=at\,e^{-0{,}5t}\) soit solution de \((E)\).`,R`\(a=2\)`,R`\(g'(t)=ae^{-0{,}5t}-0{,}5at\,e^{-0{,}5t}\). \(g'+0{,}5g=ae^{-0{,}5t}\) (les termes en \(te^{-0{,}5t}\) s'annulent). Donc \(a=2\).`],
+ [R`A3. Solutions de \((E)\), puis expression de \(f\).`,R`\(f(t)=2t\,e^{-0{,}5t}\)`,R`\(y(t)=(2t+k)e^{-0{,}5t}\). \(f(0)=k=0\). Donc \(f(t)=2te^{-0{,}5t}\).`],
+ [R`B1. Limite de \(f\) en \(+\infty\) et interprétation.`,R`\(\lim f=0\)`,R`Par croissances comparées, \(\lim\limits_{t\to+\infty}te^{-0{,}5t}=0\). Asymptote horizontale \(y=0\) : le médicament est éliminé à long terme.`],
+ [R`B2. Montrer que \(f'(t)=(2-t)e^{-0{,}5t}\), puis dresser le tableau de variations.`,R`max en \(t=2\)`,R`\(u=2t\), \(u'=2\) ; \(v=e^{-0{,}5t}\), \(v'=-0{,}5e^{-0{,}5t}\). \(f'=2e^{-0{,}5t}+2t\times(-0{,}5)e^{-0{,}5t}\), soit \(f'(t)=(2-t)e^{-0{,}5t}\). Signe de \(2-t\) : \(f\) croît sur \([0;2]\), décroît sur \([2;+\infty[\).`],
+ [R`B3. Concentration maximale (au centième).`,R`\(f(2)=4e^{-1}\approx1{,}47\) mg/L`,R`\(f(2)=2\times2\times e^{-1}=4e^{-1}\approx1{,}47\) mg/L, atteinte 2 h après la prise.`]]},
+{id:"X14",t:"Nouvel exo 14 · Charge d'un condensateur",th:"gen",lvl:3,en:R`Dans un circuit d'appareil de mesure, la tension \(u(t)\) (en V, \(t\) en s) aux bornes d'un condensateur vérifie \((E)\ :\ 0{,}5u'+u=10\) et \(u(0)=0\).`,qs:[
+ [R`Résoudre \((E)\).`,R`\(u(t)=ke^{-2t}+10\)`,R`Homogène : \(-\frac{1}{0{,}5}=-2\), donc \(ke^{-2t}\). Constante : \(u=10\). Solutions : \(ke^{-2t}+10\), \(k\in\mathbb R\).`],
+ [R`Exprimer \(u(t)\).`,R`\(u(t)=10-10e^{-2t}\)`,R`\(u(0)=k+10=0\iff k=-10\).`],
+ [R`Vers quelle valeur tend la tension ?`,R`10 V`,R`\(e^{-2t}\to0\), donc \(u(t)\to10\) : le condensateur est chargé sous 10 V.`],
+ [R`Au bout de combien de temps atteint-on 95 % de la charge (9,5 V) ?`,R`\(t=\frac{\ln20}{2}\approx1{,}50\) s`,R`\(10-10e^{-2t}=9{,}5\iff e^{-2t}=0{,}05\), donc \(-2t=\ln0{,}05=-\ln20\), d'où \(t=\frac{\ln20}{2}\approx1{,}50\) s.`]]},
+{id:"X15",t:"Nouvel exo 15 · Corrige la copie",th:"pieges",lvl:4,en:R`Voici la copie d'un élève pour \((E)\ :\ 3y'+6y=12\), avec \(y(0)=0\).<br>« 1. \(a=3\), \(b=6\), les solutions de \((E_0)\) sont \(ke^{-\frac36x}=ke^{-0{,}5x}\).<br>2. La solution constante est \(g=\frac{12}{3}=4\).<br>3. \(y(0)=0\) donc \(k=0\), et \(f(x)=4\). »<br>Trouve et corrige les trois erreurs.`,qs:[
+ [R`Erreur de la ligne 1.`,R`\(ke^{-2x}\)`,R`a et b inversés : \(-\frac ba=-\frac63=-2\), pas \(-\frac36\). Solutions de \((E_0)\) : \(ke^{-2x}\).`],
+ [R`Erreur de la ligne 2.`,R`\(g=2\)`,R`Pour une constante, \(y'=0\) : il reste \(6g=12\), donc \(g=\frac{12}{6}=2\). On divise par \(b\), pas par \(a\).`],
+ [R`Erreur de la ligne 3, et bonne réponse finale.`,R`\(f(x)=2-2e^{-2x}\)`,R`La condition s'applique à la solution générale \(ke^{-2x}+2\) : \(y(0)=k+2=0\iff k=-2\). Donc \(f(x)=2-2e^{-2x}\). (Indice que la copie était fausse : \(f(x)=4\) ne vérifie même pas \(f(0)=0\).)`]]}];
+const ALLEX=POLY.concat(EXTRA);
+</script>
+<script>
+/* ---------- Outils ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.random()*a.length|0];
+const fr=(x,d=1)=>{const r=Math.round(x*10**d)/10**d;return r.toLocaleString("fr-FR",{maximumFractionDigits:d});};
+function tex(el){try{if(el&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});}catch(e){}}
+function load(key,def){try{const o=JSON.parse(localStorage.getItem(key)||"null");return o?Object.assign(def,o):def;}catch(e){return def;}}
+function persist(key,obj){try{localStorage.setItem(key,JSON.stringify(obj));}catch(e){}}
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+function fmtD(k){const [y,m,d]=k.split("-").map(Number);return d+" "+MOIS[m-1];}
+
+/* Nombres : fractions et TeX */
+function toFrac(x){for(let d=1;d<=400;d++){const n=Math.round(x*d);if(Math.abs(n-x*d)<1e-7)return [n,d];}return null;}
+function tn(x){if(Math.abs(x-Math.round(x))<1e-9){const v=Math.round(x);return String(v);}
+ const f=toFrac(x);if(f){const [n,d]=f;if(100%d===0)return String(Math.round(x*100)/100).replace(".","{,}");return (n<0?"-":"")+R`\frac{${Math.abs(n)}}{${d}}`;}
+ return String(Math.round(x*1000)/1000).replace(".","{,}");}
+/* texte : 8/3, -3,5 */
+function tt(x){if(Math.abs(x-Math.round(x))<1e-9)return String(Math.round(x)).replace("-","−");const f=toFrac(x);
+ if(f&&100%f[1]!==0)return (f[0]<0?"−":"")+Math.abs(f[0])+"/"+f[1];return fr(x,3).replace("-","−");}
+/* combinaison linéaire : [[2,"y'"],[-4,"y"]] -> 2y'-4y */
+function lin(terms){let s="";terms.filter(t=>Math.abs(t[0])>1e-12).forEach(([c,sym],i)=>{const neg=c<0,a=Math.abs(c);
+ let body=sym?(Math.abs(a-1)<1e-12?sym:tn(a)+sym):tn(a);
+ s+=i===0||s===""?(neg?"-":"")+body:(neg?" - ":" + ")+body;});return s||"0";}
+const ex=(r,v)=>Math.abs(r-1)<1e-12?v:Math.abs(r+1)<1e-12?"-"+v:tn(r)+v;
+const E=(r,v)=>R`e^{${ex(r,v)}}`;
+const co=(x,s)=>lin([[x,s]]);
+const pms=(x,s)=>x<0?"-"+lin([[-x,s]]):"+"+lin([[x,s]]);
+const pm=x=>x<0?"-"+tn(-x):"+"+tn(x);
+const pn=x=>x<0?"("+tn(x)+")":tn(x);
+const cE=(c,r,v)=>co(c,E(r,v));
+function parseNum(s){s=String(s).trim().replace(/\s/g,"").replace(/−/g,"-").replace(/,/g,".");if(!s)return NaN;
+ let m=s.match(/^([+-]?\d*\.?\d+)\/([+-]?\d*\.?\d+)$/);if(m){const d=+m[2];return d?+m[1]/d:NaN;}
+ m=s.match(/^[+-]?(\d+\.?\d*|\.\d+)$/);return m?Number(s):NaN;}
+const near=(a,b)=>Math.abs(a-b)<=Math.max(0.011*Math.abs(b),0.006);
+
+/* ---------- Suivi (stockage) ---------- */
+const K_ACT="ilyan-ed-activity-v1",K_PROG="ilyan-ed-prog-v1",K_CTRL="ilyan-ed-ctrl-v1",K_CARDS="ilyan-ed-cards-v1",K_SK="ilyan-ed-skill-v1";
+const AS=load(K_ACT,{days:{}});
+const PS=load(K_PROG,{done:{},self:{},poly:{}});if(!PS.poly)PS.poly={};
+const CS=load(K_CTRL,{hist:[]});
+let LB={};try{LB=JSON.parse(localStorage.getItem(K_CARDS)||"{}")||{};}catch(e){LB={};}
+const SK=load(K_SK,{comp:{},xp:0,badges:{},cnt:{},errs:{},reviews:0,lastView:null});
+const KINDS={cartes:"Cartes",quiz:"Quiz",exos:"Exercices",poly:"Poly",courbes:"Courbes",controle:"Contrôle",seance:"Séance"};
+function day(){const k=dkey(new Date());return AS.days[k]||(AS.days[k]={acts:0,by:{},th:{}});}
+function logAct(kind){try{const d=day();d.acts++;d.by[kind]=(d.by[kind]||0)+1;persist(K_ACT,AS);}catch(e){}}
+function logTheme(theme,ok,n){try{if(!n)return;const d=day();const t=d.th[theme]||(d.th[theme]=[0,0]);t[0]+=ok;t[1]+=n;persist(K_ACT,AS);}catch(e){}}
+
+/* ---------- Compétences, XP, badges, révisions espacées ---------- */
+const COMPS=THEMES.filter(t=>t[0]!=="pieges");
+const CNAME=Object.fromEntries(COMPS);
+const IV=[1,3,7,14,30];
+function addDays(k,n){const [y,m,d]=k.split("-").map(Number);return dkey(new Date(y,m-1,d+n));}
+const LEVELS=[[0,"Débutant en équations"],[500,"Résolveur d'homogènes"],[1500,"Chasseur de solutions particulières"],[3000,"Maître des conditions initiales"],[5000,"Expert BTS équa diff"]];
+function levelOf(xp){let i=0;LEVELS.forEach((l,j)=>{if(xp>=l[0])i=j;});return i;}
+function stLab(s){return s<40?[0,"Non acquis"]:s<70?[1,"En apprentissage"]:s<85?[2,"En consolidation"]:[3,"Maîtrisé"];}
+const BADGES=[
+ ["homo","Roi de l'exponentielle","5 équations homogènes parfaites",()=>(SK.cnt.homo_p||0)>=5],
+ ["deriv","Dériveur","5 dérivées ou vérifications parfaites",()=>(SK.cnt.deriv_p||0)+(SK.cnt.verif_p||0)>=5],
+ ["part","Identificateur","5 solutions particulières parfaites",()=>(SK.cnt.ppoly_p||0)+(SK.cnt.pexp_p||0)+(SK.cnt.pres_p||0)>=5],
+ ["ci","Condition initiale","5 conditions initiales parfaites",()=>(SK.cnt.ci_p||0)>=5],
+ ["complet","Résolution complète","3 résolutions complètes parfaites",()=>(SK.cnt.complet_p||0)>=3],
+ ["poly","Poly maîtrisé","8 exercices du poly réussis seul",()=>Object.values(PS.poly).filter(p=>p.r===2).length>=8],
+ ["courbes","Œil de lynx","3 défis Courbes réussis",()=>(SK.cnt.courbes_p||0)>=3],
+ ["bts","Prêt pour le BTS","Un contrôle à 15/20 ou plus",()=>CS.hist.some(h=>h.note>=15)],
+ ["regulier","Révisions régulières","5 révisions espacées réussies",()=>SK.reviews>=5],
+ ["cible","Points faibles attaqués","3 séances ciblées terminées",()=>(SK.cnt.seance||0)>=3]];
+function checkBadges(){const nb=[];BADGES.forEach(([id,n,,f])=>{try{if(!SK.badges[id]&&f()){SK.badges[id]=dkey(new Date());nb.push(n);}}catch(e){}});return nb;}
+let toastT;function toast(t){let el=document.querySelector(".toast");if(!el){el=document.createElement("div");el.className="toast";el.setAttribute("role","status");document.body.appendChild(el);}el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2800);}
+function award(comp,ratio,o={}){if(!comp||!CNAME[comp])return 0;try{
+ const today=dkey(new Date());const c=SK.comp[comp]||(SK.comp[comp]={s:0,n:0,step:0,next:null,last:null});
+ const h=o.hints||0,hf=h===0?1:h===1?0.8:0.6;const r=Math.max(0,Math.min(1,ratio||0)),rr=r*hf;
+ const wasDue=c.n>0&&c.next&&c.next<=today;const w=o.weight||0.35;
+ c.s=c.n===0?Math.round(rr*60):Math.round(c.s+w*(rr*100-c.s));c.n++;
+ c.last={d:today,r:Math.round(r*100),h};
+ if(rr>=0.7){if(!c.next||c.next<=today){c.step=Math.min(c.step+1,IV.length);c.next=addDays(today,IV[c.step-1]);}}else{c.step=0;c.next=addDays(today,1);}
+ if(c.step<2)c.s=Math.min(c.s,84);c.s=Math.max(0,Math.min(100,c.s));
+ let xp=Math.round((o.base||100)*r*hf);if(wasDue&&rr>=0.7){xp+=50;SK.reviews++;}
+ SK.xp+=xp;const k=o.kind||comp;SK.cnt[k]=(SK.cnt[k]||0)+1;if(r>=0.999)SK.cnt[k+"_p"]=(SK.cnt[k+"_p"]||0)+1;
+ const nb=checkBadges();persist(K_SK,SK);
+ if(!o.quiet&&(xp||nb.length))toast((xp?`+${xp} XP`:"")+(nb.length?`${xp?" · ":""}Badge : ${nb.join(", ")}`:""));return xp;}catch(e){return 0;}}
+function dueComps(){const t=dkey(new Date());return COMPS.filter(([id])=>{const c=SK.comp[id];return c&&c.n>0&&c.next&&c.next<=t;});}
+const ERRCAT={signe:"Erreur de signe",inv:"a et b inversés",diva:"Division par a oubliée",forme:"Équation pas remise en forme",deriv:"Dérivée d'un produit",chain:"Coefficient de l'exponentielle oublié",partci:"Condition initiale sans la particulière",ident:"Identification des coefficients",autre:"Calcul à reprendre"};
+function logErrs(list){list.forEach(c=>{SK.errs[c]=(SK.errs[c]||0)+1;});persist(K_SK,SK);}
+
+/* ---------- Programme ---------- */
+function drawProg(){let h="";WEEKS.forEach((w,wi)=>{h+=`<div style="display:grid;gap:8px"><div class="weekhead"><span class="tag">${w[0]}</span><h3>${w[1]}</h3></div><div class="seances">`;
+ SEANCES.slice(wi*4,wi*4+4).forEach(s=>{const d=PS.done[s[0]];h+=`<label class="seance${d?" done":""}"><input type="checkbox" data-s="${s[0]}" ${d?"checked":""}><span><span class="code">${s[0]}</span><b>${esc(s[1])}</b> ${d?`<span class="when">· faite le ${fmtD(d)}</span>`:""}</span><span class="todo">${s[2]}</span><span class="src">${esc(s[3])}</span></label>`;});
+ h+=`</div></div>`;});const z=$("#prog-zone");z.innerHTML=h;tex(z);
+ z.querySelectorAll("input[data-s]").forEach(i=>i.onchange=()=>{if(i.checked){PS.done[i.dataset.s]=dkey(new Date());logAct("seance");}else delete PS.done[i.dataset.s];persist(K_PROG,PS);drawProg();});}
+$("#prio-zone").innerHTML=PRIOS.map((p,i)=>`<div class="prio"><span class="n">${i+1}</span><span><b>${p[0]}</b> <span class="where">· ${p[1]}</span></span><span class="par">${p[2]}</span></div>`).join("");
+
+/* ---------- Cartes ---------- */
+const CARD_THEMES=[["all","Tous les thèmes"],...COMPS];
+$("#fc-cat").innerHTML=CARD_THEMES.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+$("#qz-cat").innerHTML=[["all","Tous les thèmes"],...THEMES].map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+const box=id=>LB[id]||1;
+function setBox(id,b){LB[id]=Math.max(1,Math.min(5,b));try{localStorage.setItem(K_CARDS,JSON.stringify(LB));}catch(e){}drawBoxes();}
+const cardsOf=t=>t==="all"?CARDS:CARDS.filter(c=>c.t===t);
+function drawBoxes(){const n=[0,0,0,0,0];cardsOf($("#fc-cat").value).forEach(c=>n[box(c.id)-1]++);const lab=["à revoir","fragile","en cours","presque","acquis"];
+ $("#fc-boxes").innerHTML=n.map((x,i)=>`<div class="box"><b>${x}</b><small>boîte ${i+1}<br>${lab[i]}</small></div>`).join("");}
+let fc={};
+function fcStart(){const list=shuffle(cardsOf($("#fc-cat").value)).sort((a,b)=>box(a.id)-box(b.id));fc={deck:list.slice(0,12),i:0,ok:0,res:{}};fcShow(false);}
+function fcShow(flipped){const z=$("#fc-zone");
+ if(fc.i>=fc.deck.length){if(!fc.logged){fc.logged=1;logAct("cartes");Object.entries(fc.res).forEach(([t,r])=>{logTheme(t,r[0],r[1]);award(t,r[0]/r[1],{base:8*r[1],kind:"cartes",weight:0.15});});}
+  z.innerHTML=`<div class="panel"><p class="score">Série terminée : ${fc.ok} / ${fc.deck.length} sues</p><p class="note">Les cartes ratées reviendront en premier à la prochaine série.</p><div><button id="fc-again">Nouvelle série</button></div></div>`;$("#fc-again").onclick=fcStart;return;}
+ const c=fc.deck[fc.i];
+ z.innerHTML=`<div class="progressbar"><i style="width:${fc.i/fc.deck.length*100}%"></i></div>
+ <div class="card${flipped?" back":""}" id="fc-card" tabindex="0" role="button" aria-label="Retourner la carte"><div><span class="tag">${TNAME[c.t]} · boîte ${box(c.id)}</span><div class="w" style="margin-top:8px">${flipped?c.a:c.q}</div>${flipped?`<div class="hint">${c.q}</div>`:`<div class="hint">Réponds dans ta tête, puis touche la carte</div>`}</div></div>
+ ${flipped?`<div class="row"><button class="ghost" id="fc-no">À revoir</button><button id="fc-yes">Je savais</button></div>`:""}
+ <p class="note">Carte ${fc.i+1} sur ${fc.deck.length}</p>`;tex(z);
+ const card=$("#fc-card");card.onclick=()=>fcShow(!flipped);card.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();fcShow(!flipped);}};
+ if(flipped){const r=fc.res[c.t]||(fc.res[c.t]=[0,0]);
+  $("#fc-yes").onclick=()=>{setBox(c.id,box(c.id)+1);fc.ok++;r[0]++;r[1]++;fc.i++;fcShow(false);};
+  $("#fc-no").onclick=()=>{setBox(c.id,1);r[1]++;fc.i++;fcShow(false);};}}
+$("#fc-start").onclick=fcStart;$("#fc-cat").onchange=()=>{drawBoxes();fcStart();};
+
+/* ---------- Quiz ---------- */
+let qz={};
+function qzStart(list){const t=$("#qz-cat").value;qz={qs:list||shuffle(t==="all"?QCM:QCM.filter(q=>q.t===t)).slice(0,10),i:0,ok:0,res:{},wrong:[]};qzShow();}
+function qzShow(){const z=$("#qz-zone");
+ if(qz.i>=qz.qs.length){logAct("quiz");Object.entries(qz.res).forEach(([t,r])=>{logTheme(t,r[0],r[1]);award(t,r[0]/r[1],{base:12*r[1],kind:"quiz",weight:0.2});});
+  const n=qz.qs.length,m=qz.ok>=0.9*n?"Excellent !":qz.ok>=0.7*n?"Très bien.":qz.ok>=0.5*n?"C'est en route, continue.":"Reprends les Fiches puis les Cartes de ce thème.";const wr=qz.wrong.slice();
+  z.innerHTML=`<div class="panel"><p class="score">${qz.ok} / ${n}</p><p>${m}</p><div class="row">${wr.length?`<button class="hot" id="qz-rev">Revoir mes ${wr.length} erreur${wr.length>1?"s":""}</button>`:""}<button id="qz-again">Nouveau quiz</button></div></div>`;
+  $("#qz-again").onclick=()=>qzStart();if(wr.length)$("#qz-rev").onclick=()=>qzStart(shuffle(wr));return;}
+ const q=qz.qs[qz.i];const order=shuffle(q.opts.map((o,i)=>i));
+ z.innerHTML=`<div class="progressbar"><i style="width:${qz.i/qz.qs.length*100}%"></i></div><div class="panel"><span class="tag">${TNAME[q.t]} · question ${qz.i+1} / ${qz.qs.length}</span><p class="q">${q.q}</p><div class="opts">${order.map(i=>`<button class="opt" data-i="${i}">${q.opts[i]}</button>`).join("")}</div><div id="qz-fb"></div></div>`;tex(z);
+ z.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,good=i===q.a;const r=qz.res[q.t]||(qz.res[q.t]=[0,0]);r[1]++;if(good){qz.ok++;r[0]++;}else qz.wrong.push(q);
+  z.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add("right");});if(!good)b.classList.add("wrong");
+  $("#qz-fb").innerHTML=`<div class="fb ${good?"ok":"ko"}" style="margin-top:10px">${good?"Juste.":"Faux."} ${q.why}</div><div style="margin-top:10px"><button id="qz-next">${qz.i+1<qz.qs.length?"Question suivante":"Voir le score"}</button></div>`;tex($("#qz-fb"));
+  $("#qz-next").onclick=()=>{qz.i++;qzShow();};$("#qz-next").focus();});}
+$("#qz-start").onclick=()=>qzStart();$("#qz-cat").onchange=()=>qzStart();
+
+/* ---------- Exercices : générateurs ---------- */
+const V=()=>pick(["x","t"]);
+const D=(o,p,r,cat)=>({o,p,r,cat});
+const GEN={
+homo:{name:"Équation homogène",comp:"homo",desc:"Résoudre ay' + by = 0, écrite sous des formes variées.",make(){
+ const v=V();let a=pick([1,1,2,3,4,5,-2,-5]);let b=pick([-8,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8]);if(Math.abs(a)<=3&&Math.random()<0.25)b=pick([0.5,-0.6,0.2,-0.4]);
+ const r=-b/a,f=Math.random()*3|0;
+ const eq=f===0?lin([[a,"y'"],[b,"y"]])+"=0":f===1?lin([[b,"y"],[a,"y'"]])+"=0":lin([[a,"y'"]])+"="+lin([[-b,"y"]]);
+ return {enonce:R`<p>Résoudre l'équation homogène \((E_0)\ :\ ${eq}\), d'inconnue une fonction de la variable \(${v}\).</p>`,
+  fields:[{id:"r",label:R`Les solutions s'écrivent \(h(${v})=k\,e^{r${v}}\). Valeur de \(r\) :`,ans:r,comp:"homo"}],
+  ctx:{a,b,f},
+  hints:[R`Mets tout du même côté : \(ay'+by=0\).`,R`\(a\) est le coefficient de \(y'\), \(b\) celui de \(y\), chacun avec son signe.`,R`\(r=-\dfrac ba\).`],
+  corr:R`<div class="step"><span class="n">1</span><span>${f===0?R`L'équation est déjà sous la forme \(ay'+by=0\).`:R`On la remet sous la forme \(ay'+by=0\) : \(${lin([[a,"y'"],[b,"y"]])}=0\).`} Donc \(a=${tn(a)}\) et \(b=${tn(b)}\).</span></div>
+  <div class="step"><span class="n">2</span><span>\(r=-\dfrac ba=-\dfrac{${tn(b)}}{${tn(a)}}=${tn(r)}\).</span></div>
+  <div class="step"><span class="n">3</span><span>Les solutions de \((E_0)\) sont les fonctions définies sur \(\mathbb R\) par \(h(${v})=k\,${E(r,v)}\), avec \(k\in\mathbb R\).</span></div>`};},
+ diag:{r:(u,c)=>near(u,c.b/c.a)?D("Tu as écrit b/a au lieu de −b/a.","Le signe moins fait partie de la formule.","Écris d'abord −b/a avec les parenthèses, puis simplifie les signes.","signe"):near(u,-c.a/c.b)?D("Tu as inversé a et b.","Le coefficient de y' (a) va au dénominateur.","Entoure a (devant y') et b (devant y) avant d'appliquer la formule.","inv"):(c.a!==1&&near(u,-c.b))?D("Tu as oublié de diviser par a.","r = −b/a : a ne vaut pas 1 ici.","Lis toujours a, même quand il est caché.","diva"):(c.f>0&&(near(u,c.b/c.a)||near(u,-(-c.b)/c.a)))?D("L'équation n'a pas été remise en forme.","Quand un terme change de côté, il change de signe.","Commence toujours par écrire ay' + by = 0.","forme"):null}},
+deriv:{name:"Dériver un produit",comp:"deriv",desc:"Dériver (αt + β)·e^(λt) et écrire le résultat sous la forme (Pt + Q)·e^(λt).",make(){
+ const v=V(),al=pick([1,2,3,-1,-2,0.2]),be=pick([0,1,2,3,-1,-3,5]),la=pick([-3,-2,-1,-0.5,-0.2,0.5,2,3]);const P=al*la,Q=al+be*la;
+ const u=lin([[al,v],[be,""]]);const fx=be===0?R`${lin([[al,v]])}\,${E(la,v)}`:R`(${u})\,${E(la,v)}`;
+ return {enonce:R`<p>Dériver \(f(${v})=${fx}\). On écrira \(f'(${v})=(P${v}+Q)\,${E(la,v)}\).</p>`,
+  fields:[{id:"P",label:R`\(P=\)`,ans:P},{id:"Q",label:R`\(Q=\)`,ans:Q}],ctx:{al,be,la},
+  hints:[R`C'est un produit \(uv\) avec \(u=${u}\) et \(v=${E(la,v)}\) : \((uv)'=u'v+uv'\).`,R`\(u'=${tn(al)}\) et \(v'=${tn(la)}\,${E(la,v)}\).`,R`Factorise par \(${E(la,v)}\) puis regroupe les termes en \(${v}\) et les constantes.`],
+  corr:R`<div class="step"><span class="n">1</span><span>\(u(${v})=${u}\), \(u'(${v})=${tn(al)}\) ; \(v(${v})=${E(la,v)}\), \(v'(${v})=${tn(la)}\,${E(la,v)}\).</span></div>
+  <div class="step"><span class="n">2</span><span>\(f'=u'v+uv'=${tn(al)}\,${E(la,v)}+(${u})\times${pn(la)}\,${E(la,v)}\).</span></div>
+  <div class="step"><span class="n">3</span><span>\(f'(${v})=\big(${lin([[P,v],[Q,""]])}\big)\,${E(la,v)}\), donc \(P=${tn(P)}\) et \(Q=${tn(Q)}\).</span></div>`};},
+ diag:{P:(u,c)=>near(u,c.al)?D("Tu as oublié de multiplier par λ.","La dérivée de e^(λt) est λ·e^(λt).","Écris v' à part avant de l'utiliser.","chain"):null,
+  Q:(u,c)=>near(u,c.al)?D("Il manque le terme β·λ (venant de u·v').","Dans (uv)' = u'v + uv', le terme uv' contient aussi la constante β.","Développe u·v' en entier : (αt + β)·λ.","deriv"):near(u,c.be*c.la)?D("Il manque le terme u'·v.","C'est l'oubli classique dans la dérivée d'un produit.","Récite (uv)' = u'v + uv' avant de dériver.","deriv"):null}},
+verif:{name:"Vérifier une solution",comp:"deriv",desc:"Calculer a·f' + b·f et décider si f est solution de (E).",make(){
+ const v=V();const typ=pick(["aff","exp","res"]);let a,b,fTex,cTex,lhs0,rhs0,good=Math.random()<0.5,detail;
+ if(typ==="aff"){a=pick([1,2,3,-2]);b=pick([1,2,-1,-3,4]);const m=pick([1,2,-1,-2,3]),n=pick([1,-3,2,5,-1]);const mc=m,nc=good?n:n+pick([1,-1,2]);
+  cTex=lin([[b*m,v],[a*m+b*n,""]]);fTex=lin([[mc,v],[nc,""]]);lhs0=a*mc+b*nc;rhs0=a*m+b*n;
+  detail=R`\(f'(${v})=${tn(mc)}\), donc \(${lin([[a,"f'("+v+")"],[b,"f("+v+")"]])}=${lin([[b*mc,v],[a*mc+b*nc,""]])}\).`;}
+ else if(typ==="exp"){a=pick([1,2,3,-2]);b=pick([1,2,-1,3,4]);let la=pick([-1,-2,1,2,3,-3]);if(Math.abs(a*la+b)<1e-9)la=la+1;const A=pick([1,2,3,-1,-2]);const Ac=good?A:A+pick([1,-1]);const C0=A*(a*la+b);
+  cTex=cE(C0,la,v);fTex=cE(Ac,la,v);lhs0=Ac*(a*la+b);rhs0=C0;
+  detail=R`\(f'(${v})=${cE(Ac*la,la,v)}\), donc \(${lin([[a,"f'"],[b,"f"]])}=(${tn(a)}\times${pn(Ac*la)}${pm(b*Ac)})\,${E(la,v)}=${cE(lhs0,la,v)}\).`;}
+ else{const pr=pick([[1,-3],[1,-2],[1,-1],[1,2],[2,-0.5],[5,-0.2],[2,1]]);a=pr[0];const r=pr[1];b=-a*r;const A=pick([1,2,3,0.2,-2,4]);const Ac=good?A:A*pick([2,-1,0.5]);
+  cTex=cE(a*A,r,v);fTex=R`${co(Ac,v)}\,${E(r,v)}`;lhs0=a*Ac;rhs0=a*A;
+  detail=R`\(f'(${v})=${lin([[Ac,E(r,v)],[Ac*r,v+R`\,`+E(r,v)]])}\), donc \(${lin([[a,"f'"],[b,"f"]])}=${cE(a*Ac,r,v)}+(${tn(a*Ac*r)}${pm(b*Ac)})${v}\,${E(r,v)}=${cE(a*Ac,r,v)}\).`;}
+ good=Math.abs(lhs0-rhs0)<1e-9;
+ return {enonce:R`<p>\((E)\ :\ ${lin([[a,"y'"],[b,"y"]])}=${cTex}\). La fonction \(f(${v})=${fTex}\) est-elle une solution de \((E)\) ?</p>`,
+  fields:[{id:"L",label:R`Valeur de \(${lin([[a,"f'(0)"],[b,"f(0)"]])}\) :`,ans:lhs0},{id:"S",label:"f est-elle solution ?",type:"choice",opts:["Oui","Non"],ans:good?0:1}],ctx:{},
+  hints:[R`Calcule d'abord \(f'(${v})\).`,R`Remplace \(y\) par \(f\) et \(y'\) par \(f'\) dans le membre de gauche, puis simplifie.`,R`Compare au second membre \(${cTex}\) : égal pour tout \(${v}\) ?`],
+  corr:R`<div class="step"><span class="n">1</span><span>${detail}</span></div>
+  <div class="step"><span class="n">2</span><span>En \(${v}=0\) : \(af'(0)+bf(0)=${tn(lhs0)}\), et le second membre vaut \(${tn(rhs0)}\).</span></div>
+  <div class="step"><span class="n">3</span><span>${good?R`Les deux membres sont égaux pour tout \(${v}\) : \(f\) est <b>une</b> solution particulière de \((E)\).`:R`Les deux membres sont différents : \(f\) n'est <b>pas</b> solution de \((E)\).`}</span></div>`};},
+ diag:{}},
+ppoly:{name:"Solution particulière affine",comp:"part",desc:"Trouver α et β pour que g = αx + β soit solution de ay' + by = mx + n.",make(){
+ const v=V(),a=pick([1,2,3,4,-2]),b=pick([1,2,4,-1,-3,5]),al=pick([1,2,-1,3,0.5,-2]),be=pick([1,-3,0.5,2,5,-1]);const m=b*al,n=a*al+b*be;
+ return {enonce:R`<p>\((E)\ :\ ${lin([[a,"y'"],[b,"y"]])}=${lin([[m,v],[n,""]])}\). Déterminer \(\alpha\) et \(\beta\) pour que \(g(${v})=\alpha ${v}+\beta\) soit solution de \((E)\).</p>`,
+  fields:[{id:"al",label:R`\(\alpha=\)`,ans:al},{id:"be",label:R`\(\beta=\)`,ans:be}],ctx:{a,b,m,n,al},
+  hints:[R`\(g'(${v})=\alpha\).`,R`Remplace : \(${co(a,"\\alpha")}${pms(b,"(\\alpha "+v+"+\\beta)")}=${lin([[m,v],[n,""]])}\).`,R`Identifie : coefficient de \(${v}\) d'un côté et de l'autre, puis les constantes.`],
+  corr:R`<div class="step"><span class="n">1</span><span>\(g'(${v})=\alpha\). On remplace : \(${co(a,"\\alpha")}${pms(b,"(\\alpha "+v+"+\\beta)")}=${co(b,"\\alpha")}\, ${v}+(${co(a,"\\alpha")}${pms(b,"\\beta")})\).</span></div>
+  <div class="step"><span class="n">2</span><span>Identification : \(${co(b,"\\alpha")}=${tn(m)}\) donc \(\alpha=${tn(al)}\) ; \(${co(a,"\\alpha")}${pms(b,"\\beta")}=${tn(n)}\) donc \(\beta=\dfrac{${tn(n)}-${a*al<0?"("+tn(a*al)+")":tn(a*al)}}{${tn(b)}}=${tn(be)}\).</span></div>
+  <div class="step"><span class="n">3</span><span>\(g(${v})=${lin([[al,v],[be,""]])}\) est une solution particulière de \((E)\).</span></div>`};},
+ diag:{al:(u,c)=>near(u,c.m/c.a)?D("Tu as divisé par a au lieu de b.","Le terme en x vient de b·αx, pas de a·α' (α' = 0).","Écris le membre de gauche développé avant d'identifier.","ident"):null,
+  be:(u,c)=>near(u,c.n/c.b)?D("Il manque le terme a·α venant de y'.","g' = α n'est pas nul : il contribue à la constante.","Dans la ligne des constantes, mets a·α + b·β.","ident"):null}},
+pexp:{name:"Solution particulière exponentielle",comp:"part",desc:"Trouver A pour que g = A·e^(λt) soit solution de ay' + by = C·e^(λt).",make(){
+ const v=V(),a=pick([1,2,3,5,-2]),b=pick([1,2,4,-1,3]);let la=pick([-1,-2,1,2,0.5,-3,3]);if(Math.abs(a*la+b)<1e-9)la+=1;const A=pick([1,2,3,-1,-2,-3,4,0.5]);const C0=A*(a*la+b);
+ return {enonce:R`<p>\((E)\ :\ ${lin([[a,"y'"],[b,"y"]])}=${cE(C0,la,v)}\). Déterminer \(A\) pour que \(g(${v})=A\,${E(la,v)}\) soit solution de \((E)\).</p>`,
+  fields:[{id:"A",label:R`\(A=\)`,ans:A}],ctx:{a,b,la,C0},
+  hints:[R`\(g'(${v})=${tn(la)}A\,${E(la,v)}\).`,R`\(${tn(a)}\times${pn(la)}A${pms(b,"A")}\) doit valoir \(${tn(C0)}\).`,R`Factorise par \(A\) puis divise.`],
+  corr:R`<div class="step"><span class="n">1</span><span>\(g'(${v})=${tn(la)}A\,${E(la,v)}\).</span></div>
+  <div class="step"><span class="n">2</span><span>\(${lin([[a,"g'"],[b,"g"]])}=(${tn(a*la)}${pm(b)})A\,${E(la,v)}=${co(a*la+b,"A")}\,${E(la,v)}\).</span></div>
+  <div class="step"><span class="n">3</span><span>On veut \(${co(a*la+b,"A")}=${tn(C0)}\), donc \(A=${tn(A)}\) : \(g(${v})=${cE(A,la,v)}\).</span></div>`};},
+ diag:{A:(u,c)=>near(u,c.C0/c.b)?D("Tu as oublié le terme qui vient de y'.","g' n'est pas nul : il apporte a·λ·A.","Écris g' avant de remplacer.","deriv"):near(u,c.C0/(c.a+c.b))?D("Tu as oublié λ en dérivant.","(e^(λt))' = λ·e^(λt).","Écris le λ devant dès la première ligne.","chain"):near(u,c.C0/(c.b-c.a*c.la))?D("Erreur de signe sur le terme a·λ·A.","λ est négatif ici : attention aux parenthèses.","Mets λ entre parenthèses quand il est négatif.","signe"):null}},
+pres:{name:"Solution particulière A·t·e^(rt)",comp:"part",desc:"Le second membre contient la même exponentielle que l'homogène : on cherche g = A·t·e^(rt).",make(){
+ const v=V(),pr=pick([[1,-3],[1,-2],[1,-1],[1,2],[1,5],[2,-0.5],[2,-1],[5,-0.2],[3,-1]]);const a=pr[0],r=pr[1],b=-a*r;const A=pick([1,2,3,0.2,-2,4,0.5]);const C0=a*A;
+ return {enonce:R`<p>\((E)\ :\ ${lin([[a,"y'"],[b,"y"]])}=${cE(C0,r,v)}\). Déterminer \(A\) pour que \(g(${v})=A${v}\,${E(r,v)}\) soit solution de \((E)\).</p>`,
+  fields:[{id:"A",label:R`\(A=\)`,ans:A}],ctx:{a,b,C0},
+  hints:[R`Dérivée d'un produit : \(g'(${v})=A\,${E(r,v)}${pms(r,'A'+v)}\,${E(r,v)}\).`,R`Dans \(${lin([[a,"g'"],[b,"g"]])}\), les termes en \(${v}\,${E(r,v)}\) s'annulent.`,R`Il reste \(${co(a,"A")}\,${E(r,v)}\).`],
+  corr:R`<div class="step"><span class="n">1</span><span>\(g'(${v})=A\,${E(r,v)}${pms(r,'A'+v)}\,${E(r,v)}\).</span></div>
+  <div class="step"><span class="n">2</span><span>\(${lin([[a,"g'"],[b,"g"]])}=${co(a,"A")}\,${E(r,v)}+(${tn(a*r)}${pm(b)})A${v}\,${E(r,v)}=${co(a,"A")}\,${E(r,v)}\) car \(${tn(a*r)}${pm(b)}=0\).</span></div>
+  <div class="step"><span class="n">3</span><span>\(${co(a,"A")}=${tn(C0)}\), donc \(A=${tn(A)}\) : \(g(${v})=${co(A,v)}\,${E(r,v)}\).</span></div>`};},
+ diag:{A:(u,c)=>(c.a!==1&&near(u,c.C0))?D("Tu as oublié de diviser par a.","Il reste a·A·e^(rt), pas A·e^(rt).","Garde le coefficient a jusqu'à la dernière ligne.","diva"):null}},
+ci:{name:"Condition initiale",comp:"ci",desc:"Trouver k à partir de la solution générale et d'une condition f(x₀) = y₀.",make(){
+ const v=V(),r=pick([-2,-1,-0.5,-0.2,2,3,0.5]),typ=pick(["c","aff","exp","res"]);let gen,cond,k,g0,y0,steps;
+ if(typ==="res"){const A=pick([1,2,3,-2,0.2]);const zero=Math.random()<0.5;
+  gen=R`(${lin([[A,v]])}+k)\,${E(r,v)}`;
+  if(zero){cond=R`s'annule en 1`;k=-A;g0=A;y0=0;steps=R`\(f(1)=(${tn(A)}+k)\,${E(r,"")}=0\). Comme une exponentielle n'est jamais nulle, \(${tn(A)}+k=0\), donc \(k=${tn(k)}\).`;}
+  else{y0=pick([1,3,-2,5]);cond=R`vérifie \(f(0)=${tn(y0)}\)`;k=y0;g0=0;steps=R`\(f(0)=(0+k)\times e^0=k=${tn(y0)}\).`;}}
+ else{y0=pick([0,1,2,5,-1,3]);let gT;
+  if(typ==="c"){const p=pick([2,3,-1,0.5,4,-2]);gT=tn(p);g0=p;}
+  else if(typ==="aff"){const m=pick([1,-1,2]),n=pick([0.5,2,-3,1,4]);gT=lin([[m,v],[n,""]]);g0=n;}
+  else{const A=pick([-3,2,1,-1]),la=pick([-1,1,2]);gT=lin([[A,""]])+E(la,v);if(Math.abs(A)===1)gT=(A<0?"-":"")+E(la,v);g0=A;}
+  if(y0===g0)y0+=1;k=y0-g0;gen=R`k\,${E(r,v)}${gT.startsWith("-")?"":"+"}${gT}`;cond=R`vérifie \(f(0)=${tn(y0)}\)`;
+  steps=R`\(f(0)=k\times e^0+${g0<0?"("+tn(g0)+")":tn(g0)}=k${g0<0?"-"+tn(-g0):"+"+tn(g0)}\). On résout \(k${g0<0?"-"+tn(-g0):"+"+tn(g0)}=${tn(y0)}\), donc \(k=${tn(k)}\).`;}
+ const fin=typ==="res"?R`(${lin([[g0||0,v]])||""}${k<0?"":"+"}${tn(k)})`:"";
+ return {enonce:R`<p>Les solutions de \((E)\) sont les fonctions \(y(${v})=${gen}\), \(k\in\mathbb R\). Déterminer la solution \(f\) qui ${cond}.</p>`,
+  fields:[{id:"k",label:R`\(k=\)`,ans:k}],ctx:{y0,g0,typ},
+  hints:[R`On remplace \(${v}\) par la valeur donnée dans la solution <b>générale</b>.`,R`\(e^0=1\), et une exponentielle n'est jamais nulle.`,R`Isole \(k\).`],
+  corr:R`<div class="step"><span class="n">1</span><span>${steps}</span></div>
+  <div class="step"><span class="n">2</span><span>La solution cherchée est \(f(${v})=${gen.replace(/k\\,/,k===1?"":k===-1?"-":tn(k)+R`\,`).replace("+k)",(k<0?"":"+")+tn(k)+")")}\).</span></div>`};},
+ diag:{k:(u,c)=>c.typ==="res"?(c.y0===0&&near(u,c.g0)?D("Erreur de signe : A + k = 0 donne k = −A.","On passe A de l'autre côté.","Écris l'équation A + k = 0 en entier.","signe"):null):(c.g0!==0&&near(u,c.y0))?D("Tu as oublié la solution particulière.","La condition s'applique à la solution générale k·e^(rt) + g, pas à k·e^(rt) seul.","Remplace dans toute l'expression, avec g(0).","partci"):(c.g0!==0&&near(u,c.y0+c.g0))?D("Erreur de signe en isolant k.","k + g(0) = y₀ donne k = y₀ − g(0).","Passe g(0) de l'autre côté en changeant son signe.","signe"):null}},
+complet:{name:"Résolution complète",comp:"gen",desc:"Homogène, solution constante, solution générale, puis condition initiale : la démarche du BTS.",make(){
+ const v=V(),a=pick([1,2,3,4,5]),b=pick([1,2,-1,4,-2,5]),p=pick([2,3,-1,0.5,5,4]),c0=b*p,y0=pick([0,1,5,-2,10]);const r=-b/a,k=y0-p;
+ return {enonce:R`<p>\((E)\ :\ ${lin([[a,"y'"],[b,"y"]])}=${tn(c0)}\).</p><ol class="tips"><li>Résoudre \((E_0)\) : les solutions s'écrivent \(ke^{r${v}}\).</li><li>Déterminer la solution constante \(g\) de \((E)\).</li><li>En déduire les solutions de \((E)\).</li><li>Déterminer la solution \(f\) telle que \(f(0)=${tn(y0)}\).</li></ol>`,
+  fields:[{id:"r",label:R`1. \(r=\)`,ans:r,comp:"homo"},{id:"p",label:R`2. Solution constante \(g=\)`,ans:p,comp:"part"},{id:"k",label:R`4. \(k=\)`,ans:k,comp:"ci"}],ctx:{a,b,y0,p,c0},
+  hints:[R`\(r=-\dfrac ba\).`,R`Une constante a une dérivée nulle : \(${co(b,"g")}=${tn(c0)}\).`,R`\(f(0)=k+g=${tn(y0)}\).`],
+  corr:R`<div class="step"><span class="n">1</span><span>\(a=${tn(a)}\), \(b=${tn(b)}\), \(r=-\dfrac ba=${tn(r)}\) : \(h(${v})=k\,${E(r,v)}\).</span></div>
+  <div class="step"><span class="n">2</span><span>\(g'=0\), donc \(${co(b,"g")}=${tn(c0)}\) et \(g=${tn(p)}\).</span></div>
+  <div class="step"><span class="n">3</span><span>Les solutions de \((E)\) sont les fonctions \(y(${v})=k\,${E(r,v)}${p<0?"":"+"}${tn(p)}\), \(k\in\mathbb R\).</span></div>
+  <div class="step"><span class="n">4</span><span>\(f(0)=k${p<0?"":"+"}${tn(p)}=${tn(y0)}\), donc \(k=${tn(k)}\) et \(f(${v})=${tn(k)==="0"?"":(tn(k)==="1"?"":tn(k)==="-1"?"-":tn(k)+R`\,`)+E(r,v)}${tn(k)==="0"?tn(p):(p<0?"":"+")+tn(p)}\).</span></div>`};},
+ diag:{r:(u,c)=>GEN.homo.diag.r(u,{a:c.a,b:c.b,f:0}),p:(u,c)=>near(u,c.c0/c.a)?D("Tu as divisé par a au lieu de b.","Pour une constante, y' = 0 : seul b·g reste.","Écris b·g = c puis divise par b.","ident"):null,k:(u,c)=>near(u,c.y0)?D("Tu as oublié la solution particulière.","f(0) = k + g, pas k.","Remplace dans la solution générale complète.","partci"):near(u,c.y0+c.p)?D("Erreur de signe en isolant k.","k + g = y₀ donne k = y₀ − g.","Passe g de l'autre côté.","signe"):null}}};
+$("#cx-type").innerHTML=Object.entries(GEN).map(([k,g])=>`<option value="${k}">${g.name}</option>`).join("");
+
+/* Rendu, indices, correction */
+let GRADE_ERRS=[];
+function fieldHTML(f,pfx){return `<div class="field"><label for="${pfx}${f.id}">${f.label}</label><span class="inp">${f.type==="choice"?`<select id="${pfx}${f.id}"><option value="">choisir…</option>${f.opts.map((o,i)=>`<option value="${i}">${esc(o)}</option>`).join("")}</select>`:`<input class="num" id="${pfx}${f.id}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">`}</span><div class="ans" id="${pfx}${f.id}-a"></div></div>`;}
+function gradeFields(gk,ex,pfx){const res=[];ex.fields.forEach(f=>{const el=$("#"+pfx+f.id);let good,v;
+  if(f.type==="choice"){good=el.value!==""&&+el.value===f.ans;}else{v=parseNum(el.value);good=!isNaN(v)&&near(v,f.ans);}
+  el.classList.remove("ok","ko");el.classList.add(good?"ok":"ko");el.disabled=true;res.push({f,good});
+  const bx=$("#"+pfx+f.id+"-a");let dh="";
+  if(!good){if(el.value.trim()==="")dh=`<div class="diag"><b>Pas de réponse.</b> Même incomplet, écris ton raisonnement au brouillon : chaque étape juste compte.</div>`;
+   else if(f.type!=="choice"&&isNaN(v))dh=`<div class="diag"><b>Nombre non reconnu.</b> Écris par exemple 8/3, -3,5 ou 0.2.</div>`;
+   else{const fn=GEN[gk].diag&&GEN[gk].diag[f.id];let d=null;try{d=fn?fn(v,ex.ctx||{}):null;}catch(e){}
+    const cat=d?d.cat:"autre";GRADE_ERRS.push(cat);if(d)dh=`<div class="diag"><p><b>D'où vient l'erreur.</b> ${d.o} <span class="errtag">${ERRCAT[cat]}</span></p><p><b>Pourquoi.</b> ${d.p}</p><p><b>Pour ne plus la faire.</b> ${d.r}</p></div>`;}}
+  bx.innerHTML=good?"":`<span>Attendu : ${f.type==="choice"?esc(f.opts[f.ans]):R`\(${tn(f.ans)}\)`}</span>${dh}`;});return res;}
+function renderCalc(zone,gk,pfx,onDone){const g=GEN[gk];const ex=g.make();let used=0;
+ zone.innerHTML=`<span class="tag">${g.name}</span><div class="enonce">${ex.enonce}</div><div class="fields">${ex.fields.map(f=>fieldHTML(f,pfx)).join("")}</div>
+ <div class="hints" id="${pfx}hints"></div><div class="row"><button class="ghost" id="${pfx}hint">Un indice</button><button class="hot" id="${pfx}go">Corriger</button></div><div id="${pfx}res"></div><div class="corr" id="${pfx}corr" hidden>${ex.corr}</div>`;tex(zone);
+ $("#"+pfx+"hint").onclick=()=>{if(used<ex.hints.length){const d=document.createElement("div");d.className="hint";d.innerHTML=ex.hints[used];$("#"+pfx+"hints").appendChild(d);tex(d);used++;}if(used>=ex.hints.length)$("#"+pfx+"hint").disabled=true;};
+ $("#"+pfx+"go").onclick=()=>{GRADE_ERRS=[];const res=gradeFields(gk,ex,pfx);const ok=res.filter(x=>x.good).length,n=res.length;
+  const byC={};res.forEach(({f,good})=>{const c=f.comp||g.comp;const t=byC[c]||(byC[c]=[0,0]);t[1]++;if(good)t[0]++;});
+  let xp=0;Object.entries(byC).forEach(([c,t])=>{logTheme(c,t[0],t[1]);xp+=award(c,t[0]/t[1],{base:100*t[1]/n,hints:used,kind:"_"+c,quiet:true});});
+  SK.cnt[gk]=(SK.cnt[gk]||0)+1;if(ok===n)SK.cnt[gk+"_p"]=(SK.cnt[gk+"_p"]||0)+1;
+  logErrs(GRADE_ERRS);logAct("exos");const nb=checkBadges();persist(K_SK,SK);
+  toast((ok===n?"Tout juste":`${ok} / ${n}`)+(xp?` · +${xp} XP`:"")+(nb.length?` · Badge : ${nb.join(", ")}`:""));
+  $("#"+pfx+"go").disabled=true;$("#"+pfx+"hint").disabled=true;$("#"+pfx+"corr").hidden=false;
+  $("#"+pfx+"res").innerHTML=`<p class="fb ${ok===n?"ok":ok?"mid":"ko"}">${ok===n?"Tout est juste.":ok?`${ok} réponse${ok>1?"s":""} juste${ok>1?"s":""} sur ${n}. Lis la correction ligne à ligne.`:"Lis la correction, puis refais un exercice du même type."}${used?` (${used} indice${used>1?"s":""})`:""}</p>${onDone?"":`<div class="row"><button id="${pfx}next">Nouvel exercice</button></div>`}`;
+  if(onDone)onDone(ok/n);else $("#"+pfx+"next").onclick=()=>renderCalc(zone,gk,pfx,null);tex(zone);};}
+function cxNew(){const k=$("#cx-type").value;$("#cx-desc").textContent=GEN[k].desc;renderCalc($("#cx-zone"),k,"cx-",null);}
+$("#cx-new").onclick=cxNew;$("#cx-type").onchange=cxNew;
+
+/* ---------- Poly corrigé ---------- */
+const RATE=[[2,"Réussi seul"],[1,"Avec la correction"],[0,"Pas réussi"]];
+const SETS={
+ poly:{src:ALLEX,f:"#pl-filter",z:"#pl-zone",c:"#pl-count",keep:(p,f)=>(f==="prio"&&p.prio)||(f==="feuille"&&!p.lvl)||(f==="new"&&!!p.lvl)||(!!p.lvl&&String(p.lvl)===f)}};
+function drawSet(key){const S=SETS[key],src=S.src;const f=$(S.f).value;const list=src.filter(p=>f==="all"||(f==="todo"&&(!PS.poly[p.id]||PS.poly[p.id].r<2))||S.keep(p,f));
+ const nd=src.filter(p=>PS.poly[p.id]).length,ns=src.filter(p=>PS.poly[p.id]&&PS.poly[p.id].r===2).length;
+ $(S.c).textContent=`${nd} / ${src.length} faits · ${ns} réussis seul`;
+ const z=$(S.z);z.innerHTML=list.map((p,ix)=>{const s=PS.poly[p.id];const hd=ix===0&&!p.lvl?`<h3>Feuille du cours</h3>`:p.lvl&&(ix===0||!list[ix-1].lvl)?`<h3 style="margin-top:10px">Nouveaux exercices corrigés</h3><p class="note">Échauffement (1 à 3), Standard (4 à 10), Type BTS (11 à 14), puis une copie à corriger (15).</p>`:"";const st=s?`<span class="pstate" style="color:var(--${s.r===2?"ok":s.r===1?"warn":"ko"})">${RATE.find(x=>x[0]===s.r)[1]} · ${fmtD(s.d)}</span>`:`<span class="pstate note">à faire</span>`;
+  return hd+`<details class="blk"><summary><span><b>${p.t}</b>${p.prio?` <span class="chip warn">coché</span>`:""}${p.lvl?` <span class="chip ${p.lvl===3?"ko":p.lvl===4?"warn":p.lvl===1?"ok":""}">${LVL[p.lvl]}</span>`:""} <span class="chip">${TNAME[p.th]}</span><br>${st}</span></summary><div class="inner">
+  <div class="enonce">${p.en}</div>
+  <div class="poly">${p.qs.map((q,i)=>`<div class="pq"><span class="qn">${i+1}. ${q[0]}</span><details><summary class="note" style="cursor:pointer">Voir la correction</summary><p class="ra">Réponse : ${q[1]}</p><p>${q[2]}</p></details></div>`).join("")}</div>
+  <div class="selfrate"><span class="note">Comment ça s'est passé ?</span>${RATE.map(([r,l])=>`<button data-p="${p.id}" data-r="${r}" aria-pressed="${s&&s.r===r?"true":"false"}">${l}</button>`).join("")}</div></div></details>`;}).join("")||`<p class="note">Tout est réussi seul : bravo.</p>`;
+ tex(z);
+ z.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=src.find(x=>x.id===b.dataset.p),r=+b.dataset.r;PS.poly[p.id]={d:dkey(new Date()),r};persist(K_PROG,PS);
+  logAct("poly");logTheme(p.th,r/2*p.qs.length,p.qs.length);award(p.th,r/2,{base:40*p.qs.length,kind:"poly",weight:0.25});
+  const det=b.closest("details");drawSet(key);const again=[...document.querySelectorAll(S.z+" details.blk")].find(d=>d.innerHTML.includes(`data-p="${p.id}"`));if(again&&det)again.open=true;});}
+function drawPoly(){drawSet("poly");}
+function drawPlus(){drawSet("poly");}
+$("#pl-filter").onchange=drawPoly;
+
+/* ---------- Courbes ---------- */
+const PRESETS=[
+ {n:"y' + 0,5y = 0",eq:R`y'+0{,}5y=0\qquad y(t)=k\,e^{-0{,}5t}`,h:t=>Math.exp(-0.5*t),p:t=>0,x:[-2,6],y:[-6,6],pt:[0,3],k:3,calc:R`\(y(0)=k\times e^0=k\), donc \(k=3\).`},
+ {n:"Application 1 : 2y' + 7y = 5",eq:R`2y'+7y=5\qquad y(x)=k\,e^{-\frac72x}+\frac57`,h:t=>Math.exp(-3.5*t),p:t=>5/7,x:[-0.4,2],y:[-3,5],pt:[0,2],k:9/7,calc:R`\(y(0)=k+\frac57=2\), donc \(k=\frac97\approx1{,}29\).`},
+ {n:"Exo 6 : 2y' + y = x² + 3x",eq:R`2y'+y=x^2+3x\qquad y(x)=k\,e^{-\frac x2}+x^2-x+2`,h:t=>Math.exp(-t/2),p:t=>t*t-t+2,x:[-2,4],y:[-3,14],pt:[0,5],k:3,calc:R`\(y(0)=k+2=5\), donc \(k=3\).`},
+ {n:"Exo 9 : y' + 0,4y = 1,8e⁻ᵗ",eq:R`y'+0{,}4y=1{,}8e^{-t}\qquad y(t)=k\,e^{-0{,}4t}-3e^{-t}`,h:t=>Math.exp(-0.4*t),p:t=>-3*Math.exp(-t),x:[0,10],y:[-4,4],pt:[0,0],k:3,calc:R`\(y(0)=k-3=0\), donc \(k=3\).`},
+ {n:"Exo 14 : 5y' + y = e⁻⁰ʼ²ᵗ",eq:R`5y'+y=e^{-0{,}2t}\qquad y(t)=k\,e^{-0{,}2t}+0{,}2t\,e^{-0{,}2t}`,h:t=>Math.exp(-0.2*t),p:t=>0.2*t*Math.exp(-0.2*t),x:[0,30],y:[-1,1.6],pt:[0,0],k:0,calc:R`Aucune trace de médicament à \(t=0\) : \(y(0)=k=0\). Alors \(f(t)=0{,}2te^{-0{,}2t}\), maximale en \(t=5\) min (fin de l'injection).`}];
+$("#cv-preset").innerHTML=PRESETS.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join("");
+let cv={i:0,done:{}};
+function cvLoad(){cv.i=+$("#cv-preset").value;const p=PRESETS[cv.i];$("#cv-eq").innerHTML=R`\[${p.eq}\]`;tex($("#cv-eq"));$("#cv-k").value=p.k===0?2:0;
+ $("#cv-goal").innerHTML=R`<b>Défi</b> : trouve \(k\) pour que la courbe passe par le point \((${tn(p.pt[0])}\,;\,${tn(p.pt[1])})\).`;tex($("#cv-goal"));$("#cv-fb").innerHTML="";cvDraw();}
+function cvDraw(){const p=PRESETS[cv.i],s=$("#cv-svg");const W=s.clientWidth||600,H=s.clientHeight||340;const k=+$("#cv-k").value;
+ $("#cv-kv").textContent=fr(k,2);const y0=k*p.h(p.pt[0])+p.p(p.pt[0]);$("#cv-read").textContent=`y(${fr(p.pt[0],1)}) = ${fr(y0,2)}`;
+ const m={l:34,r:10,t:10,b:24};const X=x=>m.l+(x-p.x[0])/(p.x[1]-p.x[0])*(W-m.l-m.r),Y=y=>m.t+(p.y[1]-y)/(p.y[1]-p.y[0])*(H-m.t-m.b);
+ const path=f=>{let d="",pen=false;for(let i=0;i<=240;i++){const x=p.x[0]+(p.x[1]-p.x[0])*i/240,y=f(x);if(!isFinite(y)||y>p.y[1]*3+10||y<p.y[0]*3-10){pen=false;continue;}d+=(pen?"L":"M")+X(x).toFixed(1)+" "+Y(Math.max(p.y[0]-1,Math.min(p.y[1]+1,y))).toFixed(1);pen=true;}return d;};
+ const tick=(a,b)=>{const span=b-a,st=[0.1,0.2,0.5,1,2,5,10].find(u=>span/u<=8)||10;const out=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)out.push(Math.round(v*100)/100);return out;};
+ let g=`<defs><clipPath id="cvc"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/></clipPath></defs>`;
+ tick(...p.x).forEach(x=>{g+=`<line class="gr" x1="${X(x)}" x2="${X(x)}" y1="${m.t}" y2="${H-m.b}"/>`;if(W>420||Math.abs(x)%2<1e-9||p.x[1]-p.x[0]<5)g+=`<text x="${X(x)}" y="${H-6}" text-anchor="middle">${fr(x,1)}</text>`;});
+ tick(...p.y).forEach(y=>{g+=`<line class="gr" x1="${m.l}" x2="${W-m.r}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${m.l-5}" y="${Y(y)+4}" text-anchor="end">${fr(y,1)}</text>`;});
+ if(p.x[0]<=0&&p.x[1]>=0)g+=`<line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H-m.b}"/>`;g+=`<line class="ax" x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+ g+=`<g clip-path="url(#cvc)">`;[-3,-2,-1,1,2,3].forEach(kk=>g+=`<path class="fam" d="${path(x=>kk*p.h(x)+p.p(x))}"/>`);
+ g+=`<path class="part" d="${path(p.p)}"/><path class="main" d="${path(x=>k*p.h(x)+p.p(x))}"/></g>`;
+ g+=`<circle class="tgt" cx="${X(p.pt[0])}" cy="${Y(p.pt[1])}" r="7"/>`;s.innerHTML=g;}
+$("#cv-preset").onchange=cvLoad;$("#cv-k").oninput=cvDraw;
+$("#cv-check").onclick=()=>{const p=PRESETS[cv.i],k=+$("#cv-k").value,good=Math.abs(k-p.k)<=0.06;
+ $("#cv-fb").innerHTML=`<p class="fb ${good?"ok":"ko"}">${good?R`Bravo : avec \(k\approx${tn(Math.round(p.k*100)/100)}\) la courbe passe par le point. C'est exactement ce que fait une condition initiale.`:"Pas encore : la courbe rouge ne passe pas par le point bleu. Regarde la valeur de y affichée au-dessus du curseur."}</p>`;tex($("#cv-fb"));
+ if(good&&!cv.done[cv.i]){cv.done[cv.i]=1;logAct("courbes");logTheme("ci",1,1);award("ci",1,{base:40,kind:"courbes",weight:0.15});}else if(!good)logTheme("ci",0,1);};
+$("#cv-show").onclick=()=>{const p=PRESETS[cv.i];$("#cv-fb").innerHTML=`<div class="corr"><p>${p.calc}</p></div>`;tex($("#cv-fb"));};
+const cvRO=new ResizeObserver(()=>cvDraw());cvRO.observe($("#cv-svg"));
+
+/* ---------- Contrôle ---------- */
+let ct=null,ctTimer=null;
+function ctStart(){const qs=[];const used=new Set();COMPS.forEach(([t])=>shuffle(QCM.filter(q=>q.t===t)).slice(0,1).forEach(q=>{qs.push(q);used.add(q.id);}));
+ qs.push(...shuffle(QCM.filter(q=>!used.has(q.id))).slice(0,10-qs.length));
+ const k2=pick(["ppoly","pexp","pres"]);ct={qs:shuffle(qs),ex:["complet",k2].map(k=>({k,g:GEN[k],ex:GEN[k].make()})),t0:Date.now(),done:false};
+ let h=`<div class="panel"><h3>Partie 1 · Questions de cours (10 points)</h3>${ct.qs.map((q,i)=>`<div class="cq" id="cq${i}"><span class="qt">${i+1}. ${q.q}</span>${q.opts.map((o,j)=>`<label><input type="radio" name="cq${i}" value="${j}"> ${o}</label>`).join("")}<span class="why" hidden></span></div>`).join("")}</div>`;
+ ct.ex.forEach((e,i)=>{h+=`<div class="panel"><h3>Partie ${i+2} · ${e.g.name} (5 points)</h3><div class="enonce">${e.ex.enonce}</div><div class="fields">${e.ex.fields.map(f=>fieldHTML(f,"ct"+i+"-")).join("")}</div><div class="corr" id="ctc${i}" hidden>${e.ex.corr}</div></div>`;});
+ h+=`<div class="row"><button class="hot" id="ct-end">Rendre la copie</button></div><div id="ct-res"></div>`;
+ $("#ct-zone").innerHTML=h;tex($("#ct-zone"));$("#ct-end").onclick=ctEnd;$("#ct-start").textContent="Recommencer un autre contrôle";
+ clearInterval(ctTimer);ctTimer=setInterval(()=>{const s=(Date.now()-ct.t0)/1000|0;$("#ct-timer").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");},1000);}
+function ctEnd(){if(!ct||ct.done)return;ct.done=true;clearInterval(ctTimer);let pts=0;const th={};
+ ct.qs.forEach((q,i)=>{const el=document.querySelector(`input[name="cq${i}"]:checked`);const v=el?+el.value:-1;const good=v===q.a;if(good)pts++;
+  const r=th[q.t]||(th[q.t]=[0,0]);r[1]++;if(good)r[0]++;
+  document.querySelectorAll(`#cq${i} label`).forEach((l,j)=>{l.querySelector("input").disabled=true;if(j===q.a)l.classList.add("right");else if(j===v)l.classList.add("wrong");});
+  const w=$(`#cq${i} .why`);w.hidden=false;w.innerHTML=(good?"Juste. ":"Faux. ")+q.why;});
+ GRADE_ERRS=[];
+ ct.ex.forEach((e,i)=>{const res=gradeFields(e.k,e.ex,"ct"+i+"-");const ok=res.filter(x=>x.good).length,n=res.length;pts+=ok/n*5;$("#ctc"+i).hidden=false;
+  res.forEach(({f,good})=>{const c=f.comp||e.g.comp;const r=th[c]||(th[c]=[0,0]);r[1]++;if(good)r[0]++;});});
+ const note=Math.round(pts*2)/2;const min=(Date.now()-ct.t0)/60000;
+ logErrs(GRADE_ERRS);Object.entries(th).forEach(([t,r])=>{logTheme(t,r[0],r[1]);award(t,r[0]/r[1],{base:25*r[1],kind:"controle",quiet:true});});
+ logAct("controle");CS.hist.push({d:dkey(new Date()),note,min:Math.round(min)});CS.hist=CS.hist.slice(-30);persist(K_CTRL,CS);const nb=checkBadges();persist(K_SK,SK);if(nb.length)toast("Badge : "+nb.join(", "));
+ const weak=Object.entries(th).filter(([t,r])=>r[1]&&r[0]/r[1]<0.6).map(([t])=>TNAME[t]);
+ $("#ct-end").disabled=true;
+ $("#ct-res").innerHTML=`<div class="panel"><p class="score">Note : ${fr(note,1)} / 20</p><p>Durée : ${Math.round(min)} min.</p>${weak.length?`<p class="fb mid">À retravailler : ${weak.join(", ")}.</p>`:`<p class="fb ok">Aucun thème sous 60 % : continue comme ça.</p>`}<p class="note">Les corrections sont affichées sous chaque question.</p></div>`;
+ tex($("#ct-zone"));$("#ct-res").scrollIntoView({block:"nearest"});}
+$("#ct-start").onclick=ctStart;
+
+/* ---------- Suivi ---------- */
+function themeStats(days){const lim=new Date();lim.setDate(lim.getDate()-(days-1));const lk=dkey(lim);const out={};THEMES.forEach(([t])=>out[t]=[0,0]);
+ Object.entries(AS.days).forEach(([k,d])=>{if(k>=lk)Object.entries(d.th||{}).forEach(([t,r])=>{if(out[t]){out[t][0]+=r[0];out[t][1]+=r[1];}});});return out;}
+function drawSuivi(){const keys=Object.keys(AS.days).sort();const now=new Date();now.setHours(0,0,0,0);
+ let streak=0;const c=new Date(now);if(!AS.days[dkey(c)])c.setDate(c.getDate()-1);while(AS.days[dkey(c)]){streak++;c.setDate(c.getDate()-1);}
+ const total=keys.reduce((s,k)=>s+AS.days[k].acts,0);const nd=Object.keys(PS.done).filter(k=>SEANCES.some(s=>s[0]===k)).length;const np=POLY.filter(p=>PS.poly[p.id]).length;const nx=EXTRA.filter(p=>PS.poly[p.id]).length;const last=CS.hist[CS.hist.length-1];
+ $("#st-stats").innerHTML=[[nd+" / "+SEANCES.length,"séances faites"],[np+" / "+POLY.length,"exercices du poly faits"],[nx+" / "+EXTRA.length,"nouveaux exos faits"],[streak,"jour"+(streak>1?"s":"")+" d'affilée"],[keys.length,"jour"+(keys.length>1?"s":"")+" actif"+(keys.length>1?"s":"")],[total,"activités terminées"],[last?fr(last.note,1)+" / 20":"—","dernier contrôle"]].map(([b,s])=>`<div class="stat"><b>${b}</b><small>${s}</small></div>`).join("");
+ const ts=themeStats(30);
+ $("#st-themes").innerHTML=THEMES.map(([t,n])=>{const [o,m]=ts[t];const p=m?Math.round(o/m*100):null;const cls=p==null?"":p<60?"lo":p<80?"mid":"hi";
+  return `<div class="theme"><span>${n}</span><span class="progressbar"><i class="${cls}" style="width:${p||0}%"></i></span><span class="pc">${p==null?"pas encore":p+" % · "+fr(m,0)}</span></div>`;}).join("");
+ const h=CS.hist.slice(-10);
+ $("#st-hist").innerHTML=h.length?`<div class="hist">${h.map(x=>`<div class="bar" title="${fmtD(x.d)} : ${fr(x.note,1)}/20"><small>${fr(x.note,1)}</small><i style="height:${Math.max(3,x.note/20*80)}px"></i><small>${fmtD(x.d)}</small></div>`).join("")}</div><p class="note">Les 10 derniers contrôles, sur 20.</p>`:`<p class="note">Pas encore de contrôle. Les notes apparaîtront ici après le premier passage dans l'onglet Contrôle.</p>`;
+ $("#st-poly").innerHTML=`<div class="scroll"><table><tr><th>Exercice</th><th>Thème</th><th>Résultat</th><th>Date</th></tr>${ALLEX.map(p=>{const s=PS.poly[p.id];return `<tr><td>${p.t}</td><td class="note">${TNAME[p.th]}</td><td>${s?`<span class="chip ${s.r===2?"ok":s.r===1?"warn":"ko"}">${RATE.find(x=>x[0]===s.r)[1]}</span>`:`<span class="note">à faire</span>`}</td><td class="note">${s?fmtD(s.d):""}</td></tr>`;}).join("")}</table></div>`;
+ const sz=$("#st-self");sz.innerHTML=SELF.map((s,i)=>`<label><input type="checkbox" data-k="${i}" ${PS.self[i]?"checked":""}><span>${s}</span></label>`).join("")+`<p class="note">${Object.values(PS.self).filter(Boolean).length} / ${SELF.length} compétences cochées.</p>`;tex(sz);
+ sz.querySelectorAll("input").forEach(i=>i.onchange=()=>{PS.self[i.dataset.k]=i.checked;persist(K_PROG,PS);drawSuivi();});
+ drawFocus();drawSkills();drawCal();}
+function drawSkills(){const t=dkey(new Date());
+ $("#st-comp").innerHTML=`<tr><th>Compétence</th><th>Maîtrise</th><th>Dernier résultat</th><th>Prochaine révision</th><th></th></tr>`+COMPS.map(([id,n])=>{const c=SK.comp[id];const s=c?c.s:0;const [li,lab]=stLab(s);
+  const last=c&&c.last?`${fmtD(c.last.d)} · ${c.last.r} %${c.last.h?` · ${c.last.h} indice${c.last.h>1?"s":""}`:""}`:"—";const nx=c&&c.next?(c.next<=t?`<span class="chip warn">aujourd'hui</span>`:fmtD(c.next)):"—";
+  return `<tr><td>${n}</td><td><span class="bar"><i class="st${li}" style="width:${s}%"></i></span><span class="mono">${s} %</span><br><span class="chip ${["ko","warn","","ok"][li]}">${c?lab:"Pas commencé"}</span></td><td class="note">${last}</td><td>${nx}</td><td><button class="ghost" data-tr="${id}">S'entraîner</button></td></tr>`;}).join("");
+ $("#st-comp").querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>startSession(b.dataset.tr));
+ const er=Object.entries(SK.errs).sort((a,b)=>b[1]-a[1]);const mx=er.length?er[0][1]:1;
+ $("#st-err").innerHTML=er.length?er.map(([k,v])=>`<div class="theme"><span>${ERRCAT[k]||k}</span><span class="progressbar"><i class="${k===er[0][0]?"lo":"mid"}" style="width:${v/mx*100}%"></i></span><span class="pc">${v}</span></div>`).join(""):`<p class="note">Pas encore d'erreur enregistrée.</p>`;
+ const li=levelOf(SK.xp),cur=LEVELS[li],nx=LEVELS[li+1];
+ $("#st-xp").innerHTML=`<p><b>${cur[1]}</b> · niveau ${li+1} sur ${LEVELS.length} · <span class="mono">${SK.xp} XP</span>${nx?` · prochain : ${nx[1]} à ${nx[0]} XP`:""}</p><p class="note">Les XP mesurent l'engagement : une réponse juste sans indice rapporte 100 %, avec un indice 80 %, avec plusieurs 60 %. Une révision espacée réussie ajoute 50 XP. La maîtrise se lit dans le tableau des compétences.</p>`;
+ $("#st-badges").innerHTML=BADGES.map(([id,n,c])=>`<div class="badge${SK.badges[id]?" on":""}"><b>${n}</b><span>${c}</span><span class="note">${SK.badges[id]?"Obtenu le "+fmtD(SK.badges[id]):"À débloquer"}</span></div>`).join("");}
+function level(d){if(!d)return 0;const q=d.acts;return q>=6?4:q>=4?3:q>=2?2:1;}
+function tipHTML(date,d){const title=`${JOURS[date.getDay()]} ${date.getDate()} ${MOIS[date.getMonth()]} ${date.getFullYear()}`;
+ if(!d)return `<b>${title}</b><br><span class="muted">Pas de travail enregistré ce jour-là.</span>`;
+ let o=0,n=0;Object.values(d.th||{}).forEach(r=>{o+=r[0];n+=r[1];});const sea=Object.entries(PS.done).filter(([s,k])=>k===dkey(date)).map(([s])=>s);const pl=ALLEX.filter(p=>PS.poly[p.id]&&PS.poly[p.id].d===dkey(date)).map(p=>p.t.replace("Exercice ","Ex. ").replace("Application ","App. ").replace(/^Nouvel exo (\d+).*/,"Nouv. $1"));
+ return `<b>${title}</b><br>${d.acts} activité${d.acts>1?"s":""}${n?` · ${Math.round(o/n*100)} % de réussite`:""}<br><span class="muted">${Object.entries(d.by).map(([a,x])=>(KINDS[a]||a)+" "+x).join(" · ")}</span>${sea.length?`<br>Séances : ${sea.join(", ")}`:""}${pl.length?`<br>Poly : ${pl.join(", ")}`:""}`;}
+function drawCal(){const wrap=$("#cal");if(!wrap)return;
+ const now=new Date();now.setHours(0,0,0,0);const W=Math.max(10,Math.min(26,Math.floor(((wrap.clientWidth||360)-26)/18)));
+ const start=new Date(now);const dow=(now.getDay()+6)%7;start.setDate(now.getDate()-dow-(W-1)*7);
+ let h=`<div class="cal" style="grid-template-columns:22px repeat(${W},15px);grid-template-rows:15px repeat(7,15px)">`;
+ ["L","","M","","V","","D"].forEach((l,i)=>h+=`<span class="dl" style="grid-column:1;grid-row:${i+2}">${l}</span>`);
+ let lastM=-1;const ML=[];const cells=[];
+ for(let w=0;w<W;w++){for(let r=0;r<7;r++){const d=new Date(start);d.setDate(start.getDate()+w*7+r);
+  if(r===0&&d.getMonth()!==lastM){lastM=d.getMonth();if(w<W-1)ML.push([w,lastM]);}
+  const k=dkey(d),rec=AS.days[k],fut=d>now;cells.push(d);
+  h+=`<button class="c l${fut?0:level(rec)}${fut?" fut":""}${+d===+now?" today":""}" style="grid-column:${w+2};grid-row:${r+2}" data-i="${cells.length-1}" aria-label="${k}" ${fut?'tabindex="-1"':""}></button>`;}}
+ ML.forEach(([w,m],i)=>{if(ML[i+1]&&ML[i+1][0]-w<3)return;h+=`<span class="ml" style="grid-column:${w+2} / span 3;grid-row:1">${MOIS[m]}</span>`;});
+ h+=`</div>`;wrap.innerHTML=h;
+ const host=wrap.parentElement;let tip=host.querySelector(".cal-tip");if(!tip){tip=document.createElement("div");tip.className="cal-tip";tip.hidden=true;host.appendChild(tip);}
+ const show=b=>{const d=cells[+b.dataset.i];tip.innerHTML=tipHTML(d,AS.days[dkey(d)]);tip.hidden=false;
+  const hr=host.getBoundingClientRect(),br=b.getBoundingClientRect();const x=Math.min(Math.max(8,br.left-hr.left-110),hr.width-238);tip.style.left=x+"px";tip.style.top=(br.bottom-hr.top+6)+"px";};
+ wrap.querySelectorAll(".c:not(.fut)").forEach(b=>{b.onmouseenter=()=>show(b);b.onfocus=()=>show(b);b.onclick=e=>{e.stopPropagation();show(b);};b.onmouseleave=b.onblur=()=>tip.hidden=true;});}
+document.addEventListener("click",e=>{const t=document.querySelector(".cal-tip");if(t&&!e.target.closest(".cal .c"))t.hidden=true;});
+let calRz;window.addEventListener("resize",()=>{clearTimeout(calRz);calRz=setTimeout(drawCal,200);});
+
+/* Sauvegarde */
+$("#bk-copy").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify({a:AS,p:PS,c:CS,l:LB,s:SK}))));const ta=$("#bk-text");ta.value=code;
+ const done=()=>$("#bk-msg").textContent="Code copié. Colle-le dans cette case sur l'autre appareil, puis touche « Charger le code collé ».";
+ try{navigator.clipboard.writeText(code).then(done,()=>{ta.select();$("#bk-msg").textContent="Le code est sélectionné dans la case : copie-le avec Ctrl+C (ou appui long).";});}catch(e){ta.select();}};
+$("#bk-load").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("#bk-text").value.trim()))));
+ if(!o||!o.a||!o.p)throw 0;Object.assign(AS,o.a);Object.assign(PS,o.p);if(!PS.poly)PS.poly={};Object.assign(CS,o.c||{hist:[]});LB=o.l||{};if(o.s)Object.assign(SK,o.s);
+ persist(K_SK,SK);persist(K_ACT,AS);persist(K_PROG,PS);persist(K_CTRL,CS);try{localStorage.setItem(K_CARDS,JSON.stringify(LB));}catch(e){}
+ drawProg();drawBoxes();drawSuivi();drawPoly();$("#bk-msg").textContent="Progression chargée.";drawPlus();}catch(e){$("#bk-msg").textContent="Ce code n'est pas reconnu. Recopie-le en entier, sans espace au début ni à la fin.";}};
+
+/* ---------- Séance ciblée « Travailler mes points faibles » ---------- */
+const COMP2GEN={homo:["homo"],deriv:["deriv","verif"],part:["ppoly","pexp","pres"],gen:["complet"],ci:["ci"]};
+const ERR2COMP={signe:"homo",inv:"homo",diva:"homo",forme:"forme",deriv:"deriv",chain:"deriv",partci:"ci",ident:"part"};
+const ERRTIP={signe:R`Écris \(-\dfrac ba\) avec des parenthèses, puis simplifie les signes un par un.`,inv:R`Entoure \(a\) (devant \(y'\)) et \(b\) (devant \(y\)) avant d'appliquer la formule.`,diva:R`\(a\) est souvent « caché » : relis la forme \(ay'+by\).`,forme:R`Commence toujours par réécrire l'équation sous la forme \(ay'+by=c(x)\).`,deriv:R`Récite \((uv)'=u'v+uv'\) et écris \(u\), \(u'\), \(v\), \(v'\) sur quatre lignes.`,chain:R`\((e^{\lambda t})'=\lambda e^{\lambda t}\) : écris \(\lambda\) devant dès la première ligne.`,partci:R`La condition initiale s'applique à \(ke^{rt}+g(t)\) en entier.`,ident:R`Développe et regroupe par « morceaux » avant d'égaler les coefficients.`,autre:R`Refais le calcul en écrivant chaque étape, puis compare ligne à ligne avec la correction.`};
+function pickWeak(){const due=dueComps().map(c=>c[0]);const started=COMPS.map(([id])=>id).filter(id=>SK.comp[id]&&SK.comp[id].n>0);
+ const order=started.sort((a,b)=>(SK.comp[a].s-(due.includes(a)?15:0))-(SK.comp[b].s-(due.includes(b)?15:0)));
+ const errTop=Object.entries(SK.errs).sort((a,b)=>b[1]-a[1]).map(e=>ERR2COMP[e[0]]).filter(Boolean);
+ [...errTop,"homo","ci","part"].forEach(f=>{if(order.length<2&&!order.includes(f))order.push(f);});
+ const low=order.filter(c=>((SK.comp[c]||{}).s||0)<85||due.includes(c));return (low.length?low:order).slice(0,2).concat(order).filter((c,i,a)=>a.indexOf(c)===i).slice(0,2);}
+function qcmSet(zone,qs,done){zone.innerHTML=`<span class="tag">Questions de cours</span>${qs.map((q,i)=>`<div class="cq" id="sq${i}"><span class="qt">${i+1}. ${q.q}</span>${q.opts.map((o,j)=>`<label><input type="radio" name="sq${i}" value="${j}"> ${o}</label>`).join("")}<span class="why" hidden></span></div>`).join("")}<div class="row"><button id="sq-ok">Valider</button></div>`;tex(zone);
+ $("#sq-ok").onclick=()=>{let ok=0;const th={};qs.forEach((q,i)=>{const el=document.querySelector(`input[name="sq${i}"]:checked`);const v=el?+el.value:-1;const good=v===q.a;if(good)ok++;const r=th[q.t]||(th[q.t]=[0,0]);r[1]++;if(good)r[0]++;
+  document.querySelectorAll(`#sq${i} label`).forEach((l,j)=>{l.querySelector("input").disabled=true;if(j===q.a)l.classList.add("right");else if(j===v)l.classList.add("wrong");});const w=$(`#sq${i} .why`);w.hidden=false;w.innerHTML=(good?"Juste. ":"Faux. ")+q.why;});
+  $("#sq-ok").disabled=true;tex(zone);logAct("quiz");Object.entries(th).forEach(([t,r])=>{logTheme(t,r[0],r[1]);award(t,r[0]/r[1],{base:15*r[1],kind:"quiz",weight:0.25,quiet:true});});done(ok/qs.length);};}
+function startSession(focus){const comps=focus?[focus]:pickWeak();const acts=[];
+ comps.forEach((c,ci)=>{const gens=COMP2GEN[c]||[];const qs=QCM.filter(q=>q.t===c);
+  if(gens.length)acts.push({l:`Exercice · ${CNAME[c]}`,run:(z,d)=>renderCalc(z,pick(gens),"se-",d)});
+  if(qs.length)acts.push({l:`Questions de cours · ${CNAME[c]}`,run:(z,d)=>qcmSet(z,shuffle(qs).slice(0,3),d)});
+  if(gens.length&&(ci===0||focus))acts.push({l:`Exercice · ${CNAME[c]}`,run:(z,d)=>renderCalc(z,pick(gens),"se-",d)});});
+ acts.push({l:"Chasse aux erreurs",run:(z,d)=>qcmSet(z,shuffle(QCM.filter(q=>q.t==="pieges")).slice(0,3),d)});
+ const topErr=Object.entries(SK.errs).sort((a,b)=>b[1]-a[1])[0];const ec=topErr&&ERR2COMP[topErr[0]];
+ if(!focus&&ec&&COMP2GEN[ec]&&!comps.includes(ec))acts.splice(2,0,{l:`Exercice · ${CNAME[ec]} (erreur fréquente)`,run:(z,d)=>renderCalc(z,pick(COMP2GEN[ec]),"se-",d)});
+ while(acts.length<5)acts.push({l:"Résolution complète",run:(z,d)=>renderCalc(z,"complet","se-",d)});
+ const list=acts.slice(0,5);const res=[];let i=0;const before=Object.fromEntries(comps.map(c=>[c,(SK.comp[c]||{}).s||0]));
+ $("#se-lead").textContent=`Objectif : ${comps.map(c=>CNAME[c]).join(" et ")}. ${list.length} activités courtes, 10 à 15 minutes, choisies d'après tes scores et tes erreurs.`;
+ const step=()=>{$("#se-bar").style.width=(i/list.length*100)+"%";const z=$("#se-zone");
+  if(i>=list.length){SK.cnt.seance=(SK.cnt.seance||0)+1;persist(K_SK,SK);logAct("seance");
+   z.innerHTML=`<h3>Séance terminée</h3><p class="score">${Math.round(res.reduce((a,b)=>a+b,0)/res.length*100)} % de réussite</p><table class="comp">${comps.map(c=>`<tr><td>${CNAME[c]}</td><td class="v">${before[c]} % → ${(SK.comp[c]||{}).s||0} %</td></tr>`).join("")}</table><p class="note">Les prochaines révisions sont programmées dans le Suivi.</p><div class="row"><button id="se-again">Nouvelle séance</button><button class="ghost" id="se-suivi">Voir le Suivi</button></div>`;
+   $("#se-again").onclick=()=>startSession(focus);$("#se-suivi").onclick=()=>{location.hash="suivi";};return;}
+  const a=list[i];z.innerHTML=`<div class="tag">Activité ${i+1} sur ${list.length} · ${a.l}</div><div id="se-in" style="display:grid;gap:12px"></div><div id="se-nx"></div>`;
+  a.run($("#se-in"),r=>{res.push(r);$("#se-nx").innerHTML=`<div class="row" style="margin-top:12px"><button class="hot" id="se-next">${i+1<list.length?"Activité suivante":"Voir le bilan"}</button></div>`;$("#se-next").onclick=()=>{i++;step();window.scrollTo(0,0);};});};
+ location.hash="seance";step();}
+function drawFocus(){const comps=pickWeak();const t=dkey(new Date());const er=Object.entries(SK.errs).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const z=$("#st-focus");z.innerHTML=`<div class="themes">${comps.map(c=>{const k=SK.comp[c];const s=k?k.s:0;const [li,lab]=stLab(s);const due=k&&k.next&&k.next<=t;
+  return `<div class="prio"><span class="n">${comps.indexOf(c)+1}</span><span><b>${CNAME[c]}</b> <span class="where">· ${k?`${s} %, ${lab.toLowerCase()}`:"pas encore travaillé"}${due?" · révision prévue aujourd'hui":""}</span></span><span class="par" style="background:transparent;padding:0"><button class="ghost" data-fc="${c}">S'entraîner sur ce point</button></span></div>`;}).join("")}</div>
+  ${er.length?`<h3 style="margin-top:6px">Erreurs à corriger en priorité</h3>${er.map(([k,v])=>`<div class="hint"><b>${ERRCAT[k]||k}</b> · ${v} fois<br>${ERRTIP[k]||ERRTIP.autre}</div>`).join("")}`:`<p class="note">Aucune erreur enregistrée pour l'instant : la séance s'appuiera sur les scores de maîtrise.</p>`}
+  ${POLY.some(p=>PS.poly[p.id]&&PS.poly[p.id].r<2)?`<p class="note">Exercices du poly à refaire : ${POLY.filter(p=>PS.poly[p.id]&&PS.poly[p.id].r<2).map(p=>p.t.replace("Exercice ","exo ").replace("Application ","application ")).join(", ")}. <a href="#poly" id="st-poly-todo">Les ouvrir</a></p>`:""}${EXTRA.some(p=>PS.poly[p.id]&&PS.poly[p.id].r<2)?`<p class="note">Nouveaux exercices à refaire : ${EXTRA.filter(p=>PS.poly[p.id]&&PS.poly[p.id].r<2).map(p=>p.t.split(" · ")[0].replace("Nouvel exo ","n° ")).join(", ")}. <a href="#poly" id="st-plus-todo">Les ouvrir</a></p>`:""}`;
+ tex(z);z.querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>startSession(b.dataset.fc));const pt=$("#st-poly-todo");if(pt)pt.onclick=()=>{$("#pl-filter").value="todo";};const px=$("#st-plus-todo");if(px)px.onclick=()=>{$("#pl-filter").value="todo";};}
+$("#st-weak").onclick=()=>startSession();
+
+/* ---------- Accueil ---------- */
+const VLBL={suivi:"Suivi",fiches:"Fiches",cartes:"Cartes",quiz:"Quiz",exos:"Exercices",poly:"Poly corrigé",courbes:"Courbes",controle:"Contrôle"};
+function drawToday(){const z=$("#today");const li=levelOf(SK.xp),cur=LEVELS[li],nx=LEVELS[li+1];const pct=nx?Math.round((SK.xp-cur[0])/(nx[0]-cur[0])*100):100;
+ const due=dueComps();const lv=SK.lastView&&VLBL[SK.lastView]?SK.lastView:null;const nextS=SEANCES.find(s=>!PS.done[s[0]]);
+ z.innerHTML=`<div class="lvl"><span><span class="tag">Niveau ${li+1} sur ${LEVELS.length}</span><br><b>${cur[1]}</b></span><span class="mono">${SK.xp} XP${nx?` · niveau suivant à ${nx[0]}`:""}</span></div><div class="progressbar"><i style="width:${pct}%"></i></div>
+ <p class="note">${nextS?`Prochaine séance : <b>${nextS[0]} · ${esc(nextS[1])}</b>.`:"Les 8 séances sont faites : place aux contrôles et aux révisions espacées."}</p>
+ <div class="due">${due.length?`<span class="note">Révisions prévues aujourd'hui :</span> ${due.map(([id,n])=>`<span class="chip warn">${n}</span>`).join(" ")}`:`<span class="note">${Object.keys(SK.comp).length?"Aucune révision prévue aujourd'hui.":"Les révisions se programment toutes seules après chaque activité : J+1, J+3, J+7, puis J+14."}</span>`}</div>
+ <div class="acts"><button id="td-cont">Continuer<small>${lv?"Reprendre l'onglet "+VLBL[lv]:"Commencer par les Fiches"}</small></button><button class="hot" id="td-weak">Réviser mes points faibles<small>Séance ciblée de 5 activités</small></button><button class="ghost" id="td-poly">Poly corrigé<small>${POLY.filter(p=>PS.poly[p.id]).length} / ${POLY.length} exercices faits</small></button><button class="ghost" id="td-plus">Nouveaux exercices<small>${EXTRA.filter(p=>PS.poly[p.id]).length} / ${EXTRA.length} faits, du simple au type BTS</small></button><button class="ghost" id="td-eval">Passer un contrôle<small>Noté sur 20, sans aide</small></button></div>`;
+ $("#td-cont").onclick=()=>{location.hash=lv||"fiches";};$("#td-weak").onclick=()=>startSession();$("#td-poly").onclick=()=>{location.hash="poly";};$("#td-eval").onclick=()=>{location.hash="controle";};$("#td-plus").onclick=()=>{$("#pl-filter").value="new";if(location.hash==="#poly")drawPoly();else location.hash="poly";};}
+
+/* ---------- Navigation ---------- */
+const VIEWS=["programme","suivi","fiches","cartes","quiz","exos","poly","courbes","seance","controle"];
+function route(){if(location.hash==="#plus"){$("#pl-filter").value="new";history.replaceState(null,"","#poly");}const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"programme";
+ if(v!=="programme"&&v!=="seance"){SK.lastView=v;persist(K_SK,SK);}
+ if(v==="programme")drawToday();
+ document.querySelectorAll("section[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
+ document.querySelectorAll("nav.tabs a").forEach(a=>{const on=a.getAttribute("href")==="#"+v;on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");if(on)a.scrollIntoView({block:"nearest",inline:"nearest"});});
+ if(v==="suivi")drawSuivi();if(v==="courbes")cvDraw();if(v==="poly")drawPoly();if(v==="seance"&&!$("#se-zone").innerHTML.trim())startSession();}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);});
+
+/* ---------- Démarrage ---------- */
+drawProg();drawBoxes();fcStart();qzStart();cxNew();drawPoly();cvLoad();route();
+</script>
+</body></html>
+
+</body></html>

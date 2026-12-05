@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Centre de révision d'Ilyan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<script src="config.js"></script>
+<script>window.CENTRE_NO_AUTOPULL = true;</script>
+<script src="sync.js"></script>
+<style>
+:root {
+  --bg: #f7f6fb; --surface: #fff; --fg: #1e1b2e; --muted: #5d5872; --line: #e2dfec;
+  --accent: #4a3fa0; --ok: #1d7a4c; --bad: #b3261e;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #15131f; --surface: #1f1c2c; --fg: #ece9f6; --muted: #a7a2bd; --line: #343048;
+  --accent: #a99cf5; --ok: #6fd39d; --bad: #f2948d; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--f-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 64px max(18px, env(safe-area-inset-left)); display: grid; gap: 28px; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+h1 { font: 800 clamp(1.9rem, 5vw, 2.8rem)/1.1 var(--f-display); margin: 0; }
+.hello { color: var(--muted); margin: 6px 0 0; }
+.sync { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 8px 14px; font: 600 .9rem var(--f-body); cursor: pointer; }
+.sync i { width: 9px; height: 9px; border-radius: 50%; background: #999; }
+.sync[data-s=ok] i { background: #3ccf7e; } .sync[data-s=erreur] i { background: #f2584c; }
+.sync[data-s=hors-ligne] i { background: #f2b84c; } .sync[data-s=lecture] i, .sync[data-s=envoi] i { background: #7aa7ff; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.tile { --c: var(--accent); position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; min-height: 210px;
+  padding: 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); color: inherit; text-decoration: none;
+  overflow: hidden; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.tile::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--c); }
+.tile:hover, .tile:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(30, 27, 46, .12); border-color: var(--c); outline: none; }
+.tile .ico { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 1.7rem;
+  background: color-mix(in srgb, var(--c) 14%, transparent); }
+.tile h2 { font: 800 1.35rem/1.15 var(--f-display); margin: 0; }
+.tile p { margin: 0; color: var(--muted); font-size: .95rem; }
+.tile .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted);
+  border-top: 1px dashed var(--line); padding-top: 10px; }
+.tile .foot b { color: var(--c); font-weight: 700; }
+.tile .go { font-weight: 700; color: var(--c); }
+.tile.fresh .foot .when { color: var(--ok); font-weight: 700; }
+.tile.stale .foot .when { color: var(--bad); font-weight: 700; }
+
+dialog { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--fg); padding: 22px; max-width: 460px; width: calc(100% - 32px); }
+dialog::backdrop { background: rgba(10, 8, 20, .45); }
+dialog h3 { font: 800 1.2rem var(--f-display); margin: 0 0 8px; }
+dialog p { color: var(--muted); margin: 0 0 14px; font-size: .95rem; }
+dialog input { width: 100%; font: 1rem var(--f-body); padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); }
+dialog .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+.btn { border: 0; border-radius: 10px; padding: 10px 16px; font: 700 .95rem var(--f-body); cursor: pointer; background: var(--accent); color: var(--surface); }
+.btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+#msg { min-height: 1.4em; margin: 10px 0 0; font-size: .9rem; }
+footer { color: var(--muted); font-size: .85rem; text-align: center; }
+</style>
+</head>
+<body data-home>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Centre de révision d'Ilyan</h1>
+      <p class="hello" id="hello">Choisis la matière à réviser.</p>
+    </div>
+    <button class="sync" id="sync" type="button" data-s="local"><i></i><span>Non synchronisé</span></button>
+  </header>
+
+  <main class="tiles" id="tiles" aria-label="Matières"></main>
+
+  <footer>La progression est enregistrée sur cet appareil et, une fois la synchronisation activée, dans la feuille Google.</footer>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlg-form">
+    <h3>Synchronisation Google</h3>
+    <p id="dlg-intro"></p>
+    <label for="code">Code de synchronisation</label>
+    <input id="code" type="password" autocomplete="off" placeholder="Le code choisi dans le script Google">
+    <p id="msg" role="status"></p>
+    <div class="row">
+      <button class="btn ghost" value="cancel" formnovalidate>Fermer</button>
+      <button class="btn" id="save" value="save">Enregistrer et synchroniser</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const MATIERES = [
+  { dir: "hemato",     nom: "Hématologie",          ico: "🩸", c: "#c43a6c", desc: "Formule leucocytaire, hémogramme, hémostase, mycologie. Quiz, cartes, photos de frottis.", key: "ilyan-hemato-activity-v1" },
+  { dir: "amp",        nom: "AMP & Qualité",        ico: "🧪", c: "#4a3fa0", desc: "Module AMP & Qualité : 15 séances, fiches, cartes, quiz, calculs et contrôles.",                      key: "ilyan-amp-activity-v1" },
+  { dir: "ions",       nom: "Chimie des ions",      ico: "⚡", c: "#c27c0e", desc: "Solutions électrolytiques, électrodes et titrages potentiométriques. Labo virtuel inclus.",                              key: "ilyan-elec-activity-v1" },
+  { dir: "biotheques", nom: "Biothèques",           ico: "🧬", c: "#1d7a4c", desc: "Organisation du labo : gestion des stocks et des biothèques, températures, exercices corrigés.",                           key: "ilyan-bio-activity-v1" },
+  { dir: "equadiff",   nom: "Équations différentielles", ico: "∫", c: "#0f6fa8", desc: "Équations linéaires du 1er ordre : fiches, exercices corrigés, courbes et contrôles.",                                  key: "ilyan-ed-activity-v1" },
+  { dir: "anglais",    nom: "Anglais",              ico: "🇬🇧", c: "#b3261e", desc: "Food and Health, Various Diets : 173 mots, grammaire, verbes irréguliers, voix anglaise.",                                key: "ilyan-activity-v1" }
+];
+
+function dkey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function stats(key) {
+  let days = {};
+  try { days = (JSON.parse(localStorage.getItem(key)) || {}).days || {}; } catch (e) {}
+  const ks = Object.keys(days).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+  if (!ks.length) return null;
+  const last = ks[ks.length - 1];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const [y, m, d] = last.split("-").map(Number);
+  const ago = Math.round((today - new Date(y, m - 1, d)) / 86400000);
+  return { n: ks.length, ago };
+}
+function whenText(s) {
+  if (!s) return "Pas encore commencé";
+  if (s.ago <= 0) return "Révisé aujourd'hui";
+  if (s.ago === 1) return "Révisé hier";
+  return "Révisé il y a " + s.ago + " jours";
+}
+function draw() {
+  let total = 0, todayCount = 0;
+  document.getElementById("tiles").innerHTML = MATIERES.map(m => {
+    const s = stats(m.key);
+    if (s) { total += s.n; if (s.ago <= 0) todayCount++; }
+    const cls = !s ? "" : s.ago <= 1 ? "fresh" : s.ago >= 7 ? "stale" : "";
+    return `<a class="tile ${cls}" href="${m.dir}/" style="--c:${m.c}">
+      <span class="ico" aria-hidden="true">${m.ico}</span>
+      <h2>${m.nom}</h2>
+      <p>${m.desc}</p>
+      <span class="foot"><span class="when">${whenText(s)}</span>${s ? `<span><b>${s.n}</b> jour${s.n > 1 ? "s" : ""} de travail</span>` : `<span class="go">Commencer →</span>`}</span>
+    </a>`;
+  }).join("");
+  document.getElementById("hello").textContent = todayCount
+    ? `Bravo, ${todayCount} matière${todayCount > 1 ? "s" : ""} déjà travaillée${todayCount > 1 ? "s" : ""} aujourd'hui. Choisis la suivante.`
+    : "Choisis la matière à réviser.";
+}
+
+// --- Synchronisation ---
+const syncBtn = document.getElementById("sync"), dlg = document.getElementById("dlg"), msg = document.getElementById("msg");
+CentreSync.bindBadge(syncBtn);
+function refresh() { CentreSync.pull(() => draw()); }
+syncBtn.onclick = () => {
+  const cfg = window.CENTRE_CONFIG || {};
+  document.getElementById("dlg-intro").textContent = cfg.scriptUrl
+    ? "Saisis le code une fois sur cet appareil. Ensuite, la progression d'Ilyan se retrouve sur tous ses appareils."
+    : "L'adresse du script Google n'est pas encore réglée dans config.js. La progression reste pour l'instant sur cet appareil.";
+  document.getElementById("code").value = CentreSync.code();
+  msg.textContent = "";
+  dlg.showModal();
+};
+document.getElementById("dlg-form").addEventListener("submit", e => {
+  if (e.submitter && e.submitter.value === "save") {
+    e.preventDefault();
+    CentreSync.setCode(document.getElementById("code").value);
+    msg.textContent = "Connexion…";
+    CentreSync.pull(() => {
+      draw();
+      const s = CentreSync.status();
+      msg.textContent = s === "ok" ? "C'est synchronisé." : s === "erreur" ? "Code refusé ou script mal déployé." : s === "local" ? "Il manque l'adresse du script ou le code." : "Pas de connexion pour l'instant.";
+      if (s === "ok") setTimeout(() => dlg.close(), 900);
+    });
+  }
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
+window.addEventListener("pageshow", e => { if (e.persisted) refresh(); });
+draw();
+refresh();
+</script>
+</body>
+</html>

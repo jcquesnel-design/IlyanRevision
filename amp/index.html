@@ -1,0 +1,1042 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="../config.js"></script><script src="../sync.js"></script></head><body>
+<title>Le labo AMP d'Ilyan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: carnet de paillasse — bandeau d'onglets collant, une activité à la fois, colonne de 820px. Couleurs tirées de la coloration éosine-nigrosine (vivants incolores, morts roses). */
+:root{
+  --bg:#f3f5f8; --paper:#ffffff; --ink:#18212e; --muted:#5a6676; --line:#d8dee7;
+  --eosin:#b02e6a; --eosin-soft:#f8e1ec; --nigro:#2b3a55; --nigro-soft:#e3e8f2;
+  --ok:#1f7a5c; --ok-soft:#ddf1e9; --warn:#b56a00; --warn-soft:#fbecd3; --ko:#c0392b; --ko-soft:#f9e0dc;
+  --h0:#e3e8ef; --h1:#f3c9db; --h2:#e28db3; --h3:#c4508a; --h4:#8e1f53;
+  --display:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11151c; --paper:#1a2029; --ink:#e6eaf0; --muted:#9aa6b6; --line:#2c3441;
+  --eosin:#f27bb0; --eosin-soft:#3a1d2b; --nigro:#9fb4e0; --nigro-soft:#222c3d;
+  --ok:#5fcfa4; --ok-soft:#173329; --warn:#f2b35a; --warn-soft:#3a2c17; --ko:#ff8a7a; --ko-soft:#3d201c;
+  --h0:#232a35; --h1:#4a2236; --h2:#7e2f57; --h3:#c04f88; --h4:#f493c0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151c; --paper:#1a2029; --ink:#e6eaf0; --muted:#9aa6b6; --line:#2c3441;
+  --eosin:#f27bb0; --eosin-soft:#3a1d2b; --nigro:#9fb4e0; --nigro-soft:#222c3d;
+  --ok:#5fcfa4; --ok-soft:#173329; --warn:#f2b35a; --warn-soft:#3a2c17; --ko:#ff8a7a; --ko-soft:#3d201c;
+  --h0:#232a35; --h1:#4a2236; --h2:#7e2f57; --h3:#c04f88; --h4:#f493c0; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 14px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(26px,5.5vw,38px);font-weight:800;letter-spacing:-.015em}
+h1 span{color:var(--eosin)}
+.sub{color:var(--muted);margin:6px 0 0}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;padding:8px 13px;border-radius:8px;font-size:15px}
+nav.tabs a[aria-current="page"]{background:var(--nigro);color:var(--paper)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--eosin);outline-offset:2px}
+main{padding-block:24px 64px}
+section[data-view]{display:grid;gap:18px}
+h2{font-size:25px;font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.lead{color:var(--muted);max-width:64ch}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spread{justify-content:space-between}
+label.sel{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:15px}
+select,input[type=text],textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+textarea{width:100%;min-height:80px;font-family:var(--mono);font-size:13px}
+input.num{width:9em;font-family:var(--mono);font-size:16px}
+input.ok,select.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.ko,select.ko{border-color:var(--ko);background:var(--ko-soft)}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:8px;border:2px solid var(--nigro);background:var(--nigro);color:var(--paper);padding:8px 16px}
+button.ghost{background:transparent;color:var(--nigro)}
+button.pink{border-color:var(--eosin);background:var(--eosin);color:var(--paper)}
+button.small{padding:4px 10px;font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+.tag{display:inline-block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-family:var(--display);font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.fb{padding:10px 14px;border-radius:8px;font-weight:600}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.ko{background:var(--ko-soft);color:var(--ko)}
+.fb.mid{background:var(--warn-soft);color:var(--ink)}
+.note{color:var(--muted);font-size:15px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.v{font-family:var(--mono);font-size:14px;white-space:nowrap}
+.scroll{overflow-x:auto;min-width:0}
+.formula{font-family:var(--mono);font-size:14px;background:var(--nigro-soft);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+ul.tips,ol.tips{margin:0;padding-left:20px;display:grid;gap:6px}
+details.blk{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+details.blk>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.blk>summary::-webkit-details-marker{display:none}
+details.blk>summary::after{content:"+";font-family:var(--mono);font-weight:700;color:var(--eosin)}
+details.blk[open]>summary::after{content:"−"}
+details.blk[open]>summary{border-bottom:1px solid var(--line)}
+details.blk .inner{padding:14px 16px;display:grid;gap:12px;min-width:0}
+
+/* Programme */
+.weekhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.weekhead .tag{color:var(--eosin)}
+.seances{display:grid;gap:8px}
+.seance{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;align-items:start}
+.seance.done{background:var(--ok-soft);border-color:var(--ok)}
+.seance input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok)}
+.seance .code{font-family:var(--mono);font-weight:700;color:var(--eosin);font-size:14px;margin-right:6px}
+.seance b{font-family:var(--display)}
+.seance .todo{grid-column:2;font-size:15px}
+.seance .src{grid-column:2;font-size:13px;color:var(--muted)}
+.seance .when{font-size:13px;color:var(--ok);font-weight:700}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.method div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}
+.method b{display:block;font-family:var(--mono);font-size:20px;color:var(--nigro)}
+.prio{display:grid;grid-template-columns:2em 1fr;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prio:last-child{border-bottom:0}
+.prio .n{font-family:var(--mono);font-weight:700;color:var(--eosin);font-size:18px;grid-row:span 2}
+.prio .where{font-size:13px;color:var(--muted)}
+.prio .par{grid-column:2;font-size:15px;background:var(--ok-soft);border-radius:6px;padding:4px 8px}
+
+/* Cartes */
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.box b{font-family:var(--mono);font-size:20px;display:block}
+.box small{color:var(--muted);font-size:12px;line-height:1.2;display:block}
+.card{min-height:200px;display:grid;place-items:center;text-align:center;cursor:pointer;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:22px;user-select:none}
+.card.back{border-color:var(--eosin);background:var(--eosin-soft)}
+.card .w{font-family:var(--display);font-size:clamp(19px,4vw,25px);font-weight:700;overflow-wrap:anywhere}
+.card .hint{color:var(--muted);font-size:14px;margin-top:8px}
+.progressbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progressbar i{display:block;height:100%;background:var(--eosin);width:0;transition:width .3s}
+
+/* QCM */
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--paper);color:var(--ink);border:2px solid var(--line);font-weight:400}
+.opt.right{border-color:var(--ok);background:var(--ok-soft);font-weight:700}
+.opt.wrong{border-color:var(--ko);background:var(--ko-soft)}
+.q{font-family:var(--display);font-size:20px;font-weight:700;overflow-wrap:anywhere}
+
+/* Calculs */
+.enonce{background:var(--nigro-soft);border-radius:10px;padding:12px 14px}
+.fields{display:grid;gap:10px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.field label{font-weight:600}
+.field .inp{display:flex;gap:6px;align-items:center}
+.field .unit{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.field .ans{grid-column:1/-1;font-size:14px;color:var(--ko);font-weight:700}
+.field .ans:empty{display:none}
+.diag{margin-top:6px;background:var(--warn-soft);color:var(--ink);font-weight:400;font-size:15px;border-radius:8px;padding:10px 12px;display:grid;gap:6px}
+.diag b{color:var(--ink)}
+.corr{border-left:4px solid var(--eosin);padding:8px 0 8px 14px;display:grid;gap:6px;font-size:15px}
+.corr .mono{font-size:14px}
+@media (max-width:520px){.field{grid-template-columns:1fr}}
+
+/* Suivi */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{font-family:var(--mono);font-size:24px;display:block;font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-size:13px}
+.themes{display:grid;gap:10px}
+.theme{display:grid;grid-template-columns:minmax(0,10em) 1fr 5.5em;gap:10px;align-items:center;font-size:15px}
+.theme .progressbar{height:12px}
+.theme .progressbar i.lo{background:var(--ko)}.theme .progressbar i.mid{background:var(--warn)}.theme .progressbar i.hi{background:var(--ok)}
+.theme .pc{font-family:var(--mono);font-size:13px;text-align:right;color:var(--muted)}
+.hist{display:flex;gap:6px;align-items:flex-end;height:110px}
+.hist .bar{flex:1;max-width:46px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.hist .bar i{display:block;width:100%;background:var(--eosin);border-radius:4px 4px 0 0;min-height:3px}
+.hist .bar small{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.selfcheck{display:grid;gap:6px}
+.selfcheck label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.selfcheck input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--ok)}
+.cal-host{position:relative}
+.cal-wrap{overflow-x:auto;padding-bottom:4px}
+.cal{display:grid;gap:3px;width:max-content}
+.cal .c{width:15px;height:15px;border-radius:3px;background:var(--h0);border:0;padding:0;cursor:pointer}
+.cal .c.fut{visibility:hidden}
+.cal .c.today{outline:2px solid var(--nigro);outline-offset:1px}
+.cal .ml,.cal .dl{font-size:11px;color:var(--muted);line-height:15px;white-space:nowrap}
+.l0{background:var(--h0)!important}.l1{background:var(--h1)!important}.l2{background:var(--h2)!important}.l3{background:var(--h3)!important}.l4{background:var(--h4)!important}
+.legend{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.cal-tip{position:absolute;z-index:3;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.45;width:230px;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.cal-tip b{font-family:var(--display)}
+.cal-tip .muted{opacity:.75;font-size:13px}
+
+/* Contrôle */
+.cq{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cq:last-child{border-bottom:0}
+.cq .qt{font-weight:700}
+.cq label{display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer;padding:4px 8px;border-radius:6px}
+.cq label.right{background:var(--ok-soft);font-weight:700}
+.cq label.wrong{background:var(--ko-soft)}
+.cq .why{font-size:14px;color:var(--muted)}
+.timer{font-family:var(--mono);font-weight:700;font-size:20px}
+@media (max-width:480px){.boxes small{font-size:10px}.theme{grid-template-columns:1fr 4.5em}.theme .progressbar{grid-column:1/-1;grid-row:2}}
+mjx-container[display="true"]{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:6px 0!important;padding:2px 0}
+.formula mjx-container[display="true"]{margin:0!important}
+.formula{white-space:normal;font-family:var(--body);font-size:16px}
+.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--nigro-soft);color:var(--nigro)}
+.chip.warn{background:var(--warn-soft);color:var(--ink)}.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.ko{background:var(--ko-soft);color:var(--ko)}
+table.comp td{vertical-align:middle}
+table.comp .bar{display:inline-block;width:90px;height:8px;border-radius:99px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:6px}
+table.comp .bar i{display:block;height:100%}
+.st0{background:var(--ko)}.st1{background:var(--warn)}.st2{background:var(--nigro)}.st3{background:var(--ok)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+
+<header class="top"><div class="wrap">
+  <h1>Le labo AMP <span>d'Ilyan</span></h1>
+  <p class="sub">2e année BTS BM · module AMP &amp; Qualité · 15 séances, fiches, cartes, quiz, calculs et contrôles</p>
+</div></header>
+
+<nav class="tabs" aria-label="Rubriques"><div class="wrap">
+  <a href="#programme">Programme</a>
+  <a href="#suivi">Suivi</a>
+  <a href="#fiches">Fiches</a>
+  <a href="#cartes">Cartes</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#calculs">Calculs</a>
+  <a href="#controle">Contrôle</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- PROGRAMME -->
+<section data-view="programme">
+  <h2>Programme sur 3 semaines</h2>
+  <p class="lead">5 séances de 1 h 30 par semaine. Semaine 1 : bases biologiques. Semaine 2 : techniques et spermogramme. Semaine 3 : qualité, calculs et examen blanc. Coche une séance quand elle est faite : elle apparaît dans le Suivi.</p>
+  <div class="method">
+    <div><b>20 min</b>Relecture active : cacher la fiche et réciter</div>
+    <div><b>50 min</b>Exercices : onglets Calculs, Quiz ou TD papier</div>
+    <div><b>20 min</b>Correction et mise à jour de la fiche d'erreurs</div>
+  </div>
+  <p class="note"><b>Règle d'or</b> : refaire de mémoire, puis comparer à la copie corrigée. Ne jamais relire passivement. Si l'examen est plus proche, garder l'ordre des points faibles ci-dessous et compresser.</p>
+  <div id="prog-zone" style="display:grid;gap:18px"></div>
+  <details class="blk" open>
+    <summary><h3>Les 10 points faibles à travailler en priorité</h3></summary>
+    <div class="inner">
+      <p class="note">Les points perdus viennent surtout de la rigueur (report, unités, justification), pas de la compréhension. Classement par nombre de points en jeu.</p>
+      <div id="prio-zone"></div>
+    </div>
+  </details>
+</section>
+
+<!-- SUIVI -->
+<section data-view="suivi" hidden>
+  <h2>Suivi du travail</h2>
+  <div class="stats" id="st-stats"></div>
+  <div class="panel cal-host">
+    <div class="row spread"><h3>Jours de travail</h3><div class="legend" aria-hidden="true">Moins <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> Plus</div></div>
+    <p class="note">Une case par jour. Plus elle est foncée, plus Ilyan a fait d'activités ce jour-là. Touche une case pour le détail.</p>
+    <div class="cal-wrap" id="cal"></div>
+  </div>
+  <div class="panel">
+    <div class="row spread"><h3>Compétences</h3><button class="pink" id="st-weak">Réviser mes points faibles</button></div>
+    <p class="note">Score de maîtrise de 0 à 100 %, mis à jour à chaque quiz, série de cartes, calcul, contrôle ou séance ciblée. Une compétence ne passe « Maîtrisé » (85 %) qu'après au moins deux réussites à plusieurs jours d'écart. Le bouton lance une séance de 5 activités sur les deux compétences les plus fragiles.</p>
+    <div class="scroll"><table class="comp" id="st-comp"></table></div>
+  </div>
+  <div class="panel">
+    <h3>Mes erreurs les plus fréquentes</h3>
+    <p class="note">Chaque réponse fausse dans les Calculs, le Contrôle et les séances ciblées est classée par type d'erreur.</p>
+    <div class="themes" id="st-err"></div>
+    <div id="st-errtop" style="display:grid;gap:4px"></div>
+  </div>
+  <div class="panel">
+    <h3>Réussite par thème</h3>
+    <p class="note">Pourcentage de bonnes réponses sur les 30 derniers jours (cartes, quiz, calculs et contrôles). Le rouge signale le thème à reprendre en premier.</p>
+    <div class="themes" id="st-themes"></div>
+  </div>
+  <div class="panel">
+    <h3>Notes aux contrôles</h3>
+    <div id="st-hist"></div>
+  </div>
+  <div class="panel">
+    <h3>Grille d'auto-évaluation</h3>
+    <p class="note">Cocher seulement ce qui est réussi de mémoire, sans support.</p>
+    <div class="selfcheck" id="st-self"></div>
+  </div>
+  <details class="blk">
+    <summary><h3>Sauvegarder ou transférer la progression</h3></summary>
+    <div class="inner">
+      <p class="note">La progression est enregistrée dans ce navigateur seulement. Pour la retrouver sur un autre appareil, copie le code ici, puis colle-le dans la même case sur l'autre appareil.</p>
+      <div class="row"><button class="ghost" id="bk-copy">Copier le code de sauvegarde</button><button class="ghost" id="bk-load">Charger le code collé</button></div>
+      <textarea id="bk-text" aria-label="Code de sauvegarde"></textarea>
+      <p class="note" id="bk-msg"></p>
+    </div>
+  </details>
+</section>
+
+<!-- FICHES -->
+<section data-view="fiches" hidden>
+  <h2>Fiches mémo</h2>
+  <p class="lead">Ce qu'il faut savoir réciter sans support le jour de l'examen. Lis une fiche, ferme-la, et récite à voix haute avant de passer aux Cartes.</p>
+
+  <details class="blk" open>
+    <summary><h3>1. Normes du spermogramme (OMS 2021, 5e percentile)</h3></summary>
+    <div class="inner">
+      <div class="scroll"><table>
+        <tr><th>Paramètre</th><th>Valeur de référence</th><th>Si anormal</th></tr>
+        <tr><td>Abstinence</td><td class="v">2 à 7 jours</td><td>Non recevable</td></tr>
+        <tr><td>Délai recueil → analyse</td><td class="v">≤ 60 min, à 37 °C</td><td>Non recevable</td></tr>
+        <tr><td>Liquéfaction</td><td class="v">≤ 30 min (max 60)</td><td>Temps allongé</td></tr>
+        <tr><td>Volume (pesée, 1 g = 1 mL)</td><td class="v">≥ 1,4 mL</td><td>Hypospermie / aspermie</td></tr>
+        <tr><td>pH</td><td class="v">≥ 7,2</td><td>—</td></tr>
+        <tr><td>Concentration</td><td class="v">≥ 16 × 10⁶ spz/mL</td><td>Oligospermie, cryptospermie, azoospermie</td></tr>
+        <tr><td>Nombre total</td><td class="v">≥ 39 × 10⁶ spz/éjaculat</td><td>Oligospermie</td></tr>
+        <tr><td>Mobilité progressive (a+b)</td><td class="v">≥ 30 %</td><td>Asthénospermie</td></tr>
+        <tr><td>Mobilité totale (a+b+c)</td><td class="v">≥ 42 %</td><td>Asthénospermie</td></tr>
+        <tr><td>Vitalité</td><td class="v">≥ 54 %</td><td>Nécrospermie</td></tr>
+        <tr><td>Formes typiques</td><td class="v">≥ 4 %</td><td>Tératospermie</td></tr>
+      </table></div>
+      <p class="note">Ces seuils sont statistiques : ils ne séparent pas fertiles et infertiles. Toute anomalie impose un 2e spermogramme à 3 mois (durée de la spermatogenèse : 64 à 74 jours).</p>
+    </div>
+  </details>
+
+  <details class="blk">
+    <summary><h3>2. Formules à connaître</h3></summary>
+    <div class="inner">
+      <p><b>Numération</b> (cellule de Neubauer, grand carré = 0,004 µL, comptage ≥ 200 spz, règle du « L »)</p>
+      <div class="formula">\[C\ (\text{spz}/\mu\text{L})=\frac{\bar N\times F_d}{n_{\text{grands carrés}}\times 0{,}004\ \mu\text{L}}\]</div>
+      <div class="formula">\[C\ (\text{spz/mL})=C\ (\text{spz}/\mu\text{L})\times 10^{3}\]</div>
+      <div class="formula">\[N_{\text{total}}=C\ (\text{spz/mL})\times V_{\text{éjaculat}}\ (\text{mL})\]</div>
+      <p class="note">\(\bar N\) = moyenne des deux comptages, \(F_d\) = facteur de dilution (20 pour une dilution au 1/20), \(n\) = nombre de grands carrés comptés.</p>
+      <p class="fb mid">Piège n° 1 : 1 spz/µL = 10³ spz/mL. On <b>multiplie</b> par 1 000. Vérifie l'ordre de grandeur : un sperme normal fait 10⁷ à 10⁸ spz/mL.</p>
+      <p><b>Vitalité et contrôle de cohérence</b></p>
+      <div class="formula">\[\text{Vitalité}\ (\%)=\frac{\text{vivants (incolores)}}{\text{vivants}+\text{morts (roses)}}\times 100\]</div>
+      <div class="formula">\[\%_{\text{vivants immobiles}}=\%_{\text{vitalité}}-\%_{\text{mobilité totale}}\]</div>
+      <p class="note">Négatif = incohérent (tout spz mobile est vivant). Au-delà de 25–30 %, suspecter une anomalie du flagelle. Le test de vitalité est indiqué quand la mobilité est inférieure à 40 %.</p>
+      <p><b>Préparation pour FIV</b></p>
+      <div class="formula">\[C_{\text{progressifs}}=C_{\text{totaux}}\times\frac{\%_{\text{progressifs}}}{100}\]</div>
+      <div class="formula">\[V_{\text{à prélever}}=\frac{C_{\text{souhaitée}}\times V_{\text{final}}}{C_{\text{progressifs}}}\]</div>
+      <p class="note">Exemple corrigé :</p>
+      <div class="formula">\[39\times 10^{6}\times\frac{60}{100}=23{,}4\times 10^{6}\ \text{spz progressifs/mL}\]\[V=\frac{0{,}5\times 10^{6}}{23{,}4\times 10^{6}}\times 1\ \text{mL}=0{,}0214\ \text{mL}\approx 21\ \mu\text{L}\]</div>
+      <p><b>Seuils de concordance des tables OMS vus en cours</b></p>
+      <div class="scroll"><table>
+        <tr><th>Numération : somme des 2 comptages</th><th>Écart max</th><th>Mobilité : moyenne</th><th>Écart max</th></tr>
+        <tr><td class="v">76 – 100</td><td class="v">17</td><td class="v">45 – 55 %</td><td class="v">10</td></tr>
+        <tr><td class="v">101 – 150</td><td class="v">22</td><td class="v">56 – 72 %</td><td class="v">9</td></tr>
+        <tr><td class="v">351 – 400</td><td class="v">38</td><td class="v">94 – 96 %</td><td class="v">4</td></tr>
+      </table></div>
+      <p class="note">Pour justifier une concordance : citer la tranche du tableau et l'écart maximal, puis comparer. Mobilité : toujours 2 répliques, groupe dominant, écart ≤ seuil, puis moyennes.</p>
+    </div>
+  </details>
+
+  <details class="blk">
+    <summary><h3>3. Qualité et gestion des risques</h3></summary>
+    <div class="inner">
+      <p><b>5M (Ishikawa)</b> : Main-d'œuvre, Matériel, Matière, Méthode, Milieu. Hiérarchiser de 0 à 5 pour isoler la cause racine ; « 5 pourquoi » pour remonter à la cause organisationnelle.</p>
+      <p><b>Actions</b> : curative = immédiate, agit sur l'effet ; corrective = différée, agit sur la cause racine. Un rappel « soyez vigilants » n'est jamais une action et ne baisse jamais la maîtrise.</p>
+      <p><b>Criticité (grille de Mignot)</b> : G, F, M notés de 1 à 4.</p>
+      <div class="formula">\[RP=G\times F\ \ (1\ \text{à}\ 16)\qquad CN=RP\times M=G\times F\times M\ \ (1\ \text{à}\ 64)\]</div>
+      <div class="scroll"><table>
+        <tr><th>CN</th><th>Niveau</th><th>Conséquence</th></tr>
+        <tr><td class="v">1 – 11</td><td>Faible</td><td>Surveiller</td></tr>
+        <tr><td class="v">12 – 15</td><td>Moyen</td><td>Action à envisager</td></tr>
+        <tr><td class="v">16 – 64</td><td>Important</td><td>Action obligatoire</td></tr>
+      </table></div>
+      <p class="fb mid">Action obligatoire si CN ≥ 16 <b>ou</b> G = 4, quel que soit le CN.</p>
+      <p><b>Identitovigilance</b> : 1 patient → 1 poste → 1 série de consommables → 1 dossier ; double vérification avant fécondation et avant mise en cuve.</p>
+      <p><b>Mode opératoire</b> : 5 éléments obligatoires, tirés des documents fournis (manuel OMS) et pas du cours : réactif, technique, observation, formules, normes.</p>
+    </div>
+  </details>
+
+  <details class="blk">
+    <summary><h3>4. Biologie de la reproduction</h3></summary>
+    <div class="inner">
+      <p><b>Spermatogenèse</b> : continue, 64–74 jours, 34–35 °C.</p>
+      <div class="formula">Spermatogonie (2n) → spermatocyte I (2n) → méiose I → spermatocyte II (n) → méiose II → spermatide (n) → spermiogenèse → 4 spermatozoïdes</div>
+      <p>Cellules de Sertoli : soutien, ABP. Cellules de Leydig : testostérone sous l'action de LH.</p>
+      <p><b>Ovogenèse</b> : discontinue ; bloquée en prophase I (vie fœtale → puberté) puis en métaphase II jusqu'à la fécondation ; 1 seul ovocyte + globules polaires.</p>
+      <p><b>Spermatozoïde</b> : tête (noyau n = 23 + acrosome : hyaluronidase, acrosine), pièce intermédiaire (mitochondries → ATP), flagelle (axonème 9 × 2 + 2).</p>
+      <p><b>Ovocyte</b> (~120 µm) : membrane → zone pellucide → corona radiata ; granules corticaux = blocage de la polyspermie.</p>
+      <p><b>Hormones</b> : GnRH pulsatile → FSH (croissance folliculaire) et LH (pic → ovulation, corps jaune). Œstrogènes : rétrocontrôle négatif puis positif au pic. Progestérone : phase sécrétoire, nidation.</p>
+      <p><b>Médicaments</b> : FSH recombinante (stimulation multifolliculaire), analogues de la GnRH (évitent le pic de LH prématuré), hCG (mime le pic de LH, 34–36 h avant ponction), progestérone (soutien lutéal).</p>
+      <p><b>Fécondation</b> (ampoule tubaire), dans l'ordre :</p>
+      <ol class="tips"><li>Capacitation</li><li>Réaction acrosomique</li><li>Franchissement de la corona et de la zone pellucide</li><li>Fusion des membranes</li><li>Réaction corticale et fin de la méiose II</li><li>2 pronoyaux</li><li>Caryogamie (2n = 46)</li></ol>
+      <p><b>Infertilité (OMS)</b> : pas de grossesse après 12 mois de rapports réguliers non protégés ; stérilité = définitive. Causes : féminine, masculine, mixte, inexpliquée (10–30 %).</p>
+    </div>
+  </details>
+
+  <details class="blk">
+    <summary><h3>5. Techniques d'AMP</h3></summary>
+    <div class="inner">
+      <div class="scroll"><table>
+        <tr><th></th><th>IIU</th><th>FIV classique</th><th>ICSI</th></tr>
+        <tr><td><b>Indication type</b></td><td>Infertilité inexpliquée, bilan normal, ≥ 1 trompe perméable</td><td>Obstruction tubaire, sperme normal</td><td>OATS sévère, échec de FIV, prélèvement chirurgical</td></tr>
+        <tr><td><b>Contourné</b></td><td>Vagin, col, glaire</td><td>Trompes</td><td>Trompes + enveloppes ovocytaires</td></tr>
+        <tr><td><b>Sollicité</b></td><td>Utérus, trompes</td><td>Ovaires (ponction), utérus (transfert)</td><td>Ovaires, utérus</td></tr>
+        <tr><td><b>Pénétration spontanée</b></td><td>Oui</td><td>Oui</td><td>Non</td></tr>
+        <tr><td><b>Cible</b></td><td>≥ 1 × 10⁶ spz progressifs inséminés</td><td>0,1–0,5 × 10⁶ spz progressifs/mL</td><td>1 spz par ovocyte MII</td></tr>
+        <tr><td><b>Gestes du technicien</b></td><td>Gradient ou swim-up, cathéter 0,3–0,5 mL sans plasma séminal</td><td>Recherche des CCO, mise en fécondation, contrôle des 2 PN à 16–17 h, culture</td><td>Décoronisation (hyaluronidase), sélection MII, immobilisation du spz, micro-injection (globule polaire à 6 h ou 12 h, aiguille à 3 h)</td></tr>
+      </table></div>
+      <p><b>Culture</b> : 37 °C, 6 % CO₂, 5 % O₂, microgouttes sous huile minérale.</p>
+      <div class="scroll"><table>
+        <tr><th>Jour</th><th>Stade</th></tr>
+        <tr><td class="v">J1</td><td>Zygote à 2 pronoyaux (3 PN écartés)</td></tr>
+        <tr><td class="v">J2</td><td>2 à 4 cellules</td></tr>
+        <tr><td class="v">J3</td><td>6 à 8 cellules</td></tr>
+        <tr><td class="v">J4</td><td>Morula</td></tr>
+        <tr><td class="v">J5 – J6</td><td>Blastocyste : trophectoderme → placenta, masse cellulaire interne → embryon, blastocèle</td></tr>
+      </table></div>
+      <p class="note">Transfert à J2–J3 ou J5–J6, jamais au stade zygote. Zygote ≠ ovocyte MII. Le blastocèle n'existe qu'au stade blastocyste. On dit ponction ovocytaire, pas « utérine ».</p>
+      <p><b>Cryoconservation (−196 °C)</b> : ovocytes et embryons en vitrification (refroidissement ultra-rapide, cryoprotecteurs concentrés, petit volume) ; spermatozoïdes en congélation lente (glycérol, descente à −100 °C puis azote).</p>
+    </div>
+  </details>
+</section>
+
+<!-- CARTES -->
+<section data-view="cartes" hidden>
+  <h2>Cartes mémoire</h2>
+  <p class="lead">Lis la question, réponds dans ta tête, retourne la carte, puis sois honnête. Une carte sue monte d'une boîte, une carte ratée retourne en boîte 1. Les petites boîtes reviennent plus souvent.</p>
+  <div class="panel"><div class="row spread">
+    <label class="sel">Thème <select id="fc-cat"></select></label>
+    <button id="fc-start">Nouvelle série de 12</button>
+  </div></div>
+  <div class="boxes" id="fc-boxes"></div>
+  <div id="fc-zone" style="display:grid;gap:12px"></div>
+</section>
+
+<!-- QUIZ -->
+<section data-view="quiz" hidden>
+  <h2>Quiz</h2>
+  <p class="lead">10 questions à choix multiple, avec l'explication après chaque réponse.</p>
+  <div class="panel"><div class="row spread">
+    <label class="sel">Thème <select id="qz-cat"></select></label>
+    <button id="qz-start">Lancer le quiz</button>
+  </div></div>
+  <div id="qz-zone" style="display:grid;gap:12px"></div>
+</section>
+
+<!-- CALCULS -->
+<section data-view="calculs" hidden>
+  <h2>Calculs de paillasse</h2>
+  <p class="lead">Les valeurs changent à chaque exercice. Fais le calcul au brouillon avec les unités, saisis tes résultats, puis corrige : la correction détaille chaque étape. Virgule ou point, les deux sont acceptés.</p>
+  <div class="panel"><div class="row spread">
+    <label class="sel">Exercice <select id="cx-type"></select></label>
+    <button id="cx-new">Nouvel exercice</button>
+  </div></div>
+  <div id="cx-zone" class="panel"></div>
+</section>
+
+<!-- CONTROLE -->
+<section data-view="controle" hidden>
+  <h2>Contrôle des connaissances</h2>
+  <p class="lead">Un contrôle noté sur 20 : 12 questions de cours (1 point chacune) et 2 calculs (4 points chacun), tirés au hasard dans tout le module. Fais-le en conditions d'examen, sans les fiches. La note est enregistrée dans le Suivi.</p>
+  <div class="panel"><div class="row spread">
+    <span class="timer" id="ct-timer">00:00</span>
+    <button class="pink" id="ct-start">Commencer un contrôle</button>
+  </div></div>
+  <div id="ct-zone" style="display:grid;gap:14px"></div>
+</section>
+<!-- SEANCE CIBLEE -->
+<section data-view="seance" hidden>
+  <h2>Réviser mes points faibles</h2>
+  <p class="lead" id="se-lead"></p>
+  <div class="progressbar"><i id="se-bar"></i></div>
+  <div id="se-zone" class="panel"></div>
+</section>
+</main>
+
+<script>
+/* ---------- Outils ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.random()*a.length|0];
+const fr=(x,d=1)=>{const r=Math.round(x*10**d)/10**d;return r.toLocaleString("fr-FR",{maximumFractionDigits:d});};
+const fx=(x,d=1)=>fr(x,d).replace(/,(?=\d)/g,"{,}").replace(/[\u202f\u00a0\s]/g,"\\,").replace("\u2212","-");
+function tex(el){try{if(el&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});}catch(e){}}
+function load(key,def){try{const o=JSON.parse(localStorage.getItem(key)||"null");return o?Object.assign(def,o):def;}catch(e){return def;}}
+function persist(key,obj){try{localStorage.setItem(key,JSON.stringify(obj));}catch(e){}}
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+
+const THEMES=[["bio","Biologie de la reproduction"],["tech","Techniques d'AMP"],["spermo","Spermogramme"],["qualite","Qualité et risques"],["calc","Calculs"]];
+const TNAME=Object.fromEntries(THEMES);
+
+/* ---------- Données : programme ---------- */
+const SEANCES=[
+["S1.1","Appareils reproducteurs","Refaire de mémoire les schémas homme/femme et le tableau « organe → technique d'AMP » (p. 15).","Cours p. 11–15 · lot 10","bio"],
+["S1.2","Gamètes","Schéma légendé du spermatozoïde et de l'ovocyte ; tableau comparatif (attention au symbole ♂/♀) ; étude de cas A–D p. 18.","Cours p. 16–18, 21–22 · lot 10","bio"],
+["S1.3","Gamétogenèse","Chaîne spermatogonie → spermatozoïde avec 2n/n ; tableau spermatogenèse vs ovogenèse (blocages PI et MII).","Cours p. 19–24, p. 148 · lots 11, 15","bio"],
+["S1.4","Hormones et cycle","Schéma de l'axe GnRH → FSH/LH → œstrogènes/progestérone avec rétrocontrôles ; rôle de chaque médicament (FSH, analogues GnRH, hCG, progestérone).","Cours p. 29–34, fiche p. 137 · lots 12, 14","bio"],
+["S1.5","Fécondation, gestation, infertilité","Les 7 étapes de la fécondation dans l'ordre ; définition OMS (12 mois) ; infertilité vs stérilité ; bilans féminin et masculin.","Cours p. 35–43, fiche p. 138 · lots 12, 13","bio"],
+["S2.1","Recueil, préparation, IIU/FIV","Gradient vs swim-up ; rôle du technicien à la ponction ; IIU et FIV : organes sollicités / contournés.","Cours p. 44–48, p. 143 · lots 13, 15","tech"],
+["S2.2","ICSI, culture embryonnaire","Gestes ICSI dans l'ordre ; stades J1 → J6 ; refaire TD AT2 Q7–Q11 (ovocytes 1–8, clichés A–F).","Cours p. 49–54, TD AT2 · lots 06–08, 14","tech"],
+["S2.3","Cryoconservation","Vitrification (ovocytes) vs congélation lente (spz) : 4 principes, 5 étapes, −196 °C.","Cours p. 25–28, fiche p. 139 · lots 11, 14","tech"],
+["S2.4","Spermogramme : macro + numération","Réciter les normes OMS ; refaire la numération AT1 patient 2 (n1 = 40, n2 = 44, 1/50) sans regarder. Puis onglet Calculs : Numération.","Fiches AMP-Labo, AT1 · lots 01, 02, 05","spermo"],
+["S2.5","Spermogramme : mobilité, vitalité, morphologie","Refaire mobilité (2 répliques + concordance) et vitalité + cohérence de l'AT4 ; rédiger une conclusion en 3 temps.","AT4, AT1 patient 1 · lots 02–04","spermo"],
+["S3.1","Qualité : 5M et criticité","Grille G × F × M de mémoire ; refaire le volet 2 de l'AT3 (CN = 12, G = 4) et la réévaluation (CN = 8).","Fiches méthode, AT3 · lots 01, 08","qualite"],
+["S3.2","Identitovigilance et traçabilité","Refaire le tableau 5M de l'AT3 ; audit de traçabilité (6 non-conformités, risque, correction).","AT3, audit · lots 08, 14","qualite"],
+["S3.3","Rédaction de procédure","Réécrire la fiche « Vitalité » avec les 5 éléments manquants (réactif, technique, observation, formules, normes).","Copie 5/10 · lot 09","qualite"],
+["S3.4","Calculs de préparation","Concentration en spz progressifs et volume à prélever (21 µL) ; refaire 3 conversions µL/mL. Onglet Calculs : Préparation FIV et Conversions.","Fiches p. 141–142 · lot 15","calc"],
+["S3.5","Examen blanc","Sujet type : 1 spermogramme complet + 1 question qualité + 1 question technique AMP, 2 h chrono. Puis un Contrôle dans l'onglet dédié.","Tout","calc"]];
+const WEEKS=[["Semaine 1","Bases biologiques"],["Semaine 2","Techniques et spermogramme"],["Semaine 3","Qualité, calculs et examen blanc"]];
+const PRIOS=[
+["Conversion µL → mL inversée (division par 10³ au lieu de multiplication)","AT1 patient 2 (7,5/15)","1 spz/µL = 10³ spz/mL. Vérifier l'ordre de grandeur : un sperme normal fait 10⁷ à 10⁸ spz/mL."],
+["Mauvais report brouillon → feuille de paillasse → compte rendu","AT1 patients 1 et 2, AT4","Relire en croisant les 3 documents chiffre par chiffre avant de rendre."],
+["Mobilité calculée sur une seule réplique","AT1 patients 1 et 2","Toujours : 2 répliques → groupe dominant → écart ≤ seuil OMS → moyennes."],
+["Concordance non justifiée (« écart autorisé 2–3 »)","AT1 patient 2","Citer la tranche du tableau OMS et l'écart maximal, puis comparer."],
+["Contrôle de cohérence vitalité / mobilité oublié","AT1 patient 2, AT4","% vivants immobiles = vitalité − mobilité totale ; négatif = incohérent, à commenter."],
+["Conclusion inachevée ou fausse (« bonne vitalité » à 47 %)","AT1 patient 2","Structure en 3 temps : profil spermatique, limite des seuils OMS, contrôle à 3 mois."],
+["Procédure rédigée depuis le cours au lieu des documents fournis","Fiche Vitalité (5/10)","Exploiter le manuel OMS : réactif, technique, observation, formules, normes."],
+["Oubli d'un élément dans une liste (ovocyte n° 7)","AT2 Q9 (1,5/2,5)","Recompter les éléments de l'annexe avant de conclure ; justifier par la ploïdie (MII = n)."],
+["Vocabulaire approximatif","AT2 Q10, cours p. 16, 47, 138","Zygote ≠ ovocyte MII ; blastocèle seulement au stade blastocyste ; ponction ovocytaire, pas « utérine » ; trophectoderme → placenta."],
+["Seuils mal retenus (liquéfaction ≤ 30 min, abstinence 2–7 j)","AT1 patient 2","Fiche normes OMS récitée en début de chaque séance de la semaine 2."]];
+const SELF=["Je récite les 11 normes OMS du spermogramme et le nom de chaque anomalie","Je fais une numération complète avec concordance justifiée et unités correctes","Je calcule une mobilité sur 2 répliques avec le contrôle du groupe dominant","Je fais le contrôle de cohérence vitalité / mobilité et je le commente","Je rédige une conclusion de spermogramme en 3 temps en 6 lignes","Je cote un risque (G, F, M, RP, CN) et j'applique la règle G = 4","Je remplis un tableau 5M et je distingue action curative et corrective","Je cite les 5 éléments obligatoires d'un mode opératoire","Je choisis IIU, FIV ou ICSI à partir d'un dossier et je justifie","J'identifie PI, MI, MII et atrétique sur des photos d'ovocytes","Je classe les stades embryonnaires J1 à J6 et je les légende","Je schématise l'axe hypothalamo-hypophyso-ovarien avec les rétrocontrôles","Je compare spermatogenèse et ovogenèse (rythme, durée, blocages, nombre de gamètes)","J'explique vitrification vs congélation lente"];
+
+/* ---------- Données : cartes ---------- */
+const CARDS=[];
+function C(t,q,a){CARDS.push({id:t+"|"+q,t,q,a});}
+C("bio","Durée et température de la spermatogenèse ?","64 à 74 jours, en continu, à 34–35 °C");
+C("bio","Chaîne de la spermatogenèse avec la ploïdie ?","Spermatogonie (2n) → spermatocyte I (2n) → méiose I → spermatocyte II (n) → méiose II → spermatide (n) → spermiogenèse → spermatozoïde (n)");
+C("bio","Combien de spermatozoïdes par spermatocyte I ?","4 spermatozoïdes");
+C("bio","Rôle des cellules de Sertoli ?","Soutien et nutrition des cellules germinales, sécrétion d'ABP");
+C("bio","Rôle des cellules de Leydig ?","Sécrétion de testostérone, sous l'action de LH");
+C("bio","Les deux blocages de l'ovogenèse ?","Prophase I (de la vie fœtale à la puberté), puis métaphase II jusqu'à la fécondation");
+C("bio","Combien de gamètes produit une ovogenèse ?","1 seul ovocyte + des globules polaires");
+C("bio","Les 3 parties du spermatozoïde et leur rôle ?","Tête (noyau n = 23 + acrosome), pièce intermédiaire (mitochondries → ATP), flagelle (axonème 9 × 2 + 2)");
+C("bio","Enzymes de l'acrosome ?","Hyaluronidase et acrosine");
+C("bio","Enveloppes de l'ovocyte, de l'intérieur vers l'extérieur ?","Membrane plasmique → zone pellucide → corona radiata");
+C("bio","Taille d'un ovocyte ?","Environ 120 µm");
+C("bio","Rôle des granules corticaux ?","Réaction corticale : blocage de la polyspermie");
+C("bio","Rôle de la FSH ?","Croissance folliculaire");
+C("bio","Rôle de la LH ?","Son pic déclenche l'ovulation ; formation du corps jaune");
+C("bio","Rétrocontrôle des œstrogènes ?","Négatif, puis positif au moment du pic (ce qui déclenche le pic de LH)");
+C("bio","Rôle de la progestérone ?","Phase sécrétoire de l'endomètre, préparation à la nidation");
+C("bio","Comment la GnRH est-elle sécrétée ?","De façon pulsatile, par l'hypothalamus");
+C("bio","Lieu de la fécondation ?","L'ampoule tubaire");
+C("bio","Les 7 étapes de la fécondation ?","Capacitation → réaction acrosomique → franchissement corona et zone pellucide → fusion → réaction corticale et fin de méiose II → 2 pronoyaux → caryogamie (2n = 46)");
+C("bio","Définition OMS de l'infertilité ?","Pas de grossesse après 12 mois de rapports réguliers non protégés");
+C("bio","Différence infertilité / stérilité ?","La stérilité est définitive");
+C("bio","Part des infertilités inexpliquées ?","10 à 30 %");
+C("tech","FSH recombinante : à quoi sert-elle ?","Stimulation multifolliculaire");
+C("tech","Analogues de la GnRH : à quoi servent-ils ?","Éviter un pic de LH prématuré");
+C("tech","hCG : rôle et moment ?","Mime le pic de LH ; injectée 34 à 36 h avant la ponction");
+C("tech","Progestérone en AMP ?","Soutien de la phase lutéale");
+C("tech","Indication type de l'IIU ?","Infertilité inexpliquée, bilan normal, au moins une trompe perméable");
+C("tech","Indication type de la FIV classique ?","Obstruction tubaire avec un sperme normal");
+C("tech","Indication type de l'ICSI ?","OATS sévère, échec de FIV, spermatozoïdes prélevés chirurgicalement");
+C("tech","Ce que contourne l'IIU ?","Vagin, col et glaire cervicale");
+C("tech","Ce que contourne l'ICSI ?","Les trompes et les enveloppes ovocytaires");
+C("tech","Préparation du sperme pour IIU ?","Gradient ou swim-up ; ≥ 1 × 10⁶ spz progressifs ; cathéter de 0,3 à 0,5 mL sans plasma séminal");
+C("tech","Concentration de mise en fécondation en FIV ?","0,1 à 0,5 × 10⁶ spz progressifs/mL");
+C("tech","Comment vérifie-t-on la fécondation en FIV ?","Présence de 2 pronoyaux à 16–17 h");
+C("tech","Enzyme de la décoronisation ?","La hyaluronidase");
+C("tech","Orientation de l'ovocyte pour l'ICSI ?","Globule polaire à 6 h ou 12 h, aiguille à 3 h");
+C("tech","Quel ovocyte peut-on injecter en ICSI ?","Un ovocyte MII (mature, n)");
+C("tech","Conditions de culture embryonnaire ?","37 °C, 6 % CO₂, 5 % O₂, microgouttes sous huile minérale");
+C("tech","Stade à J1 ?","Zygote à 2 pronoyaux (les 3 PN sont écartés)");
+C("tech","Stade à J3 ?","6 à 8 cellules");
+C("tech","Stade à J4 ?","Morula");
+C("tech","Stade à J5–J6 ?","Blastocyste");
+C("tech","Devenir du trophectoderme ?","Le placenta");
+C("tech","Devenir de la masse cellulaire interne ?","L'embryon");
+C("tech","Quand transfère-t-on un embryon ?","À J2–J3 ou J5–J6, jamais au stade zygote");
+C("tech","Vitrification : pour quoi et comment ?","Ovocytes et embryons : refroidissement ultra-rapide, cryoprotecteurs concentrés, petit volume");
+C("tech","Congélation lente : pour quoi et comment ?","Spermatozoïdes : glycérol, descente à −100 °C puis azote liquide");
+C("tech","Température de stockage en cryoconservation ?","−196 °C (azote liquide)");
+C("spermo","Délai d'abstinence ?","2 à 7 jours");
+C("spermo","Délai recueil → analyse ?","≤ 60 min, à 37 °C");
+C("spermo","Liquéfaction normale ?","≤ 30 min (60 min maximum)");
+C("spermo","Volume normal et méthode de mesure ?","≥ 1,4 mL, par pesée (1 g = 1 mL)");
+C("spermo","pH normal ?","≥ 7,2");
+C("spermo","Concentration normale ?","≥ 16 × 10⁶ spz/mL");
+C("spermo","Nombre total normal ?","≥ 39 × 10⁶ spz/éjaculat");
+C("spermo","Mobilité progressive normale ?","≥ 30 % (a + b)");
+C("spermo","Mobilité totale normale ?","≥ 42 % (a + b + c)");
+C("spermo","Vitalité normale ?","≥ 54 %");
+C("spermo","Formes typiques normales ?","≥ 4 %");
+C("spermo","Nom de l'anomalie : mobilité trop basse ?","Asthénospermie");
+C("spermo","Nom de l'anomalie : vitalité trop basse ?","Nécrospermie");
+C("spermo","Nom de l'anomalie : trop peu de formes typiques ?","Tératospermie");
+C("spermo","Nom de l'anomalie : concentration trop basse ?","Oligospermie (cryptospermie ou azoospermie si très basse ou nulle)");
+C("spermo","Nom de l'anomalie : volume trop bas ?","Hypospermie (aspermie si nul)");
+C("spermo","Pourquoi refaire un spermogramme à 3 mois ?","C'est la durée d'une spermatogenèse (64 à 74 jours)");
+C("spermo","Volume d'un grand carré de Neubauer ?","0,004 µL");
+C("spermo","Combien de spz compter au minimum ?","Au moins 200");
+C("spermo","Coloration de vitalité : vivants et morts ?","Vivants incolores, morts roses (éosine)");
+C("spermo","Quand faire le test de vitalité ?","Quand la mobilité est inférieure à 40 %");
+C("spermo","1 spz/µL = combien de spz/mL ?","10³ spz/mL (on multiplie par 1 000)");
+C("spermo","Ordre de grandeur d'une concentration normale ?","10⁷ à 10⁸ spz/mL");
+C("spermo","Formule du contrôle de cohérence ?","% vivants immobiles = % vitalité − % mobilité totale (négatif = incohérent)");
+C("spermo","Conclusion de spermogramme en 3 temps ?","Profil spermatique, limite des seuils OMS, contrôle à 3 mois");
+C("qualite","Les 5M ?","Main-d'œuvre, Matériel, Matière, Méthode, Milieu");
+C("qualite","Outil pour remonter à la cause organisationnelle ?","Les « 5 pourquoi »");
+C("qualite","Action curative ?","Immédiate, agit sur l'effet");
+C("qualite","Action corrective ?","Différée, agit sur la cause racine");
+C("qualite","« Soyez vigilants » est-il une action ?","Non : ce n'est jamais une action et cela ne baisse jamais la maîtrise");
+C("qualite","Calcul du risque potentiel RP ?","RP = G × F (de 1 à 16)");
+C("qualite","Calcul de la criticité CN ?","CN = RP × M = G × F × M (de 1 à 64)");
+C("qualite","Classes de criticité ?","Faible 1–11, moyen 12–15, important 16–64");
+C("qualite","Quand une action est-elle obligatoire ?","Si CN ≥ 16 ou si G = 4");
+C("qualite","Règle d'identitovigilance au poste ?","1 patient → 1 poste → 1 série de consommables → 1 dossier");
+C("qualite","Quand faire une double vérification d'identité ?","Avant la fécondation et avant la mise en cuve");
+C("qualite","Les 5 éléments obligatoires d'un mode opératoire ?","Réactif, technique, observation, formules, normes");
+
+/* ---------- Données : QCM ---------- */
+const QCM=[];
+function Q(t,q,opts,a,why){QCM.push({id:t+"|"+q,t,q,opts,a,why});}
+Q("bio","Où a lieu la fécondation ?",["Dans l'utérus","Dans l'ampoule tubaire","Dans l'ovaire","Dans le col"],1,"La fécondation a lieu dans l'ampoule de la trompe.");
+Q("bio","Quelle est la ploïdie d'un spermatocyte II ?",["2n","n","4n"],1,"La méiose I sépare les chromosomes homologues : le spermatocyte II est haploïde (n).");
+Q("bio","L'ovocyte reste bloqué jusqu'à la fécondation en…",["prophase I","métaphase I","métaphase II","anaphase II"],2,"Premier blocage en prophase I jusqu'à la puberté, puis en métaphase II jusqu'à la fécondation.");
+Q("bio","Quelle hormone déclenche l'ovulation ?",["La FSH","Le pic de LH","La progestérone","La testostérone"],1,"Le pic de LH déclenche l'ovulation et la formation du corps jaune.");
+Q("bio","Quel est le rôle de la pièce intermédiaire du spermatozoïde ?",["Pénétrer la zone pellucide","Produire l'ATP grâce aux mitochondries","Porter le noyau"],1,"Les mitochondries de la pièce intermédiaire fournissent l'énergie du flagelle.");
+Q("bio","Que bloque la réaction corticale ?",["La capacitation","La polyspermie","La méiose II"],1,"Les granules corticaux modifient la zone pellucide pour empêcher l'entrée d'autres spermatozoïdes.");
+Q("bio","Quelle étape vient juste après la capacitation ?",["La caryogamie","La réaction acrosomique","La fusion des membranes"],1,"Capacitation, puis réaction acrosomique, puis franchissement des enveloppes.");
+Q("bio","Les cellules de Leydig sécrètent…",["l'ABP","la testostérone","l'inhibine","la FSH"],1,"Leydig : testostérone sous LH. Sertoli : soutien et ABP.");
+Q("bio","Selon l'OMS, on parle d'infertilité après…",["6 mois","12 mois","24 mois"],1,"12 mois de rapports réguliers non protégés sans grossesse.");
+Q("bio","À l'approche du pic, le rétrocontrôle des œstrogènes devient…",["négatif","positif","nul"],1,"Négatif en début de cycle, il devient positif au pic et déclenche le pic de LH.");
+Q("bio","Combien de spermatozoïdes produit un spermatocyte I ?",["1","2","4"],2,"Deux divisions de méiose : 4 spermatides, donc 4 spermatozoïdes.");
+Q("tech","À quoi servent les analogues de la GnRH en FIV ?",["Stimuler les ovaires","Éviter un pic de LH prématuré","Soutenir la phase lutéale"],1,"Ils empêchent une ovulation spontanée avant la ponction.");
+Q("tech","Quand injecte-t-on l'hCG ?",["12 h avant la ponction","34 à 36 h avant la ponction","Le jour du transfert"],1,"L'hCG mime le pic de LH, 34 à 36 h avant la ponction.");
+Q("tech","Indication type de la FIV classique ?",["Obstruction tubaire avec sperme normal","OATS sévère","Infertilité inexpliquée avec trompes perméables"],0,"La FIV contourne les trompes ; le spz pénètre seul l'ovocyte.");
+Q("tech","Dans quelle technique le spermatozoïde ne pénètre-t-il pas spontanément l'ovocyte ?",["IIU","FIV classique","ICSI"],2,"En ICSI, le spermatozoïde est injecté directement dans le cytoplasme.");
+Q("tech","Quel ovocyte peut être micro-injecté ?",["Un ovocyte en prophase I","Un ovocyte MII","Un ovocyte atrétique"],1,"Seul l'ovocyte mature MII (n) est injecté.");
+Q("tech","À quelle heure contrôle-t-on la fécondation en FIV ?",["4 à 6 h","16 à 17 h","48 h"],1,"On cherche les 2 pronoyaux à 16–17 h.");
+Q("tech","Que fait-on d'un zygote à 3 pronoyaux ?",["On le transfère","On l'écarte","On le congèle"],1,"Un zygote à 3 PN est anormal : il est écarté.");
+Q("tech","Quel stade observe-t-on à J4 ?",["Zygote","6–8 cellules","Morula","Blastocyste"],2,"J4 = morula ; le blastocyste apparaît à J5–J6.");
+Q("tech","Le trophectoderme donnera…",["l'embryon","le placenta","le blastocèle"],1,"Trophectoderme → placenta ; masse cellulaire interne → embryon.");
+Q("tech","Quelle méthode utilise-t-on pour congeler des ovocytes ?",["Congélation lente au glycérol","Vitrification","Lyophilisation"],1,"Ovocytes et embryons : vitrification. Spermatozoïdes : congélation lente.");
+Q("tech","Conditions de culture embryonnaire ?",["37 °C, 6 % CO₂, 5 % O₂","37 °C, 5 % CO₂, 21 % O₂","34 °C, 6 % CO₂, 5 % O₂"],0,"37 °C, 6 % CO₂, 5 % O₂, microgouttes sous huile minérale.");
+Q("tech","Pour l'ICSI, le globule polaire est placé à…",["3 h","6 h ou 12 h","9 h"],1,"Globule polaire à 6 h ou 12 h, aiguille à 3 h, pour éviter le fuseau.");
+Q("tech","La décoronisation se fait avec…",["de l'acrosine","de la hyaluronidase","de la trypsine"],1,"La hyaluronidase dissocie les cellules de la corona radiata.");
+Q("spermo","Valeur de référence de la concentration ?",["≥ 15 × 10⁶ spz/mL","≥ 16 × 10⁶ spz/mL","≥ 39 × 10⁶ spz/mL"],1,"OMS 2021 : 16 × 10⁶/mL. 39 × 10⁶ est le nombre total par éjaculat.");
+Q("spermo","Vitalité de 47 % : conclusion ?",["Bonne vitalité","Nécrospermie","Asthénospermie"],1,"47 % < 54 % : nécrospermie. C'est l'erreur de l'AT1 patient 2.");
+Q("spermo","Délai d'abstinence recevable ?",["1 à 3 jours","2 à 7 jours","5 à 10 jours"],1,"2 à 7 jours, sinon l'échantillon n'est pas recevable.");
+Q("spermo","Liquéfaction normale ?",["≤ 15 min","≤ 30 min","≤ 2 h"],1,"≤ 30 min, 60 min au maximum.");
+Q("spermo","Mobilité totale de 38 % : conclusion ?",["Normale","Asthénospermie","Tératospermie"],1,"Mobilité totale < 42 % : asthénospermie.");
+Q("spermo","Volume de 1,2 mL : conclusion ?",["Normal","Hypospermie","Aspermie"],1,"Le seuil est 1,4 mL. Aspermie = absence d'éjaculat.");
+Q("spermo","1 200 spz/µL correspondent à…",["1,2 spz/mL","1,2 × 10⁶ spz/mL","1,2 × 10⁹ spz/mL"],1,"On multiplie par 10³ : 1 200 × 10³ = 1,2 × 10⁶ spz/mL.");
+Q("spermo","Vitalité 60 %, mobilité totale 68 % : le contrôle de cohérence est…",["cohérent","incohérent","inutile"],1,"60 − 68 = −8 % : négatif, donc incohérent (un spz mobile est forcément vivant).");
+Q("spermo","Volume d'un grand carré de Neubauer ?",["0,1 µL","0,004 µL","0,04 µL"],1,"0,004 µL.");
+Q("spermo","Pourquoi recontrôler à 3 mois ?",["Délai administratif","Durée d'une spermatogenèse","Durée de vie des spz"],1,"La spermatogenèse dure 64 à 74 jours.");
+Q("spermo","Au test de vitalité, un spermatozoïde mort apparaît…",["incolore","rose","bleu"],1,"La membrane d'un spz mort laisse entrer l'éosine : il est rose.");
+Q("qualite","G = 4, F = 1, M = 2. Que faire ?",["Rien, CN = 8 est faible","Action obligatoire car G = 4","Surveiller"],1,"Même avec un CN faible, G = 4 impose une action.");
+Q("qualite","G = 3, F = 2, M = 2 : niveau de criticité ?",["Faible","Moyen","Important"],1,"RP = 6, CN = 12 → moyen (12–15).");
+Q("qualite","Une action corrective…",["agit tout de suite sur l'effet","agit sur la cause racine","est un rappel à la vigilance"],1,"Corrective = cause racine. Curative = effet immédiat.");
+Q("qualite","« Rappeler au personnel d'être vigilant » baisse-t-il la maîtrise M ?",["Oui, de 1 point","Non, ce n'est pas une action","Oui, de 2 points"],1,"Un rappel à la vigilance n'est jamais une action.");
+Q("qualite","Un réfrigérateur de réactifs en panne relève de quel M ?",["Matière","Matériel","Milieu"],1,"Matériel = équipements. Matière = réactifs, échantillons. Milieu = locaux, environnement.");
+Q("qualite","Un réactif périmé relève de quel M ?",["Matière","Méthode","Main-d'œuvre"],0,"Matière = consommables, réactifs, échantillons.");
+Q("qualite","Règle d'identitovigilance au poste de travail ?",["Plusieurs patients si étiquetés","1 patient → 1 poste → 1 série de consommables → 1 dossier","1 patient par heure"],1,"Un seul patient à la fois, avec double vérification aux étapes clés.");
+Q("qualite","Que manquait-il à la fiche Vitalité notée 5/10 ?",["Le nom du patient","Réactif, technique, observation, formules, normes","Le titre"],1,"Il faut exploiter le manuel OMS fourni, pas réécrire le cours.");
+
+/* ---------- Suivi (stockage) ---------- */
+const AS=load("ilyan-amp-activity-v1",{days:{}});
+const PS=load("ilyan-amp-prog-v1",{done:{},self:{}});
+const CS=load("ilyan-amp-ctrl-v1",{hist:[]});
+let LB={};try{LB=JSON.parse(localStorage.getItem("ilyan-amp-cards-v1")||"{}")||{};}catch(e){LB={};}
+const KINDS={cartes:"Cartes",quiz:"Quiz",calculs:"Calculs",controle:"Contrôle","seance-ciblee":"Séance ciblée",seance:"Séance"};
+function logAct(kind,theme,ok,n){try{const k=dkey(new Date());const d=AS.days[k]||(AS.days[k]={acts:0,by:{},th:{}});d.acts++;d.by[kind]=(d.by[kind]||0)+1;
+ if(theme&&n){const t=d.th[theme]||(d.th[theme]=[0,0]);t[0]+=ok;t[1]+=n;}persist("ilyan-amp-activity-v1",AS);}catch(e){}}
+function logTheme(theme,ok,n){try{const k=dkey(new Date());const d=AS.days[k]||(AS.days[k]={acts:0,by:{},th:{}});const t=d.th[theme]||(d.th[theme]=[0,0]);t[0]+=ok;t[1]+=n;persist("ilyan-amp-activity-v1",AS);}catch(e){}}
+
+/* ---------- Programme ---------- */
+function drawProg(){let h="";WEEKS.forEach((w,wi)=>{h+=`<div style="display:grid;gap:8px"><div class="weekhead"><span class="tag">${w[0]}</span><h3>${w[1]}</h3></div><div class="seances">`;
+ SEANCES.slice(wi*5,wi*5+5).forEach(s=>{const d=PS.done[s[0]];h+=`<label class="seance${d?" done":""}"><input type="checkbox" data-s="${s[0]}" ${d?"checked":""}><span><span class="code">${s[0]}</span><b>${esc(s[1])}</b> ${d?`<span class="when">· faite le ${fmtD(d)}</span>`:""}</span><span class="todo">${esc(s[2])}</span><span class="src">${esc(s[3])}</span></label>`;});
+ h+=`</div></div>`;});$("#prog-zone").innerHTML=h;
+ document.querySelectorAll("#prog-zone input[data-s]").forEach(i=>i.onchange=()=>{if(i.checked){PS.done[i.dataset.s]=dkey(new Date());logAct("seance");}else delete PS.done[i.dataset.s];persist("ilyan-amp-prog-v1",PS);drawProg();});}
+function fmtD(k){const [y,m,d]=k.split("-").map(Number);return d+" "+MOIS[m-1];}
+$("#prio-zone").innerHTML=PRIOS.map((p,i)=>`<div class="prio"><span class="n">${i+1}</span><span><b>${esc(p[0])}</b> <span class="where">· ${esc(p[1])}</span></span><span class="par">${esc(p[2])}</span></div>`).join("");
+
+/* ---------- Cartes ---------- */
+const CARD_THEMES=[["all","Tous les thèmes"],...THEMES.filter(t=>t[0]!=="calc")];
+["#fc-cat","#qz-cat"].forEach(s=>$(s).innerHTML=CARD_THEMES.map(([k,n])=>`<option value="${k}">${n}</option>`).join(""));
+const box=id=>LB[id]||1;
+function setBox(id,b){LB[id]=Math.max(1,Math.min(5,b));try{localStorage.setItem("ilyan-amp-cards-v1",JSON.stringify(LB));}catch(e){}drawBoxes();}
+const cardsOf=t=>t==="all"?CARDS:CARDS.filter(c=>c.t===t);
+function drawBoxes(){const list=cardsOf($("#fc-cat").value);const n=[0,0,0,0,0];list.forEach(c=>n[box(c.id)-1]++);
+ const lab=["à revoir","fragile","en cours","presque","acquis"];
+ $("#fc-boxes").innerHTML=n.map((x,i)=>`<div class="box"><b>${x}</b><small>boîte ${i+1}<br>${lab[i]}</small></div>`).join("");}
+let fc={deck:[],i:0,ok:0};
+function fcStart(){const list=shuffle(cardsOf($("#fc-cat").value)).sort((a,b)=>box(a.id)-box(b.id));fc={deck:list.slice(0,12),i:0,ok:0,res:{}};fcShow(false);}
+function fcShow(flipped){const z=$("#fc-zone");
+ if(fc.i>=fc.deck.length){if(!fc.logged){fc.logged=1;logAct("cartes");awardThemes(fc.res);Object.entries(fc.res).forEach(([t,r])=>logTheme(t,r[0],r[1]));}
+  z.innerHTML=`<div class="panel"><p class="score">Série terminée : ${fc.ok} / ${fc.deck.length} sues</p><p class="note">Les cartes ratées reviendront en premier à la prochaine série.</p><div><button id="fc-again">Nouvelle série</button></div></div>`;$("#fc-again").onclick=fcStart;return;}
+ const c=fc.deck[fc.i];
+ z.innerHTML=`<div class="progressbar"><i style="width:${fc.i/fc.deck.length*100}%"></i></div>
+ <div class="card${flipped?" back":""}" id="fc-card" tabindex="0" role="button" aria-label="Retourner la carte"><div><span class="tag">${TNAME[c.t]} · boîte ${box(c.id)}</span><div class="w" style="margin-top:8px">${esc(flipped?c.a:c.q)}</div>${flipped?`<div class="hint">${esc(c.q)}</div>`:`<div class="hint">Réponds dans ta tête, puis touche la carte</div>`}</div></div>
+ ${flipped?`<div class="row"><button class="ghost" id="fc-no">À revoir</button><button id="fc-yes">Je savais</button></div>`:""}
+ <p class="note">Carte ${fc.i+1} sur ${fc.deck.length}</p>`;
+ const card=$("#fc-card");card.onclick=()=>fcShow(!flipped);card.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();fcShow(!flipped);}};
+ if(flipped){const r=fc.res[c.t]||(fc.res[c.t]=[0,0]);
+  $("#fc-yes").onclick=()=>{wc(c.id,true);setBox(c.id,box(c.id)+1);fc.ok++;r[0]++;r[1]++;fc.i++;fcShow(false);};
+  $("#fc-no").onclick=()=>{wc(c.id,false);setBox(c.id,1);r[1]++;fc.i++;fcShow(false);};}}
+$("#fc-start").onclick=fcStart;$("#fc-cat").onchange=()=>{drawBoxes();fcStart();};
+
+/* ---------- Quiz ---------- */
+let qz={};
+function qzStart(){const t=$("#qz-cat").value;qz={qs:shuffle(t==="all"?QCM:QCM.filter(q=>q.t===t)).slice(0,10),i:0,ok:0,res:{}};qzShow();}
+function qzShow(){const z=$("#qz-zone");
+ if(qz.i>=qz.qs.length){logAct("quiz");awardThemes(qz.res);Object.entries(qz.res).forEach(([t,r])=>logTheme(t,r[0],r[1]));
+  const m=qz.ok>=9?"Excellent !":qz.ok>=7?"Très bien.":qz.ok>=5?"C'est en route, continue.":"Reprends les Fiches puis les Cartes de ce thème.";
+  z.innerHTML=`<div class="panel"><p class="score">${qz.ok} / ${qz.qs.length}</p><p>${m}</p><div><button id="qz-again">Nouveau quiz</button></div></div>`;$("#qz-again").onclick=qzStart;return;}
+ const q=qz.qs[qz.i];const order=shuffle(q.opts.map((o,i)=>i));
+ z.innerHTML=`<div class="progressbar"><i style="width:${qz.i/qz.qs.length*100}%"></i></div><div class="panel"><span class="tag">${TNAME[q.t]} · question ${qz.i+1} / ${qz.qs.length}</span><p class="q">${esc(q.q)}</p><div class="opts">${order.map(i=>`<button class="opt" data-i="${i}">${esc(q.opts[i])}</button>`).join("")}</div><div id="qz-fb"></div></div>`;
+ z.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,good=i===q.a;wq(q.id,good);const r=qz.res[q.t]||(qz.res[q.t]=[0,0]);r[1]++;if(good){qz.ok++;r[0]++;}
+  z.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add("right");});if(!good)b.classList.add("wrong");
+  $("#qz-fb").innerHTML=`<div class="fb ${good?"ok":"ko"}" style="margin-top:10px">${good?"Juste.":"Faux."} ${esc(q.why)}</div><div style="margin-top:10px"><button id="qz-next">${qz.i+1<qz.qs.length?"Question suivante":"Voir le score"}</button></div>`;
+  $("#qz-next").onclick=()=>{qz.i++;qzShow();};$("#qz-next").focus();});}
+$("#qz-start").onclick=qzStart;$("#qz-cat").onchange=qzStart;
+
+/* ---------- Calculs ---------- */
+const parseNum=s=>{s=String(s).trim().replace(/\s/g,"").replace(",",".");if(s==="")return NaN;return Number(s);};
+function okNum(v,ans,tol){if(isNaN(v))return false;const t=tol!=null?tol:Math.max(Math.abs(ans)*0.02,0.051);return Math.abs(v-ans)<=t;}
+const NUM_TR=[[76,100,17],[101,150,22],[351,400,38]];
+const MOB_TR=[[45,55,10],[56,72,9],[94,96,4]];
+const GEN={
+ numeration:{name:"Numération et concordance",theme:"spermo",make(){
+  const tr=pick(NUM_TR);let S=rnd(tr[0],tr[1]);const conc=Math.random()<0.75;let d=conc?rnd(0,tr[2]):rnd(tr[2]+1,tr[2]+9);if((S-d)%2){S+= S<tr[1]?1:-1;}if((S-d)%2)d=Math.max(0,d-1);
+  let n1=(S+d)/2,n2=(S-d)/2;if(Math.random()<.5)[n1,n2]=[n2,n1];const Fd=pick(S<160?[50,20,10]:[20,10]);const nc=pick([5,10]);const V=rnd(10,50)/10;
+  const diff=Math.abs(n1-n2),isC=diff<=tr[2];const Nm=(n1+n2)/2;const C=Nm*Fd/(nc*0.004)/1000;const Nt=C*V;const norm=C>=16&&Nt>=39;
+  const f=[{id:"ec",label:"Écart entre les deux comptages",unit:"spz",ans:diff,tol:0},
+   {id:"cc",label:"Les comptages sont-ils concordants ?",type:"choice",opts:["Oui","Non"],ans:isC?0:1}];
+  if(isC)f.push({id:"nm",label:"N moyen",unit:"spz",ans:Nm,tol:0.05},{id:"c",label:"Concentration",unit:"× 10⁶ spz/mL",ans:C},{id:"nt",label:"Nombre total",unit:"× 10⁶ spz/éjaculat",ans:Nt},
+   {id:"in",label:"Interprétation de la numération",type:"choice",opts:["Normale","Oligospermie"],ans:norm?0:1});
+  return {ctx:{n1,n2,S,tr,Fd,nc,V,Nm,C,Nt},enonce:`Numération en cellule de Neubauer. Dilution <b>1/${Fd}</b>. Comptage sur <b>${nc} grands carrés</b> : n1 = <b>${n1}</b> spz, n2 = <b>${n2}</b> spz. Volume de l'éjaculat : <b>${fr(V)} mL</b>.`,fields:f,
+   corr:`<p>Somme \\(=${n1}+${n2}=${S}\\) → tranche ${tr[0]}–${tr[1]} du tableau OMS, écart maximal <b>${tr[2]}</b>.</p><p>Écart \\(=\\lvert ${n1}-${n2}\\rvert=${diff}\\ ${isC?"\\le":">"}\\ ${tr[2]}\\) → ${isC?"<b>concordant</b>.":"<b>non concordant</b> : on ne calcule rien, il faut refaire les deux comptages."}</p>`+
+   (isC?`\\[\\bar N=\\frac{${n1}+${n2}}{2}=${fx(Nm,1)}\\ \\text{spz}\\]\\[C=\\frac{\\bar N\\times F_d}{n\\times 0{,}004}=\\frac{${fx(Nm,1)}\\times ${Fd}}{${nc}\\times 0{,}004}=${fx(C*1000,0)}\\ \\text{spz}/\\mu\\text{L}\\]\\[${fx(C*1000,0)}\\times 10^{3}=${fx(C,1)}\\times 10^{6}\\ \\text{spz/mL}\\]\\[N_{\\text{total}}=C\\times V=${fx(C,1)}\\times 10^{6}\\times ${fx(V)}=${fx(Nt,1)}\\times 10^{6}\\ \\text{spz}\\]<p>C ${C>=16?"≥":"<"} 16 × 10⁶/mL et N total ${Nt>=39?"≥":"<"} 39 × 10⁶ → <b>${norm?"numération normale":"oligospermie"}</b>.</p><p class="note">Vérifie l'ordre de grandeur : le résultat en spz/mL doit être autour de 10⁶ à 10⁸.</p>`:"")};}},
+ mobilite:{name:"Mobilité sur 2 répliques",theme:"spermo",make(){
+  let tr,r1,r2,m,tries=0;do{tr=pick(MOB_TR);const conc=Math.random()<0.7;const d=conc?rnd(0,tr[2]):rnd(tr[2]+1,tr[2]+6);r1=rnd(tr[0],tr[1]);r2=r1+(Math.random()<.5?d:-d);m=(r1+r2)/2;tries++;}while((m<tr[0]||m>tr[1]||r2<0||r2>100)&&tries<200);
+  const diff=Math.abs(r1-r2),isC=diff<=tr[2];const f=[{id:"ec",label:"Écart entre les deux répliques",unit:"%",ans:diff,tol:0},{id:"cc",label:"Les répliques sont-elles concordantes ?",type:"choice",opts:["Oui","Non"],ans:isC?0:1}];
+  if(isC)f.push({id:"m",label:"Mobilité totale moyenne",unit:"%",ans:m,tol:0.05},{id:"in",label:"Interprétation",type:"choice",opts:["Mobilité normale","Asthénospermie"],ans:m>=42?0:1});
+  return {ctx:{r1,r2,m,tr},enonce:`Mobilité totale (a + b + c) mesurée sur deux répliques de 200 spz : réplique 1 = <b>${r1} %</b>, réplique 2 = <b>${r2} %</b>.`,fields:f,
+   corr:`\\[\\bar m=\\frac{${r1}+${r2}}{2}=${fx(m,1)}\\ \\%\\]<p>→ tranche ${tr[0]}–${tr[1]} % du tableau OMS, écart maximal <b>${tr[2]}</b>.</p><p>Écart \\(=\\lvert ${r1}-${r2}\\rvert=${diff}\\ ${isC?"\\le":">"}\\ ${tr[2]}\\) → ${isC?"<b>concordant</b> : on garde la moyenne.":"<b>non concordant</b> : refaire deux nouvelles répliques."}</p>${isC?`<p>${fr(m,1)} % ${m>=42?"≥":"<"} 42 % → <b>${m>=42?"mobilité totale normale":"asthénospermie"}</b>.</p>`:""}<p class="note">Rappel : toujours 2 répliques, contrôle du groupe dominant, écart comparé au seuil OMS, puis moyennes.</p>`};}},
+ vitalite:{name:"Vitalité et cohérence",theme:"spermo",make(){
+  let V,M,mob,vit,vi,tries=0;do{V=rnd(40,170);M=rnd(30,150);vit=V/(V+M)*100;mob=rnd(15,75);vi=vit-mob;tries++;}while(((vi>=24&&vi<=31)||Math.abs(vi)<0.5||Math.abs(vit-54)<0.5)&&tries<200);
+  const coh=vi<0?1:vi>30?2:0;
+  return {ctx:{V,M,mob,vit,vi},enonce:`Test à l'éosine-nigrosine : <b>${V}</b> spz incolores et <b>${M}</b> spz roses. La mobilité totale du même échantillon est de <b>${mob} %</b>.`,
+   fields:[{id:"v",label:"Vitalité",unit:"%",ans:vit,tol:0.15},{id:"vc",label:"Conclusion sur la vitalité",type:"choice",opts:["Vitalité normale","Nécrospermie"],ans:vit>=54?0:1},
+    {id:"vi",label:"% de vivants immobiles",unit:"%",ans:vi,tol:0.15},{id:"co",label:"Contrôle de cohérence",type:"choice",opts:["Cohérent","Incohérent : résultat négatif","Cohérent, mais plus de 30 % : suspecter une anomalie du flagelle"],ans:coh}],
+   corr:`<p>Vivants = incolores, morts = roses.</p>\\[\\text{Vitalité}=\\frac{${V}}{${V}+${M}}\\times 100=${fx(vit,1)}\\ \\%\\]<p>${fr(vit,1)} % ${vit>=54?"≥":"<"} 54 % → <b>${vit>=54?"vitalité normale":"nécrospermie"}</b>.</p>\\[\\%_{\\text{vivants immobiles}}=${fx(vit,1)}-${mob}=${fx(vi,1)}\\ \\%\\]<p>${coh===1?"Négatif : <b>incohérent</b>, car tout spermatozoïde mobile est vivant. Il faut le commenter et refaire l'analyse.":coh===2?"Positif mais au-delà de 25–30 % : <b>cohérent</b>, avec une suspicion d'anomalie du flagelle à signaler.":"Positif et faible : <b>cohérent</b>."}</p>${mob<42?`<p class="note">Mobilité ${mob} % < 42 % : asthénospermie associée${mob<40?" ; le test de vitalité était bien indiqué (mobilité < 40 %)":""}.</p>`:""}`};}},
+ total:{name:"Volume et nombre total",theme:"spermo",make(){
+  const C=rnd(50,1200)/10,V=rnd(6,55)/10,Nt=C*V;
+  return {ctx:{C,V,Nt},enonce:`Concentration : <b>${fr(C)} × 10⁶ spz/mL</b>. Volume mesuré par pesée : <b>${fr(V)} g</b>.`,
+   fields:[{id:"v",label:"Volume",unit:"mL",ans:V,tol:0.01},{id:"vi",label:"Le volume est…",type:"choice",opts:["Normal","Hypospermie"],ans:V>=1.4?0:1},{id:"nt",label:"Nombre total",unit:"× 10⁶ spz/éjaculat",ans:Nt},{id:"ni",label:"Le nombre total est…",type:"choice",opts:["Normal","Oligospermie"],ans:Nt>=39?0:1}],
+   corr:`<p>Pesée : 1 g = 1 mL, donc V = <b>${fr(V)} mL</b> (${V>=1.4?"≥":"<"} 1,4 mL → ${V>=1.4?"normal":"hypospermie"}).</p>\\[N_{\\text{total}}=C\\times V=${fx(C)}\\times 10^{6}\\times ${fx(V)}=${fx(Nt,1)}\\times 10^{6}\\ \\text{spz/éjaculat}\\]<p>${fr(Nt,1)} × 10⁶ ${Nt>=39?"≥":"<"} 39 × 10⁶ → <b>${Nt>=39?"normal":"oligospermie"}</b>.</p>`};}},
+ fiv:{name:"Préparation pour FIV",theme:"calc",make(){
+  const C=rnd(15,90),p=rnd(3,8)*10,T=pick([0.1,0.2,0.3,0.4,0.5]);const Cp=C*p/100;const Vul=T/Cp*1000;
+  return {ctx:{C,p,T,Cp,Vul},enonce:`Après préparation, la suspension contient <b>${C} × 10⁶ spz/mL</b>, dont <b>${p} %</b> de progressifs. On veut <b>${fr(T)} × 10⁶ spz progressifs</b> dans <b>1 mL</b> de milieu de fécondation.`,
+   fields:[{id:"cp",label:"Concentration en spz progressifs",unit:"× 10⁶ spz/mL",ans:Cp},{id:"v",label:"Volume de suspension à prélever",unit:"µL",ans:Vul,tol:Math.max(Vul*0.03,0.6)}],
+   corr:`\\[C_{\\text{prog}}=C\\times\\frac{\\%_{\\text{prog}}}{100}=${C}\\times 10^{6}\\times\\frac{${p}}{100}=${fx(Cp,1)}\\times 10^{6}\\ \\text{spz/mL}\\]\\[V=\\frac{C_{\\text{souhaitée}}\\times V_{\\text{final}}}{C_{\\text{prog}}}=\\frac{${fx(T)}\\times 10^{6}}{${fx(Cp,1)}\\times 10^{6}}\\times 1\\ \\text{mL}=${fx(Vul/1000,4)}\\ \\text{mL}\\]\\[${fx(Vul/1000,4)}\\ \\text{mL}\\times 1000=${fx(Vul,1)}\\ \\mu\\text{L}\\]<p class="note">Ordre de grandeur : quelques µL à quelques dizaines de µL. Un résultat en mL ou en nL signale une erreur d'unité.</p>`};}},
+ conv:{name:"Conversions d'unités",theme:"calc",make(){
+  const a=rnd(5,250)*1000,b=pick([0.3,0.5,1.5,2.5,0.05,0.02]),c=pick([15,21,50,250,500]);
+  return {ctx:{a,b,c},enonce:`Convertis sans calculatrice. Pense à l'ordre de grandeur avant de répondre.`,
+   fields:[{id:"a",label:`${a.toLocaleString("fr-FR")} spz/µL = ? × 10⁶ spz/mL`,unit:"× 10⁶ spz/mL",ans:a/1000},{id:"b",label:`${fr(b,2)} mL = ? µL`,unit:"µL",ans:b*1000},{id:"c",label:`${c} µL = ? mL`,unit:"mL",ans:c/1000,tol:c/1000*0.01}],
+   corr:`\\[${fx(a,0)}\\ \\text{spz}/\\mu\\text{L}\\times 10^{3}=${fx(a*1000,0)}\\ \\text{spz/mL}=${fx(a/1000,1)}\\times 10^{6}\\ \\text{spz/mL}\\]\\[${fx(b,2)}\\ \\text{mL}\\times 1000=${fx(b*1000,0)}\\ \\mu\\text{L}\\]\\[\\frac{${c}\\ \\mu\\text{L}}{1000}=${fx(c/1000,3)}\\ \\text{mL}\\]<p class="note">Du µL vers le mL, la quantité de liquide se divise par 1 000 ; mais une concentration « par µL » se multiplie par 1 000 pour passer « par mL ».</p>`};}},
+ criticite:{name:"Criticité d'un risque",theme:"qualite",make(){
+  const sc=pick(["Erreur d'étiquetage d'un tube de sperme","Panne de l'incubateur à CO₂ pendant la culture","Niveau d'azote bas dans une cuve de stockage","Paillette rangée dans le mauvais visotube","Réactif de coloration utilisé après sa date de péremption","Deux patients préparés en même temps sur le même poste","Pipette mal calibrée pour la numération"]);
+  const G=rnd(1,4),F=rnd(1,4),M=rnd(1,4),RP=G*F,CN=RP*M;const cl=CN>=16?2:CN>=12?1:0;const ob=CN>=16||G===4;
+  return {ctx:{G,F,M,RP,CN},enonce:`${esc(sc)}. Cotation : gravité <b>G = ${G}</b>, fréquence <b>F = ${F}</b>, maîtrise <b>M = ${M}</b>.`,
+   fields:[{id:"rp",label:"Risque potentiel RP",unit:"",ans:RP,tol:0},{id:"cn",label:"Criticité CN",unit:"",ans:CN,tol:0},{id:"cl",label:"Niveau de criticité",type:"choice",opts:["Faible (1–11)","Moyen (12–15)","Important (16–64)"],ans:cl},{id:"ob",label:"Une action est-elle obligatoire ?",type:"choice",opts:["Oui","Non"],ans:ob?0:1}],
+   corr:`\\[RP=G\\times F=${G}\\times ${F}=${RP}\\]\\[CN=RP\\times M=${RP}\\times ${M}=${CN}\\]<p>CN = ${CN} → <b>${["faible","moyen","important"][cl]}</b>.</p><p>${ob?`Action <b>obligatoire</b> : ${CN>=16?"CN ≥ 16":""}${CN>=16&&G===4?" et ":""}${G===4?"G = 4 (règle valable quel que soit le CN)":""}. Chercher la cause racine avec les 5M et proposer une action corrective qui change la procédure.`:"Pas d'action obligatoire (CN < 16 et G < 4). On surveille, et on peut envisager une amélioration."}</p>`};}}
+};
+/* ---------- Diagnostic des erreurs ---------- */
+Object.entries(GEN).forEach(([k,g])=>{const m=g.make;g.make=()=>Object.assign(m(),{k});});
+const near=(v,x)=>!isNaN(v)&&isFinite(x)&&okNum(v,x);
+const D=(o,p,r)=>({o,p,r});
+const REF={
+ f1:"Fiche mémo 1, normes du spermogramme (OMS 2021)",
+ f2:"Fiche mémo 2, formules à connaître",
+ f3:"Fiche mémo 3, qualité et gestion des risques",
+ num:"fiche de procédure Numération (OMS 2021, lot 02)",
+ mob:"fiche de procédure Mobilité (OMS 2021, lot 02)",
+ vit:"fiche de procédure Vitalité (OMS 2021, lot 02)",
+ calc:"fiches calcul p. 141–142 (lot 15)",
+ at1:"copie AT1 patient 2, notée 7,5/15 (lot 06)",
+ at3:"TD AT3 et fiches méthode 5M et criticité (lots 01 et 08)"};
+const PF=n=>`point faible n° ${n} du Programme`;
+function diagEcart(v,a,b,what){
+ if(near(v,a+b))return D(`Tu as additionné les deux ${what} (${a} + ${b}) au lieu de calculer leur différence.`,`L'écart est la différence entre les deux valeurs, \\(\\lvert ${a}-${b}\\rvert\\). C'est lui qu'on compare à l'écart maximal du tableau OMS (${REF.f2}). La somme sert seulement à trouver la tranche du tableau.`,`Écris d'abord au brouillon les deux lignes séparées : « somme = … » puis « écart = … ».`);
+ if(v<0)return D("Ton écart est négatif.","Un écart se lit en valeur absolue : on compare une distance entre deux mesures à un seuil, le signe n'a pas de sens.","Écris toujours \\(\\lvert a-b\\rvert\\) : la plus grande valeur moins la plus petite.");
+ return D("Erreur de soustraction ou mauvais report des valeurs de l'énoncé.",`Les valeurs mal recopiées faussent tout le reste du calcul. C'est l'erreur relevée dans les AT1 et AT4 (${PF(2)}).`,"Recopie les valeurs de l'énoncé chiffre par chiffre, puis vérifie ta soustraction à l'envers (petit + écart = grand).");}
+const DIAG={
+ numeration:{
+  ec:(v,c)=>diagEcart(v,c.n1,c.n2,"comptages"),
+  cc:(v,c)=>D(v===""?"Tu n'as pas répondu.":"Tu n'as pas comparé l'écart à la bonne valeur du tableau OMS.",`La concordance se juge avec la somme des deux comptages : ici \\(${c.n1}+${c.n2}=${c.S}\\), donc tranche ${c.tr[0]}–${c.tr[1]} et écart maximal ${c.tr[2]} (${REF.f2} ; ${REF.num}). Dans l'${REF.at1}, la justification « écart autorisé 2–3 » a coûté des points.`,`Rédige toujours la même phrase : « somme = …, tranche …, écart max = …, écart = … ≤ (ou >) …, donc concordant (ou non) » (${PF(4)}).`),
+  nm:(v,c)=>near(v,c.S)?D("Tu as gardé la somme des deux comptages sans la diviser par 2.",`Le calcul porte sur la moyenne \\(\\bar N\\) des deux comptages concordants (${REF.f2}).`,"Écris \\(\\bar N=\\frac{n_1+n_2}{2}\\) avant de remplacer par les nombres.")
+   :(near(v,c.n1)||near(v,c.n2))?D("Tu as pris un seul des deux comptages.",`On fait deux comptages justement pour en faire la moyenne une fois leur concordance vérifiée (${REF.num}).`,"Après la concordance, calcule toujours la moyenne des deux comptages.")
+   :D("Erreur de calcul de la moyenne.",`\\(\\bar N=\\frac{n_1+n_2}{2}\\) (${REF.f2}).`,"Fais l'addition puis la division en deux lignes séparées."),
+  c:(v,c)=>{const C=c.C;
+   if(near(v,C*1000))return D("Tu as laissé le résultat en spz/µL : tu n'as pas multiplié par 10³ pour passer en spz/mL.",`La formule donne une concentration par µL, puisque le grand carré mesure 0,004 µL. La norme OMS est exprimée par mL (${REF.f1} ; ${REF.f2}).`,"Termine toujours par la ligne « × 10³ → spz/mL », puis écris le résultat en × 10⁶.");
+   if(near(v,C/1e6))return D("Tu as divisé par 10³ au lieu de multiplier : la conversion µL → mL est inversée.",`1 mL contient 1 000 µL, donc 1 000 fois plus de spermatozoïdes : 1 spz/µL = 10³ spz/mL. C'est l'erreur principale de l'${REF.at1} (${PF(1)}).`,"Vérifie l'ordre de grandeur : un sperme normal fait 10⁷ à 10⁸ spz/mL, soit 10 à 100 dans la case « × 10⁶ ».");
+   if(near(v,C*1e6))return D("Ton calcul est juste, mais tu as écrit le résultat en spz/mL alors que la case attend des × 10⁶ spz/mL.","Le compte rendu exprime la concentration en millions de spz/mL, comme la norme (≥ 16 × 10⁶ spz/mL).","Lis l'unité de la case avant d'écrire, puis divise par 10⁶.");
+   if(near(v,C/c.Fd))return D(`Tu as oublié le facteur de dilution (× ${c.Fd}).`,`Le sperme a été dilué au 1/${c.Fd} avant le comptage : on a donc compté ${c.Fd} fois moins de spermatozoïdes que dans le sperme pur (${REF.f2}).`,"Entoure la dilution dans l'énoncé et vérifie qu'elle apparaît bien dans ta formule.");
+   if(near(v,C*c.nc))return D(`Tu n'as pas divisé par le nombre de grands carrés comptés (${c.nc}).`,`\\(\\bar N\\) correspond à ${c.nc} grands carrés, donc à un volume de \\(${c.nc}\\times 0{,}004\\ \\mu\\text{L}\\), pas 0,004 µL (${REF.f2} ; ${REF.num}).`,"Calcule d'abord le volume compté (n × 0,004 µL), puis divise.");
+   if(near(v,C*0.004)||near(v,C*c.nc*0.004))return D("Tu n'as pas divisé par le volume d'un grand carré (0,004 µL).",`La concentration est un nombre de spermatozoïdes par volume : il faut diviser par le volume réellement observé (${REF.f2}).`,"Écris la formule complète avec ses unités avant de remplacer les lettres par des nombres.");
+   if(near(v,C*2))return D("Tu as utilisé la somme des deux comptages au lieu de leur moyenne.",`La formule utilise \\(\\bar N\\), la moyenne (${REF.f2}).`,"Utilise la valeur de N moyen que tu viens de calculer.");
+   return D("Erreur dans l'application de la formule ou dans les puissances de 10.",`\\(C=\\frac{\\bar N\\times F_d}{n\\times 0{,}004}\\), puis × 10³ pour passer en spz/mL (${REF.f2}).`,"Écris la formule littérale, remplace, calcule en spz/µL, convertis en spz/mL, puis contrôle l'ordre de grandeur (10⁶ à 10⁸).");},
+  nt:(v,c)=>near(v,c.C)?D("Tu as oublié de multiplier par le volume de l'éjaculat.",`Le nombre total est le nombre de spermatozoïdes dans tout l'éjaculat : \\(N_{\\text{total}}=C\\times V\\) (${REF.f2}).`,"Relis l'énoncé pour retrouver le volume, et vérifie que le nombre total est plus grand que la concentration quand V > 1 mL.")
+   :(near(v,c.C/c.V))?D("Tu as divisé par le volume au lieu de multiplier.","Une concentration (par mL) multipliée par des mL donne un nombre : les mL se simplifient.","Vérifie les unités : (spz/mL) × mL = spz.")
+   :D("Si ta concentration était fausse, l'erreur s'est reportée ici.",`\\(N_{\\text{total}}=C\\times V\\) avec C en × 10⁶ spz/mL et V en mL (${REF.f2}).`,"Recalcule avec la bonne concentration de la correction."),
+  in:(v,c)=>D("Mauvaise conclusion sur la numération.",`Il y a deux seuils OMS à vérifier : concentration ≥ 16 × 10⁶ spz/mL et nombre total ≥ 39 × 10⁶ spz par éjaculat. Un seul sous le seuil suffit pour parler d'oligospermie (${REF.f1}).`,`Récite la fiche des normes en début de séance (${PF(10)}) et compare chaque résultat à son seuil, l'un après l'autre.`)},
+ mobilite:{
+  ec:(v,c)=>diagEcart(v,c.r1,c.r2,"répliques"),
+  cc:(v,c)=>D(v===""?"Tu n'as pas répondu.":"Tu n'as pas utilisé la bonne ligne du tableau OMS.",`Pour la mobilité, la tranche se lit avec la moyenne des deux répliques (ici ${fr(c.m,1)} %), pas avec leur somme comme pour la numération. Tranche ${c.tr[0]}–${c.tr[1]} % → écart maximal ${c.tr[2]} (${REF.f2} ; ${REF.mob}).`,`Cite la tranche et l'écart maximal, puis compare (${PF(4)}).`),
+  m:(v,c)=>(near(v,c.r1)||near(v,c.r2))?D("Tu as gardé une seule réplique.",`La mobilité se calcule toujours sur 2 répliques, puis on fait la moyenne si elles sont concordantes. Cette erreur a été faite dans les AT1 patients 1 et 2 (${PF(3)}).`,"Suis toujours l'ordre : 2 répliques → groupe dominant → écart ≤ seuil OMS → moyenne.")
+   :near(v,c.r1+c.r2)?D("Tu as additionné les deux répliques sans diviser par 2.","On veut un pourcentage moyen : il ne peut pas dépasser 100 %.","Vérifie que ta moyenne est comprise entre les deux répliques.")
+   :D("Erreur de calcul de la moyenne.",`\\(\\bar m=\\frac{r_1+r_2}{2}\\) (${REF.mob}).`,"Vérifie que la moyenne tombe entre les deux répliques."),
+  in:(v,c)=>D("Mauvaise interprétation de la mobilité totale.",`Le seuil de la mobilité totale (a + b + c) est 42 %. Le seuil de 30 % concerne la mobilité progressive (a + b) seulement (${REF.f1}).`,"Regarde quelle mobilité est donnée (totale ou progressive) avant de choisir le seuil.")},
+ vitalite:{
+  v:(v,c)=>near(v,c.M/(c.V+c.M)*100)?D("Tu as calculé le pourcentage de morts.",`À l'éosine-nigrosine, les spermatozoïdes vivants restent incolores (membrane intacte) et les morts sont roses (l'éosine entre) (${REF.vit}).`,"Associe : incolore = vivant = numérateur.")
+   :near(v,c.V/c.M*100)?D("Tu as divisé les vivants par les morts au lieu de les diviser par le total.",`Un pourcentage se calcule sur l'ensemble des spermatozoïdes comptés : vivants + morts (${REF.f2}).`,"Écris le dénominateur « vivants + morts » avant de calculer.")
+   :near(v,c.vit/100)?D("Tu as oublié de multiplier par 100.","Le résultat est attendu en pourcentage pour être comparé au seuil OMS de 54 %.","Vérifie qu'un pourcentage est entre 0 et 100.")
+   :D("Erreur de calcul de la vitalité.",`\\(\\text{Vitalité}=\\frac{\\text{vivants}}{\\text{vivants}+\\text{morts}}\\times 100\\) (${REF.f2} ; ${REF.vit}).`,"Pose le calcul en fraction avant de le taper."),
+  vc:(v,c)=>D("Mauvaise conclusion sur la vitalité.",`Le seuil OMS est 54 %. En dessous, c'est une nécrospermie. Dans l'${REF.at1}, « bonne vitalité » à 47 % était faux (${PF(6)}).`,"Compare toujours le résultat au seuil écrit noir sur blanc : « … % < 54 % → nécrospermie ».")
+ ,vi:(v,c)=>near(v,-c.vi)?D("Tu as fait la soustraction à l'envers (mobilité − vitalité).",`La formule est % vivants immobiles = % vitalité − % mobilité totale (${REF.f2}). Le signe compte : c'est lui qui dit si le résultat est cohérent.`,"Pars de l'idée : parmi les vivants, j'enlève ceux qui bougent. Il reste les vivants immobiles.")
+   :D("Erreur dans le contrôle de cohérence.",`% vivants immobiles = % vitalité − % mobilité totale (${REF.f2}). Ce contrôle a été oublié dans l'AT1 patient 2 et l'AT4 (${PF(5)}).`,"Fais ce calcul systématiquement dès que tu as la vitalité et la mobilité."),
+  co:(v,c)=>D("Mauvaise interprétation du contrôle de cohérence.",`Un spermatozoïde mobile est forcément vivant, donc la vitalité doit être supérieure ou égale à la mobilité totale. Un résultat négatif est incohérent. Au-delà de 25–30 % de vivants immobiles, on suspecte une anomalie du flagelle (${REF.f2}).`,`Commente toujours le résultat en une phrase dans le compte rendu (${PF(5)}).`)},
+ total:{
+  v:(v,c)=>(near(v,c.V*1000)||near(v,c.V/1000))?D("Tu as converti la masse alors qu'il n'y a rien à convertir.",`Le volume se mesure par pesée et on considère que 1 g de sperme = 1 mL (${REF.f1}).`,"g → mL : même nombre.")
+   :D("Mauvais report du volume.","La masse pesée en g donne directement le volume en mL.","Recopie la valeur de l'énoncé."),
+  vi:(v,c)=>D("Mauvaise conclusion sur le volume.",`Le seuil OMS est 1,4 mL. En dessous, c'est une hypospermie ; sans éjaculat, une aspermie (${REF.f1}).`,`Récite les normes en début de séance (${PF(10)}).`),
+  nt:(v,c)=>near(v,c.C/c.V)?D("Tu as divisé par le volume au lieu de multiplier.","Une concentration (par mL) multipliée par un volume (en mL) donne un nombre total.","Vérifie les unités : (spz/mL) × mL = spz.")
+   :(near(v,c.Nt*1000)||near(v,c.Nt/1000))?D("Erreur de puissance de 10.","La concentration est déjà en × 10⁶ spz/mL et le volume en mL : le résultat est directement en × 10⁶ spz.","Garde le × 10⁶ de côté et multiplie seulement les nombres.")
+   :D("Erreur de multiplication.",`\\(N_{\\text{total}}=C\\times V\\) (${REF.f2}).`,"Pose la multiplication et vérifie l'ordre de grandeur."),
+  ni:(v,c)=>D("Mauvaise conclusion sur le nombre total.",`Le seuil du nombre total est 39 × 10⁶ spz par éjaculat. Ne le confonds pas avec le seuil de concentration (16 × 10⁶ spz/mL) (${REF.f1}).`,"Regarde l'unité : « par éjaculat » → 39 ; « par mL » → 16.")},
+ fiv:{
+  cp:(v,c)=>near(v,c.C*c.p)?D("Tu as multiplié par le pourcentage sans le diviser par 100.",`${c.p} % signifie \\(\\frac{${c.p}}{100}\\) (${REF.f2}).`,"Les spz progressifs sont forcément moins nombreux que les spz totaux : ta valeur doit être plus petite.")
+   :near(v,c.C*(100-c.p)/100)?D("Tu as calculé les spermatozoïdes non progressifs.",`On utilise le pourcentage de progressifs, car ce sont eux qui fécondent (${REF.f2}).`,"Relis quel pourcentage est demandé.")
+   :near(v,c.C)?D("Tu as gardé la concentration totale.","Pour la FIV, on raisonne en spermatozoïdes progressifs (0,1 à 0,5 × 10⁶ spz progressifs/mL).","Applique toujours le % de progressifs avant de calculer le volume.")
+   :D("Erreur de calcul.",`\\(C_{\\text{prog}}=C\\times\\frac{\\%}{100}\\) (${REF.f2}).`,"Pose le calcul en deux temps."),
+  v:(v,c)=>near(v,c.Vul/1000)?D("Ton calcul est juste mais ton résultat est en mL, pas en µL.",`1 mL = 1 000 µL. Dans l'exemple corrigé du cours, 0,0214 mL ≈ 21 µL (${REF.calc}).`,"Lis l'unité demandée et multiplie par 1 000 pour passer de mL à µL.")
+   :near(v,c.Vul*1e6)?D("Conversion mL → µL faite deux fois ou dans le mauvais sens.","1 mL = 1 000 µL : on multiplie une seule fois par 1 000.","Vérifie l'ordre de grandeur : quelques µL à quelques dizaines de µL.")
+   :near(v,c.T/c.C*1000)?D("Tu as utilisé la concentration totale au lieu de la concentration en progressifs.",`On veut un nombre de spz progressifs, donc on divise par la concentration en progressifs (${REF.f2}).`,"Utilise le résultat de la première ligne.")
+   :near(v,c.Cp/c.T*1000)||near(v,c.Cp/c.T)?D("Tu as inversé la fraction.",`\\(V=\\frac{C_{\\text{souhaitée}}\\times V_{\\text{final}}}{C_{\\text{prog}}}\\) : ce qu'on veut en haut, ce qu'on a en bas (${REF.f2}).`,"Vérifie : plus la suspension est concentrée, plus le volume à prélever est petit.")
+   :D("Erreur de calcul ou d'unité.",`\\(V=\\frac{C_{\\text{souhaitée}}\\times V_{\\text{final}}}{C_{\\text{prog}}}\\), puis conversion en µL (${REF.f2} ; ${REF.calc}).`,"Refais le calcul en gardant les × 10⁶ de chaque côté : ils se simplifient.")},
+ conv:{
+  a:(v,c)=>near(v,c.a/1e6)?D("Tu as divisé par 10³ au lieu de multiplier.",`1 mL = 1 000 µL, donc il y a 1 000 fois plus de spermatozoïdes dans 1 mL que dans 1 µL : 1 spz/µL = 10³ spz/mL. C'est l'erreur de l'${REF.at1} (${PF(1)}).`,"Ordre de grandeur : une concentration normale fait 10 à 100 × 10⁶ spz/mL.")
+   :near(v,c.a*1000)?D("Tu as converti en spz/mL mais pas exprimé le résultat en × 10⁶.","La case attend des millions de spz/mL.","Divise par 10⁶ à la fin.")
+   :near(v,c.a)?D("Tu n'as pas fait la conversion.",`1 spz/µL = 10³ spz/mL (${REF.f2}).`,"Multiplie par 10³, puis exprime en × 10⁶."):D("Erreur de puissance de 10.",`1 spz/µL = 10³ spz/mL (${REF.f2}).`,"Écris la conversion en deux lignes : × 10³, puis ÷ 10⁶."),
+  b:(v,c)=>near(v,c.b/1000)?D("Conversion inversée : tu as divisé au lieu de multiplier.",`Le µL est 1 000 fois plus petit que le mL : il en faut 1 000 fois plus pour le même volume (${REF.calc}).`,"Unité plus petite → nombre plus grand."):D("Erreur de puissance de 10.","1 mL = 1 000 µL.","Décale la virgule de 3 rangs vers la droite."),
+  c:(v,c)=>near(v,c.c*1000)?D("Conversion inversée : tu as multiplié au lieu de diviser.",`Le mL est 1 000 fois plus grand que le µL : il en faut 1 000 fois moins (${REF.calc}).`,"Unité plus grande → nombre plus petit."):D("Erreur de puissance de 10.","1 µL = 0,001 mL.","Décale la virgule de 3 rangs vers la gauche.")},
+ criticite:{
+  rp:(v,c)=>near(v,c.G+c.F)?D("Tu as additionné G et F au lieu de les multiplier.",`RP = G × F (de 1 à 16) (${REF.f3} ; ${REF.at3}).`,"Vérifie que RP est compris entre 1 et 16.")
+   :near(v,c.CN)?D("Tu as donné la criticité CN au lieu du risque potentiel.","RP ne prend pas en compte la maîtrise : RP = G × F seulement.","RP d'abord (G × F), puis CN (RP × M).")
+   :D("Erreur de calcul de RP.",`RP = G × F (${REF.f3}).`,"Recopie G et F de l'énoncé puis multiplie."),
+  cn:(v,c)=>near(v,c.G+c.F+c.M)||near(v,c.RP+c.M)?D("Tu as additionné au lieu de multiplier.",`CN = RP × M = G × F × M, de 1 à 64 (${REF.f3}).`,"Vérifie que CN est compris entre 1 et 64.")
+   :near(v,c.RP)?D("Tu as oublié de multiplier par la maîtrise M.",`La criticité tient compte de la maîtrise : CN = RP × M (${REF.f3}).`,"Trois lettres, trois facteurs : G × F × M.")
+   :D("Erreur de calcul de CN.",`CN = RP × M (${REF.f3}).`,"Reprends RP juste, puis multiplie par M."),
+  cl:(v,c)=>D("Mauvais classement de la criticité.",`Grille du cours : faible 1–11, moyen 12–15, important 16–64 (${REF.f3} ; ${REF.at3}).`,"Recopie la grille en haut de ta copie avant de classer."),
+  ob:(v,c)=>D("Mauvaise décision sur l'action.",`Une action est obligatoire si CN ≥ 16 ou si G = 4, même quand le CN est faible. Dans l'AT3, le risque coté CN = 12 avec G = 4 imposait une action (${REF.f3}).`,"Vérifie toujours les deux conditions : d'abord G = 4, puis CN ≥ 16.")}
+};
+function diagHTML(ex,f,raw){if(raw===""||raw==null)return `<div class="diag"><b>Pas de réponse.</b> Même incomplet, écris ton raisonnement : chaque étape juste rapporte des points.</div>`;
+ const fn=DIAG[ex.k]&&DIAG[ex.k][f.id];if(!fn)return "";let d;try{d=fn(f.type==="choice"?raw:parseNum(raw),ex.ctx||{});}catch(e){return "";}
+ try{we(ex.k,f,d);}catch(e){}
+ return `<div class="diag"><p><b>D'où vient l'erreur.</b> ${d.o}</p><p><b>Pourquoi.</b> ${d.p}</p><p><b>Pour ne plus la faire.</b> ${d.r}</p></div>`;}
+$("#cx-type").innerHTML=Object.entries(GEN).map(([k,g])=>`<option value="${k}">${g.name}</option>`).join("");
+function fieldHTML(f,pfx){return `<div class="field"><label for="${pfx}${f.id}">${f.label}</label><span class="inp">${f.type==="choice"?`<select id="${pfx}${f.id}"><option value="">choisir…</option>${f.opts.map((o,i)=>`<option value="${i}">${esc(o)}</option>`).join("")}</select>`:`<input class="num" id="${pfx}${f.id}" type="text" inputmode="decimal" autocomplete="off"><span class="unit">${f.unit||""}</span>`}</span><div class="ans" id="${pfx}${f.id}-a"></div></div>`;}
+function gradeFields(ex,pfx){let ok=0;ex.fields.forEach(f=>{const el=$("#"+pfx+f.id);let good;
+  if(f.type==="choice")good=el.value!==""&&+el.value===f.ans;else good=okNum(parseNum(el.value),f.ans,f.tol);
+  el.classList.remove("ok","ko");el.classList.add(good?"ok":"ko");el.disabled=true;if(good)ok++;
+  const box=$("#"+pfx+f.id+"-a");box.innerHTML=good?"":`<span>Attendu : ${esc(f.type==="choice"?f.opts[f.ans]:fr(f.ans,f.ans%1?(Math.abs(f.ans)<1?3:1):0)+" "+(f.unit||""))}</span>${diagHTML(ex,f,el.value)}`;});try{wg(ex.k,ok,ex.fields.length);}catch(e){}return ok;}
+let cx=null;
+function cxNew(){const k=$("#cx-type").value,g=GEN[k];cx={k,g,ex:g.make(),done:false};
+ $("#cx-zone").innerHTML=`<span class="tag">${g.name}</span><div class="enonce">${cx.ex.enonce}</div><div class="fields">${cx.ex.fields.map(f=>fieldHTML(f,"cx-")).join("")}</div><div class="row"><button id="cx-check">Corriger</button></div><div id="cx-res"></div>`;
+ $("#cx-check").onclick=cxCheck;}
+function cxCheck(){if(cx.done)return;cx.done=true;const ok=gradeFields(cx.ex,"cx-");const n=cx.ex.fields.length;award(GEN2COMP[cx.k],ok/n);logAct("calculs",cx.g.theme,ok,n);if(cx.g.theme!=="calc")logTheme("calc",ok,n);
+ $("#cx-check").disabled=true;
+ $("#cx-res").innerHTML=`<div class="fb ${ok===n?"ok":ok>=n/2?"mid":"ko"}">${ok} / ${n} réponses justes.${ok<n?" Sous chaque réponse fausse, lis d'où vient l'erreur et comment l'éviter, puis refais le calcul au brouillon.":""}</div><div class="corr" style="margin-top:12px">${cx.ex.corr}</div><div style="margin-top:12px"><button id="cx-again">Nouvel exercice du même type</button></div>`;
+ $("#cx-again").onclick=cxNew;tex($("#cx-zone"));}
+$("#cx-new").onclick=cxNew;$("#cx-type").onchange=cxNew;
+
+/* ---------- Contrôle ---------- */
+let ct=null,ctTimer=null;
+function ctStart(){const qs=[];THEMES.slice(0,4).forEach(([t])=>qs.push(...shuffle(QCM.filter(q=>q.t===t)).slice(0,3)));
+ const gk=shuffle(Object.keys(GEN));const spermoK=gk.find(k=>GEN[k].theme==="spermo");const otherK=gk.find(k=>GEN[k].theme!=="spermo");
+ ct={qs:shuffle(qs),ex:[spermoK,otherK].map(k=>({k,g:GEN[k],ex:GEN[k].make()})),t0:Date.now(),done:false};
+ let h=`<div class="panel"><h3>Partie 1 · Questions de cours (12 points)</h3>${ct.qs.map((q,i)=>`<div class="cq" id="cq${i}"><span class="qt">${i+1}. ${esc(q.q)}</span>${q.opts.map((o,j)=>`<label><input type="radio" name="cq${i}" value="${j}"> ${esc(o)}</label>`).join("")}<span class="why" hidden></span></div>`).join("")}</div>`;
+ ct.ex.forEach((e,i)=>{h+=`<div class="panel"><h3>Partie ${i+2} · ${e.g.name} (4 points)</h3><div class="enonce">${e.ex.enonce}</div><div class="fields">${e.ex.fields.map(f=>fieldHTML(f,"ct"+i+"-")).join("")}</div><div class="corr" id="ctc${i}" hidden>${e.ex.corr}</div></div>`;});
+ h+=`<div class="row"><button class="pink" id="ct-end">Rendre la copie</button></div><div id="ct-res"></div>`;
+ $("#ct-zone").innerHTML=h;$("#ct-end").onclick=ctEnd;$("#ct-start").textContent="Recommencer un autre contrôle";
+ clearInterval(ctTimer);ctTimer=setInterval(()=>{const s=(Date.now()-ct.t0)/1000|0;$("#ct-timer").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");},1000);}
+function ctEnd(){if(ct.done)return;ct.done=true;clearInterval(ctTimer);let pts=0;const th={},thq={};
+ ct.qs.forEach((q,i)=>{const el=document.querySelector(`input[name="cq${i}"]:checked`);const v=el?+el.value:-1;const good=v===q.a;wq(q.id,good);if(good)pts++;const rq=thq[q.t]||(thq[q.t]=[0,0]);rq[1]++;if(good)rq[0]++;
+  const r=th[q.t]||(th[q.t]=[0,0]);r[1]++;if(good)r[0]++;
+  document.querySelectorAll(`#cq${i} label`).forEach((l,j)=>{l.querySelector("input").disabled=true;if(j===q.a)l.classList.add("right");else if(j===v)l.classList.add("wrong");});
+  const w=$(`#cq${i} .why`);w.hidden=false;w.textContent=(good?"Juste. ":"Faux. ")+q.why;});
+ ct.ex.forEach((e,i)=>{const ok=gradeFields(e.ex,"ct"+i+"-");const n=e.ex.fields.length;pts+=ok/n*4;award(GEN2COMP[e.k],ok/n);$("#ctc"+i).hidden=false;const r=th[e.g.theme]||(th[e.g.theme]=[0,0]);r[0]+=ok;r[1]+=n;if(e.g.theme!=="calc"){const c=th.calc||(th.calc=[0,0]);c[0]+=ok;c[1]+=n;}});
+ const note=Math.round(pts*2)/2;const min=(Date.now()-ct.t0)/60000;
+ logAct("controle");awardThemes(thq);Object.entries(th).forEach(([t,r])=>logTheme(t,r[0],r[1]));CS.hist.push({d:dkey(new Date()),note,min:Math.round(min)});CS.hist=CS.hist.slice(-30);persist("ilyan-amp-ctrl-v1",CS);
+ const weak=Object.entries(th).filter(([t,r])=>r[1]&&r[0]/r[1]<0.6).map(([t])=>TNAME[t]);
+ $("#ct-end").disabled=true;
+ $("#ct-res").innerHTML=`<div class="panel"><p class="score">Note : ${fr(note,1)} / 20</p><p>Durée : ${Math.round(min)} min.</p>${weak.length?`<p class="fb mid">À retravailler : ${weak.join(", ")}.</p>`:`<p class="fb ok">Aucun thème sous 60 % : continue comme ça.</p>`}<p class="note">Les corrections sont affichées sous chaque question.</p></div>`;
+ tex($("#ct-zone"));$("#ct-res").scrollIntoView({block:"nearest"});}
+$("#ct-start").onclick=ctStart;
+
+/* ---------- Suivi ---------- */
+function themeStats(days){const now=new Date();const lim=new Date(now);lim.setDate(now.getDate()-(days-1));const lk=dkey(lim);const out={};THEMES.forEach(([t])=>out[t]=[0,0]);
+ Object.entries(AS.days).forEach(([k,d])=>{if(k>=lk)Object.entries(d.th||{}).forEach(([t,r])=>{if(out[t]){out[t][0]+=r[0];out[t][1]+=r[1];}});});return out;}
+function drawSuivi(){const keys=Object.keys(AS.days).sort();const now=new Date();now.setHours(0,0,0,0);
+ let streak=0;const c=new Date(now);if(!AS.days[dkey(c)])c.setDate(c.getDate()-1);while(AS.days[dkey(c)]){streak++;c.setDate(c.getDate()-1);}
+ const total=keys.reduce((s,k)=>s+AS.days[k].acts,0);const nd=Object.keys(PS.done).length;const known=CARDS.filter(x=>box(x.id)>=4).length;const last=CS.hist[CS.hist.length-1];
+ $("#st-stats").innerHTML=[[nd+" / 15","séances faites"],[streak,"jour"+(streak>1?"s":"")+" d'affilée"],[keys.length,"jour"+(keys.length>1?"s":"")+" actif"+(keys.length>1?"s":"")],[total,"activités terminées"],[known+" / "+CARDS.length,"cartes acquises (boîte 4+)"],[last?fr(last.note,1)+" / 20":"—","dernier contrôle"]].map(([b,s])=>`<div class="stat"><b>${b}</b><small>${s}</small></div>`).join("");
+ const ts=themeStats(30);
+ $("#st-themes").innerHTML=THEMES.map(([t,n])=>{const [o,m]=ts[t];const p=m?Math.round(o/m*100):null;const cls=p==null?"":p<60?"lo":p<80?"mid":"hi";
+  return `<div class="theme"><span>${n}</span><span class="progressbar"><i class="${cls}" style="width:${p||0}%"></i></span><span class="pc">${p==null?"pas encore":p+" % · "+m}</span></div>`;}).join("");
+ const h=CS.hist.slice(-10);
+ $("#st-hist").innerHTML=h.length?`<div class="hist">${h.map(x=>`<div class="bar" title="${fmtD(x.d)} : ${fr(x.note,1)}/20"><small>${fr(x.note,1)}</small><i style="height:${Math.max(3,x.note/20*80)}px"></i><small>${fmtD(x.d)}</small></div>`).join("")}</div><p class="note">Les 10 derniers contrôles, sur 20.</p>`:`<p class="note">Pas encore de contrôle. Les notes apparaîtront ici après le premier passage dans l'onglet Contrôle.</p>`;
+ $("#st-self").innerHTML=SELF.map((s,i)=>`<label><input type="checkbox" data-k="${i}" ${PS.self[i]?"checked":""}><span>${esc(s)}</span></label>`).join("")+`<p class="note">${Object.values(PS.self).filter(Boolean).length} / ${SELF.length} compétences cochées.</p>`;
+ document.querySelectorAll("#st-self input").forEach(i=>i.onchange=()=>{PS.self[i.dataset.k]=i.checked;persist("ilyan-amp-prog-v1",PS);drawSuivi();});
+ drawCal();}
+function level(d){if(!d)return 0;const q=d.acts;return q>=6?4:q>=4?3:q>=2?2:1;}
+function tipHTML(date,d){const title=`${JOURS[date.getDay()]} ${date.getDate()} ${MOIS[date.getMonth()]} ${date.getFullYear()}`;
+ if(!d)return `<b>${title}</b><br><span class="muted">Pas de travail enregistré ce jour-là.</span>`;
+ let o=0,n=0;Object.values(d.th||{}).forEach(r=>{o+=r[0];n+=r[1];});const sea=Object.entries(PS.done).filter(([s,k])=>k===dkey(date)).map(([s])=>s);
+ return `<b>${title}</b><br>${d.acts} activité${d.acts>1?"s":""}${n?` · ${Math.round(o/n*100)} % de réussite`:""}<br><span class="muted">${Object.entries(d.by).map(([a,x])=>KINDS[a]+" "+x).join(" · ")}</span>${sea.length?`<br>Séances : ${sea.join(", ")}`:""}`;}
+function drawCal(){const wrap=$("#cal");if(!wrap)return;
+ const now=new Date();now.setHours(0,0,0,0);const W=Math.max(10,Math.min(26,Math.floor(((wrap.clientWidth||360)-26)/18)));
+ const start=new Date(now);const dow=(now.getDay()+6)%7;start.setDate(now.getDate()-dow-(W-1)*7);
+ let h=`<div class="cal" style="grid-template-columns:22px repeat(${W},15px);grid-template-rows:15px repeat(7,15px)">`;
+ ["L","","M","","V","","D"].forEach((l,i)=>h+=`<span class="dl" style="grid-column:1;grid-row:${i+2}">${l}</span>`);
+ let lastM=-1;const cells=[];
+ for(let w=0;w<W;w++){for(let r=0;r<7;r++){const d=new Date(start);d.setDate(start.getDate()+w*7+r);
+  if(r===0&&d.getMonth()!==lastM){lastM=d.getMonth();if(w<W-1)h+=`<span class="ml" style="grid-column:${w+2} / span 3;grid-row:1">${MOIS[lastM]}</span>`;}
+  const k=dkey(d),rec=AS.days[k],fut=d>now;cells.push(d);
+  h+=`<button class="c l${fut?0:level(rec)}${fut?" fut":""}${+d===+now?" today":""}" style="grid-column:${w+2};grid-row:${r+2}" data-i="${cells.length-1}" aria-label="${k}" ${fut?'tabindex="-1"':""}></button>`;}}
+ h+=`</div>`;wrap.innerHTML=h;
+ const host=wrap.parentElement;let tip=host.querySelector(".cal-tip");if(!tip){tip=document.createElement("div");tip.className="cal-tip";tip.hidden=true;host.appendChild(tip);}
+ const show=b=>{const d=cells[+b.dataset.i];tip.innerHTML=tipHTML(d,AS.days[dkey(d)]);tip.hidden=false;
+  const hr=host.getBoundingClientRect(),br=b.getBoundingClientRect();const x=Math.min(Math.max(8,br.left-hr.left-110),hr.width-238);tip.style.left=x+"px";tip.style.top=(br.bottom-hr.top+6)+"px";};
+ wrap.querySelectorAll(".c:not(.fut)").forEach(b=>{b.onmouseenter=()=>show(b);b.onfocus=()=>show(b);b.onclick=e=>{e.stopPropagation();show(b);};b.onmouseleave=b.onblur=()=>tip.hidden=true;});}
+document.addEventListener("click",e=>{const t=document.querySelector(".cal-tip");if(t&&!e.target.closest(".cal .c"))t.hidden=true;});
+let calRz;window.addEventListener("resize",()=>{clearTimeout(calRz);calRz=setTimeout(drawCal,200);});
+
+/* Sauvegarde */
+$("#bk-copy").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify({a:AS,p:PS,c:CS,l:LB,w:WS}))));const ta=$("#bk-text");ta.value=code;
+ const done=()=>$("#bk-msg").textContent="Code copié. Colle-le dans cette case sur l'autre appareil, puis touche « Charger le code collé ».";
+ try{navigator.clipboard.writeText(code).then(done,()=>{ta.select();$("#bk-msg").textContent="Le code est sélectionné dans la case : copie-le avec Ctrl+C (ou appui long).";});}catch(e){ta.select();}};
+$("#bk-load").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("#bk-text").value.trim()))));
+ if(!o||!o.a||!o.p)throw 0;Object.assign(AS,o.a);Object.assign(PS,o.p);Object.assign(CS,o.c||{hist:[]});LB=o.l||{};if(o.w){Object.assign(WS,o.w);if(!WS.comp)WS.comp={};saveWS();}
+ persist("ilyan-amp-activity-v1",AS);persist("ilyan-amp-prog-v1",PS);persist("ilyan-amp-ctrl-v1",CS);try{localStorage.setItem("ilyan-amp-cards-v1",JSON.stringify(LB));}catch(e){}
+ drawProg();drawBoxes();drawSuivi();$("#bk-msg").textContent="Progression chargée.";}catch(e){$("#bk-msg").textContent="Ce code n'est pas reconnu. Recopie-le en entier, sans espace au début ni à la fin.";}};
+
+/* ---------- Points faibles : suivi des erreurs ---------- */
+const WS=load("ilyan-amp-weak-v1",{q:{},c:{},g:{},e:{},comp:{}});
+if(!WS.comp)WS.comp={};
+const saveWS=()=>persist("ilyan-amp-weak-v1",WS);
+function wq(id,good){const r=WS.q[id]||(WS.q[id]=[0,0]);r[good?1:0]++;saveWS();}
+function wc(id,good){const r=WS.c[id]||(WS.c[id]=[0,0]);r[good?1:0]++;saveWS();}
+function wg(k,ok,n){if(!k)return;const r=WS.g[k]||(WS.g[k]=[0,0]);r[0]+=ok;r[1]+=n;saveWS();}
+const ERRCAT={conv:"Unités et puissances de 10",formule:"Formule mal appliquée",report:"Report ou recopie des valeurs",concord:"Concordance non justifiée",coher:"Cohérence vitalité / mobilité",seuil:"Seuils et conclusions",calcul:"Erreur de calcul"};
+function errCat(k,f,d){const t=(d.o||"")+" ";
+ if(f.id==="cc")return "concord";if(k==="vitalite"&&(f.id==="vi"||f.id==="co"))return "coher";
+ if(f.type==="choice")return "seuil";
+ if(/10³|puissance de 10|conver|en mL|en µL|spz\/µL|× 10⁶|g → mL|converti/i.test(t))return "conv";
+ if(/report|soustraction|recopi/i.test(t))return "report";
+ if(/oublié|additionné|inversé|au lieu|divisé|multiplié|une seule|un seul|somme|pourcentage de morts|non progressifs|concentration totale/i.test(t))return "formule";
+ return "calcul";}
+const FLAB={conv:{a:"conversion spz/µL → × 10⁶ spz/mL",b:"conversion mL → µL",c:"conversion µL → mL"}};
+function we(k,f,d){if(!k)return;const key=k+"|"+f.id+"|"+d.o;const r=WS.e[key]||(WS.e[key]={n:0,k,f:(FLAB[k]&&FLAB[k][f.id])||f.label,o:d.o});r.n++;r.r=d.r;r.cat=errCat(k,f,d);r.last=dkey(new Date());saveWS();}
+
+/* ---------- Compétences et révisions espacées ---------- */
+const COMPS=[["bio","Biologie de la reproduction"],["tech","Techniques d'AMP"],["normes","Normes du spermogramme"],["spermo","Calculs du spermogramme"],["prep","Préparations et conversions"],["qualite","Qualité et risques"]];
+const CNAME=Object.fromEntries(COMPS);
+const THEME2COMP={bio:"bio",tech:"tech",spermo:"normes",qualite:"qualite",calc:"prep"};
+const GEN2COMP={numeration:"spermo",mobilite:"spermo",vitalite:"spermo",total:"spermo",fiv:"prep",conv:"prep",criticite:"qualite"};
+const COMP_THEME={bio:"bio",tech:"tech",normes:"spermo",spermo:"spermo",prep:"spermo",qualite:"qualite"};
+const COMP_CALC={bio:[],tech:[],normes:["total","vitalite"],spermo:["numeration","mobilite","vitalite","total"],prep:["fiv","conv"],qualite:["criticite"]};
+const IV=[1,3,7,14,30];
+function addDays(k,n){const [y,m,d]=k.split("-").map(Number);return dkey(new Date(y,m-1,d+n));}
+function stLab(s){return s<40?[0,"Non acquis"]:s<70?[1,"En apprentissage"]:s<85?[2,"En consolidation"]:[3,"Maîtrisé"];}
+function award(comp,ratio){if(!comp)return;try{const today=dkey(new Date());const c=WS.comp[comp]||(WS.comp[comp]={s:0,n:0,step:0,next:null,last:null});
+ const r=Math.max(0,Math.min(1,ratio||0));c.s=c.n===0?Math.round(r*60):Math.round(c.s+0.35*(r*100-c.s));c.n++;c.last={d:today,r:Math.round(r*100)};
+ if(r>=0.7){if(!c.next||c.next<=today){c.step=Math.min(c.step+1,IV.length);c.next=addDays(today,IV[c.step-1]);}}else{c.step=0;c.next=addDays(today,1);}
+ if(c.step<2)c.s=Math.min(c.s,84);c.s=Math.max(0,Math.min(100,c.s));saveWS();}catch(e){}}
+function awardThemes(th){Object.entries(th).forEach(([t,r])=>{if(r[1]&&t!=="calc")award(THEME2COMP[t],r[0]/r[1]);});}
+const dueComps=()=>{const t=dkey(new Date());return COMPS.filter(([id])=>{const c=WS.comp[id];return c&&c.n>0&&c.next&&c.next<=t;}).map(c=>c[0]);};
+
+/* ---------- Choix des points faibles ---------- */
+const SEED_QT=["Vitalité de 47 % : conclusion ?","1 200 spz/µL correspondent à…","Vitalité 60 %, mobilité totale 68 % : le contrôle de cohérence est…","Délai d'abstinence recevable ?","Liquéfaction normale ?","G = 4, F = 1, M = 2. Que faire ?","Que manquait-il à la fiche Vitalité notée 5/10 ?","Le trophectoderme donnera…","Quel ovocyte peut être micro-injecté ?","Mobilité totale de 38 % : conclusion ?"];
+const SEED_CQ=["1 spz/µL = combien de spz/mL ?","Formule du contrôle de cohérence ?","Conclusion de spermogramme en 3 temps ?","Liquéfaction normale ?","Délai d'abstinence ?","Les 5 éléments obligatoires d'un mode opératoire ?","Quand une action est-elle obligatoire ?","Devenir du trophectoderme ?"];
+const qScore=id=>{const r=WS.q[id];return r?r[0]-r[1]:0;};
+const cScore=id=>{const r=WS.c[id];return r?r[0]-r[1]:0;};
+const mastered=r=>r&&r[1]>=2&&r[1]>r[0];
+function weakQ(theme,n){const pool=QCM.filter(q=>q.t===theme);let list=pool.filter(q=>qScore(q.id)>0).sort((a,b)=>qScore(b.id)-qScore(a.id));
+ pool.filter(q=>SEED_QT.includes(q.q)&&!list.includes(q)&&!mastered(WS.q[q.id])).forEach(q=>list.push(q));
+ shuffle(pool.filter(q=>!list.includes(q)&&!mastered(WS.q[q.id]))).forEach(q=>list.push(q));
+ shuffle(pool.filter(q=>!list.includes(q))).forEach(q=>list.push(q));return list.slice(0,n);}
+function weakC(theme,n){const pool=CARDS.filter(c=>c.t===theme);let list=pool.filter(c=>cScore(c.id)>0).sort((a,b)=>cScore(b.id)-cScore(a.id));
+ pool.filter(c=>SEED_CQ.includes(c.q)&&!list.includes(c)&&box(c.id)<4).forEach(c=>list.push(c));
+ pool.filter(c=>!list.includes(c)).sort((a,b)=>box(a.id)-box(b.id)).forEach(c=>list.push(c));return list.slice(0,n);}
+function weakCalc(comp){const ks=COMP_CALC[comp]||[];if(!ks.length)return null;
+ const sc=k=>Object.values(WS.e).filter(e=>e.k===k).reduce((s,e)=>s+e.n,0)+(WS.g[k]&&WS.g[k][1]?(1-WS.g[k][0]/WS.g[k][1])*4:1.5);
+ return ks.slice().sort((a,b)=>sc(b)-sc(a)+(Math.random()-.5))[0];}
+function pickWeak(){const started=COMPS.map(c=>c[0]).filter(id=>WS.comp[id]&&WS.comp[id].n>0);const due=dueComps();
+ const order=started.sort((a,b)=>(WS.comp[a].s-(due.includes(a)?15:0))-(WS.comp[b].s-(due.includes(b)?15:0)));
+ const cats=Object.values(WS.e).reduce((m,e)=>(m[e.cat]=(m[e.cat]||0)+e.n,m),{});
+ const fb=[(cats.conv||0)>=(cats.coher||0)?"prep":"spermo","spermo","normes","qualite"];
+ fb.forEach(f=>{if(order.length<2&&!order.includes(f))order.push(f);});return order.slice(0,2);}
+
+/* ---------- Activités de la séance ---------- */
+function actCalc(z,k,done){const ex=GEN[k].make();
+ z.innerHTML=`<div class="enonce">${ex.enonce}</div><div class="fields">${ex.fields.map(f=>fieldHTML(f,"se-")).join("")}</div><div class="row"><button id="se-ok">Corriger</button></div><div class="corr" id="se-corr" hidden>${ex.corr}</div>`;
+ $("#se-ok").onclick=()=>{$("#se-ok").disabled=true;const ok=gradeFields(ex,"se-");const n=ex.fields.length;$("#se-corr").hidden=false;
+  logAct("calculs",GEN[k].theme,ok,n);if(GEN[k].theme!=="calc")logTheme("calc",ok,n);award(GEN2COMP[k],ok/n);tex(z);done(ok/n);};}
+function actQcm(z,qs,done){z.innerHTML=`${qs.map((q,i)=>`<div class="cq" id="sq${i}"><span class="qt">${i+1}. ${esc(q.q)}${qScore(q.id)>0?` <span class="note">· déjà raté</span>`:""}</span>${q.opts.map((o,j)=>`<label><input type="radio" name="sq${i}" value="${j}"> ${esc(o)}</label>`).join("")}<span class="why" hidden></span></div>`).join("")}<div class="row"><button id="se-ok">Valider</button></div>`;
+ $("#se-ok").onclick=()=>{let ok=0;const th={};qs.forEach((q,i)=>{const el=document.querySelector(`input[name="sq${i}"]:checked`);const v=el?+el.value:-1;const good=v===q.a;if(good)ok++;wq(q.id,good);const r=th[q.t]||(th[q.t]=[0,0]);r[1]++;if(good)r[0]++;
+  document.querySelectorAll(`#sq${i} label`).forEach((l,j)=>{l.querySelector("input").disabled=true;if(j===q.a)l.classList.add("right");else if(j===v)l.classList.add("wrong");});const w=$(`#sq${i} .why`);w.hidden=false;w.textContent=(good?"Juste. ":"Faux. ")+q.why;});
+  $("#se-ok").disabled=true;logAct("quiz");Object.entries(th).forEach(([t,r])=>logTheme(t,r[0],r[1]));done(ok/qs.length,th);};}
+function actCards(z,cs,done){const res={};
+ z.innerHTML=`<p class="note">Réponds à voix haute, affiche la réponse, puis sois honnête.</p>${cs.map((c,i)=>`<div class="cq"><span class="qt">${esc(c.q)}</span><div class="row"><button class="ghost small" data-show="${i}">Voir la réponse</button></div><p hidden id="sca${i}" class="fb mid">${esc(c.a)}</p><div class="row" hidden id="scb${i}"><button class="ghost small" data-c="${i}" data-g="0">À revoir</button><button class="small" data-c="${i}" data-g="1">Je savais</button></div></div>`).join("")}`;
+ z.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{const i=b.dataset.show;$("#sca"+i).hidden=false;$("#scb"+i).hidden=false;b.hidden=true;});
+ z.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const i=+b.dataset.c,g=b.dataset.g==="1",c=cs[i];if(res[i]!=null)return;res[i]=g;wc(c.id,g);setBox(c.id,g?box(c.id)+1:1);logTheme(c.t,g?1:0,1);
+  $("#scb"+i).innerHTML=`<span class="note">${g?"Noté comme su.":"Noté à revoir : la carte reviendra."}</span>`;
+  if(Object.keys(res).length===cs.length){logAct("cartes");const ok=Object.values(res).filter(Boolean).length;done(ok/cs.length);}});}
+
+/* ---------- Séance ciblée « Réviser mes points faibles » ---------- */
+function startSession(focus){const comps=focus?[focus]:pickWeak();const acts=[];
+ comps.forEach(c=>{const th=COMP_THEME[c];const k=weakCalc(c);
+  if(k)acts.push({c,l:`Calcul · ${GEN[k].name}`,run:(z,d)=>actCalc(z,k,d)});
+  acts.push({c,l:`Questions de cours · ${CNAME[c]}`,run:(z,d)=>actQcm(z,weakQ(th,3),d)});
+  acts.push({c,l:`Cartes à réciter · ${CNAME[c]}`,run:(z,d)=>actCards(z,weakC(th,3),d)});
+  if(focus&&k)acts.push({c,l:`Calcul · ${GEN[weakCalc(c)].name}`,run:(z,d)=>actCalc(z,weakCalc(c),d)});});
+ const cats=Object.values(WS.e).reduce((m,e)=>(m[e.cat]=(m[e.cat]||0)+e.n,m),{});
+ if(!focus&&!comps.includes("prep")&&(cats.conv||0)>=2)acts.splice(1,0,{c:"prep",l:"Calcul · Conversions d'unités",run:(z,d)=>actCalc(z,"conv",d)});
+ while(acts.length<5)acts.push({c:comps[0],l:`Questions de cours · ${CNAME[comps[0]]}`,run:(z,d)=>actQcm(z,weakQ(COMP_THEME[comps[0]],3),d)});
+ const list=acts.slice(0,5);const res=[];let i=0;const before=Object.fromEntries(comps.map(c=>[c,(WS.comp[c]||{}).s||0]));
+ $("#se-lead").textContent=`Objectif : ${comps.map(c=>CNAME[c]).join(" et ")}. ${list.length} activités courtes, 15 minutes environ, choisies d'après tes scores et tes erreurs${Object.keys(WS.e).length+Object.keys(WS.q).length?"":" (pour l'instant, d'après les points faibles relevés dans tes copies corrigées)"}.`;
+ const step=()=>{$("#se-bar").style.width=(i/list.length*100)+"%";const z=$("#se-zone");
+  if(i>=list.length){
+   const tot=Math.round(res.reduce((a,b)=>a+b,0)/res.length*100);logAct("seance-ciblee");
+   z.innerHTML=`<h3>Séance terminée</h3><p class="score">${tot} % de réussite</p><table class="comp">${comps.map(c=>`<tr><td>${CNAME[c]}</td><td class="v">${before[c]} % → ${(WS.comp[c]||{}).s||0} %</td></tr>`).join("")}</table><p class="note">${tot>=80?"Ces points faibles sont en train de devenir des points forts.":"Relis les explications sous chaque erreur. Une notion ratée revient en tête de la prochaine séance."} Les prochaines révisions sont programmées dans le Suivi.</p><div class="row"><button id="se-again">Nouvelle séance</button><button class="ghost" id="se-suivi">Voir le Suivi</button></div>`;
+   $("#se-again").onclick=()=>startSession(focus);$("#se-suivi").onclick=()=>{location.hash="suivi";};return;}
+  const a=list[i];z.innerHTML=`<div class="tag">Activité ${i+1} sur ${list.length} · ${esc(a.l)}</div><div id="se-in" style="display:grid;gap:12px"></div><div id="se-nx"></div>`;
+  a.run($("#se-in"),(r,th)=>{res.push(r);if(!/^Calcul/.test(a.l))award(a.c,r);
+   $("#se-nx").innerHTML=`<div class="row" style="margin-top:12px"><button class="pink" id="se-next">${i+1<list.length?"Activité suivante":"Voir le bilan"}</button></div>`;$("#se-next").onclick=()=>{i++;step();window.scrollTo(0,0);};});};
+ location.hash="seance";step();}
+
+/* ---------- Suivi : compétences et erreurs ---------- */
+function drawSkills(){const t=dkey(new Date());
+ $("#st-comp").innerHTML=`<tr><th>Compétence</th><th>Maîtrise</th><th>Dernier résultat</th><th>Prochaine révision</th><th></th></tr>`+COMPS.map(([id,n])=>{const c=WS.comp[id];const s=c?c.s:0;const [li,lab]=stLab(s);
+  const last=c&&c.last?`${fmtD(c.last.d)} · ${c.last.r} %`:"—";const nx=c&&c.next?(c.next<=t?`<span class="chip warn">aujourd'hui</span>`:fmtD(c.next)):"—";
+  return `<tr><td>${n}</td><td><span class="bar"><i class="st${li}" style="width:${s}%"></i></span><span class="mono">${s} %</span><br><span class="chip ${["ko","warn","","ok"][li]}">${c?lab:"Pas commencé"}</span></td><td class="note">${last}</td><td>${nx}</td><td><button class="ghost small" data-tr="${id}">S'entraîner</button></td></tr>`;}).join("");
+ $("#st-comp").querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>startSession(b.dataset.tr));
+ const cats=Object.values(WS.e).reduce((m,e)=>(m[e.cat||"calcul"]=(m[e.cat||"calcul"]||0)+e.n,m),{});const er=Object.entries(cats).sort((a,b)=>b[1]-a[1]);const mx=er.length?er[0][1]:1;
+ $("#st-err").innerHTML=er.length?er.map(([k,v])=>`<div class="theme"><span>${ERRCAT[k]||k}</span><span class="progressbar"><i class="${k===er[0][0]?"lo":"mid"}" style="width:${v/mx*100}%"></i></span><span class="pc">${v}</span></div>`).join(""):`<p class="note">Pas encore d'erreur enregistrée. Chaque réponse fausse dans les Calculs, le Contrôle et les séances ciblées sera classée ici par type d'erreur.</p>`;
+ const top=Object.values(WS.e).sort((a,b)=>b.n-a.n).slice(0,3);
+ $("#st-errtop").innerHTML=top.length?`<p class="tag">Les 3 erreurs précises qui reviennent le plus</p>${top.map(e=>`<div class="prio"><span class="n">×${e.n}</span><span><b>${esc(GEN[e.k]?GEN[e.k].name:e.k)}</b> <span class="where">· ${esc(e.f)} · dernière fois le ${fmtD(e.last)}</span></span><span class="par" style="background:var(--warn-soft)">${e.o}</span><span class="par">${e.r||""}</span></div>`).join("")}`:"";
+ tex($("#st-errtop"));}
+const _drawSuivi0=drawSuivi;drawSuivi=function(){_drawSuivi0();drawSkills();};
+$("#st-weak").onclick=()=>startSession();
+
+/* ---------- Navigation ---------- */
+const VIEWS=["programme","suivi","fiches","cartes","quiz","calculs","controle","seance"];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"programme";
+ document.querySelectorAll("section[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
+ document.querySelectorAll("nav.tabs a").forEach(a=>{const on=a.getAttribute("href")==="#"+v;on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");if(on)a.scrollIntoView({block:"nearest",inline:"nearest"});});
+ if(v==="suivi")drawSuivi();}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);});
+
+drawProg();drawBoxes();fcStart();qzStart();cxNew();route();
+</script>
+
+</body></html>

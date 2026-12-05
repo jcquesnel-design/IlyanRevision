@@ -1,0 +1,1136 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="../config.js"></script><script src="../sync.js"></script></head><body>
+<title>Révision hémato Ilyan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a single study column, tabs on top; colours borrowed from an MGG stain (azure violet + eosin pink) */
+:root {
+  --bg: #f7f6fb;
+  --surface: #ffffff;
+  --fg: #1e1b2e;
+  --muted: #5d5872;
+  --line: #e2dfec;
+  --azur: #4a3fa0;
+  --azur-soft: #ebe8f8;
+  --eosin: #c43a6c;
+  --eosin-soft: #fbe9f0;
+  --ok: #1d7a4c;
+  --ok-soft: #e3f4ea;
+  --bad: #b3261e;
+  --bad-soft: #fbe7e5;
+  --h0: #e7e5ef; --h1: #d6d0f2; --h2: #a99ce6; --h3: #6f5fcc; --h4: #3f3394;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15131f; --surface: #1f1c2c; --fg: #ece9f6; --muted: #a7a2bd; --line: #343048;
+  --azur: #a99cf5; --azur-soft: #2b2645; --eosin: #f07fa7; --eosin-soft: #3a2030;
+  --ok: #6fd39d; --ok-soft: #1b3326; --bad: #f2948d; --bad-soft: #3d1f1d;
+  --h0: #2a2738; --h1: #3b3366; --h2: #5a4ca3; --h3: #8c7ce6; --h4: #c3b8ff; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #15131f; --surface: #1f1c2c; --fg: #ece9f6; --muted: #a7a2bd; --line: #343048;
+  --azur: #a99cf5; --azur-soft: #2b2645; --eosin: #f07fa7; --eosin-soft: #3a2030;
+  --ok: #6fd39d; --ok-soft: #1b3326; --bad: #f2948d; --bad-soft: #3d1f1d;
+  --h0: #2a2738; --h1: #3b3366; --h2: #5a4ca3; --h3: #8c7ce6; --h4: #c3b8ff; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--f-body); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 800; }
+h2 { font-size: 1.35rem; font-weight: 800; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--eosin); font-weight: 700; }
+.lede { color: var(--muted); max-width: 62ch; }
+header { display: grid; gap: 8px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.tab { appearance: none; border: 0; background: none; color: var(--muted); font: 700 .95rem var(--f-body); padding: 10px 14px; border-bottom: 3px solid transparent; cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--azur); border-color: var(--azur); }
+.tab:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--eosin); outline-offset: 2px; }
+.panel { display: grid; gap: 18px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 6px 14px; font: 600 .9rem var(--f-body); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--azur); border-color: var(--azur); color: var(--surface); }
+.chip .n { font-family: var(--f-mono); font-size: .8rem; opacity: .75; margin-left: 4px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 16px; }
+.meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
+.meta b { font-family: var(--f-mono); color: var(--fg); font-weight: 500; }
+.bar { height: 6px; background: var(--azur-soft); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--azur); transition: width .25s; }
+.q { font-size: 1.15rem; font-weight: 700; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; background: var(--eosin-soft); color: var(--eosin); }
+.opts { display: grid; gap: 10px; }
+.opt { text-align: left; border: 1.5px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 10px; padding: 12px 14px; font: 1rem/1.4 var(--f-body); cursor: pointer; display: flex; gap: 12px; align-items: baseline; }
+.opt:hover:not(:disabled) { border-color: var(--azur); }
+.opt .k { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt:disabled { cursor: default; }
+.explain { border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; }
+.explain.ok { background: var(--ok-soft); }
+.explain.ko { background: var(--bad-soft); }
+.explain strong { color: var(--fg); }
+.src { font-size: .8rem; color: var(--muted); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { border: 0; border-radius: 10px; padding: 11px 18px; font: 700 .95rem var(--f-body); cursor: pointer; background: var(--azur); color: var(--surface); }
+.btn.ghost { background: var(--azur-soft); color: var(--azur); }
+.score { font-family: var(--f-display); font-weight: 800; font-size: 3rem; color: var(--azur); line-height: 1; }
+.themes { display: grid; gap: 8px; }
+.themes div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.themes span:last-child { font-family: var(--f-mono); }
+.miss { display: grid; gap: 12px; }
+.miss li { display: grid; gap: 4px; }
+.miss ul { padding-left: 18px; margin: 0; display: grid; gap: 14px; }
+.ok-t { color: var(--ok); font-weight: 700; }
+.note { font-size: .88rem; color: var(--muted); background: var(--azur-soft); border-radius: 10px; padding: 10px 14px; }
+
+/* Cases */
+.case-head { display: grid; gap: 6px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .92rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: middle; }
+th { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+td.num, .ref { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: .85rem; }
+td input { width: 76px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: 500 .9rem var(--f-mono); }
+td select { padding: 6px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: .88rem var(--f-body); max-width: 180px; }
+.good { border-color: var(--ok) !important; background: var(--ok-soft) !important; }
+.badf { border-color: var(--bad) !important; background: var(--bad-soft) !important; }
+.sol { font-size: .78rem; color: var(--muted); font-family: var(--f-mono); display: block; margin-top: 2px; }
+textarea { width: 100%; min-height: 70px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); padding: 10px; font: .95rem var(--f-body); resize: vertical; }
+.answer { background: var(--ok-soft); border-radius: 10px; padding: 12px 16px; display: grid; gap: 6px; }
+.formula { font-family: var(--f-mono); font-size: .85rem; background: var(--azur-soft); color: var(--fg); border-radius: 10px; padding: 10px 14px; display: grid; gap: 4px; }
+
+/* Planning */
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.slots li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: start; }
+.slots .d { font-family: var(--f-mono); font-size: .85rem; color: var(--eosin); padding-top: 2px; }
+.slots label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.slots input { margin-top: 5px; accent-color: var(--azur); }
+/* Cartes */
+.boxes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.boxes div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; text-align: center; }
+.boxes b { font-family: var(--f-mono); font-size: 1.2rem; display: block; }
+.boxes small { color: var(--muted); font-size: .72rem; line-height: 1.2; display: block; }
+.flash { min-height: 190px; display: grid; place-items: center; text-align: center; cursor: pointer; background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 22px; user-select: none; }
+.flash.back { border-color: var(--eosin); background: var(--eosin-soft); }
+.flash .w { font-family: var(--f-display); font-size: clamp(1.1rem, 3.6vw, 1.45rem); font-weight: 600; overflow-wrap: anywhere; }
+.flash .hint { color: var(--muted); font-size: .85rem; margin-top: 8px; }
+.btn.ok { background: var(--ok); }
+.btn.ko { background: var(--bad); }
+/* Suivi */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.stat b { font-family: var(--f-mono); font-size: 1.45rem; display: block; font-variant-numeric: tabular-nums; }
+.stat small { color: var(--muted); font-size: .82rem; }
+table.comp td { vertical-align: middle; }
+table.comp .mb { display: inline-block; width: 90px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; vertical-align: middle; margin-right: 6px; }
+table.comp .mb i { display: block; height: 100%; }
+.st0 { background: var(--bad); } .st1 { background: #c98a12; } .st2 { background: var(--azur); } .st3 { background: var(--ok); }
+.pill { display: inline-block; font-size: .75rem; font-weight: 700; border-radius: 99px; padding: 2px 9px; background: var(--azur-soft); color: var(--azur); }
+.pill.ko { background: var(--bad-soft); color: var(--bad); } .pill.warn { background: #fbecd3; color: #7a4c00; } .pill.ok { background: var(--ok-soft); color: var(--ok); }
+.btn.sm { padding: 6px 12px; font-size: .85rem; }
+.wk-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: .92rem; }
+.wk-item:last-child { border-bottom: 0; }
+.wk-item .k { font-family: var(--f-mono); font-size: .8rem; color: var(--bad); white-space: nowrap; }
+.tline { display: grid; grid-template-columns: minmax(0, 11em) 1fr 6.5em; gap: 10px; align-items: center; font-size: .93rem; }
+.tline .bar { height: 12px; }
+.tline .bar i.lo { background: var(--bad); } .tline .bar i.mid { background: #c98a12; } .tline .bar i.hi { background: var(--ok); }
+.tline .pc { font-family: var(--f-mono); font-size: .8rem; text-align: right; color: var(--muted); }
+.hist { display: flex; gap: 6px; align-items: flex-end; height: 120px; }
+.hist .hb { flex: 1; max-width: 46px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; }
+.hist .hb i { display: block; width: 100%; background: var(--azur); border-radius: 4px 4px 0 0; min-height: 3px; }
+.hist .hb small { font-size: .68rem; color: var(--muted); font-family: var(--f-mono); white-space: nowrap; }
+.selfcheck { display: grid; gap: 8px; }
+.selfcheck label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.selfcheck input { width: 18px; height: 18px; flex: none; margin-top: 3px; accent-color: var(--ok); }
+.cal-host { position: relative; }
+.cal-wrap { overflow-x: auto; padding-bottom: 4px; }
+.cal { display: grid; gap: 3px; width: max-content; }
+.cal .c { width: 15px; height: 15px; border-radius: 3px; border: 0; padding: 0; cursor: pointer; }
+.cal .c.fut { visibility: hidden; }
+.cal .c.today { outline: 2px solid var(--azur); outline-offset: 1px; }
+.cal .ml, .cal .dl { font-size: .68rem; color: var(--muted); line-height: 15px; white-space: nowrap; }
+.l0 { background: var(--h0); } .l1 { background: var(--h1); } .l2 { background: var(--h2); } .l3 { background: var(--h3); } .l4 { background: var(--h4); }
+.legend { display: flex; align-items: center; gap: 3px; font-size: .75rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.cal-tip { position: absolute; z-index: 3; background: var(--fg); color: var(--bg); border-radius: 8px; padding: 10px 12px; font-size: .88rem; line-height: 1.45; width: 230px; pointer-events: none; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.cal-tip .muted { opacity: .75; font-size: .8rem; }
+details.blk { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+details.blk > summary { cursor: pointer; padding: 14px 18px; font-weight: 700; }
+details.blk .inner { padding: 0 18px 18px; display: grid; gap: 10px; }
+.guide { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.method div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: .92rem; }
+.method b { display: block; font-family: var(--f-mono); font-size: 1.2rem; color: var(--azur); }
+.weekhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.weekhead .eyebrow { color: var(--azur); }
+.seances { display: grid; gap: 8px; }
+.seance { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; align-items: start; cursor: pointer; }
+.seance.done { background: var(--ok-soft); border-color: var(--ok); }
+.seance input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--ok); }
+.seance .code { font-family: var(--f-mono); font-weight: 500; color: var(--eosin); font-size: .85rem; margin-right: 6px; }
+.seance b { font-family: var(--f-display); font-weight: 600; }
+.seance .todo { grid-column: 2; font-size: .95rem; }
+.seance .src { grid-column: 2; }
+.seance .when { font-size: .8rem; color: var(--ok); font-weight: 700; }
+.prio { display: grid; grid-template-columns: 2em 1fr; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.prio:last-child { border-bottom: 0; }
+.prio .n { font-family: var(--f-mono); color: var(--eosin); font-size: 1.1rem; grid-row: span 2; }
+.prio .par { grid-column: 2; font-size: .92rem; background: var(--ok-soft); border-radius: 6px; padding: 4px 8px; }
+@media (max-width: 480px) { .tline { grid-template-columns: 1fr 5.5em; } .tline .bar { grid-column: 1 / -1; grid-row: 2; } }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+/* Photos */
+:root { --hint-bg: #fbecd3; --hint-fg: #5a3900; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hint-bg: #3a2c12; --hint-fg: #f5d9a6; } }
+:root[data-theme="dark"] { --hint-bg: #3a2c12; --hint-fg: #f5d9a6; }
+.ph-fig { margin: 0; display: grid; gap: 6px; }
+.ph-img { display: block; width: 100%; max-width: 100%; height: auto; max-height: 440px; object-fit: contain; background: var(--azur-soft); border-radius: 10px; cursor: zoom-in; }
+.ph-fig.zoom .ph-img { max-height: none; cursor: zoom-out; }
+.ph-fig figcaption { font-size: .78rem; color: var(--muted); }
+.ph-fig figcaption a { color: inherit; }
+.hint-box { border-radius: 10px; padding: 12px 14px; background: var(--hint-bg); color: var(--hint-fg); display: grid; gap: 4px; }
+.hint-box b { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.ph-type { display: flex; gap: 8px; flex-wrap: wrap; }
+.ph-type input { flex: 1 1 220px; min-width: 0; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); font: 1rem var(--f-body); }
+.ph-try { font-size: .85rem; color: var(--muted); }
+.ph-try b { font-family: var(--f-mono); color: var(--fg); font-weight: 500; }
+.ph-opts { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.ph-credits { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: .82rem; color: var(--muted); }
+.ph-credits a { color: inherit; }
+.ph-memo { width: 100%; max-width: 420px; height: auto; border-radius: 10px; }
+.ph-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 4px 14px; font-size: .9rem; margin: 0; padding: 0; list-style: none; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">BioMed 1 · hématologie, hémostase, mycologie</span>
+    <h1>Révision hémato d'Ilyan</h1>
+    <p class="lede">Un quiz corrigé sur les 5 fiches du cours, des cartes mémoire, un entraînement à reconnaître les cellules (sur descriptions et sur de vraies photos de frottis), des cas de formule leucocytaire à calculer soi-même, et un programme de 10 séances sur une ou deux semaines. La formule leucocytaire représente la moitié du travail.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-plan" aria-selected="true" data-p="plan">Programme</button>
+    <button class="tab" role="tab" id="t-suivi" aria-selected="false" data-p="suivi">Suivi</button>
+    <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-p="quiz">Quiz</button>
+    <button class="tab" role="tab" id="t-cartes" aria-selected="false" data-p="cartes">Cartes</button>
+    <button class="tab" role="tab" id="t-cell" aria-selected="false" data-p="cell">Cellules</button>
+    <button class="tab" role="tab" id="t-photo" aria-selected="false" data-p="photo">Photos</button>
+    <button class="tab" role="tab" id="t-cas" aria-selected="false" data-p="cas">Cas de formule</button>
+  </nav>
+
+  <section class="panel" id="p-plan">
+    <h2>Programme de révision</h2>
+    <div class="card">
+      <h3>Mode d'emploi</h3>
+      <ol class="guide">
+        <li><b>Choisis ton rythme</b> ci-dessous : 2 semaines (1 séance d'1 h par jour de semaine) ou 1 semaine (2 séances par jour).</li>
+        <li><b>Fais les séances dans l'ordre.</b> Chaque séance dit quoi relire, dans quelle fiche, et quel onglet utiliser (Quiz, Cartes, Cellules ou Cas de formule).</li>
+        <li><b>Coche la séance</b> quand elle est finie : la date s'enregistre et apparaît dans le Suivi.</li>
+        <li><b>En fin de semaine, ouvre le Suivi</b> : le thème en rouge est celui à reprendre en premier, et la grille d'auto-évaluation montre ce qui n'est pas encore su de mémoire.</li>
+        <li><b>Termine chaque séance par « Réviser mes points faibles »</b>, dans le Suivi : une séance courte qui reprend uniquement les erreurs déjà faites, jusqu'à ce qu'elles soient acquises.</li>
+      </ol>
+    </div>
+    <div class="chips" id="mode"></div>
+    <div class="method">
+      <div><b>15 min</b>Relecture active : lire la fiche, la fermer, réciter</div>
+      <div><b>30 min</b>Exercices : Quiz, Cartes, Cellules ou Cas de formule</div>
+      <div><b>15 min</b>Correction : relire chaque erreur et la fiche indiquée</div>
+    </div>
+    <div id="prog-zone" style="display:grid;gap:18px"></div>
+    <details class="blk" open>
+      <summary>Les 6 pièges de la formule leucocytaire</summary>
+      <div class="inner" id="prio-zone"></div>
+    </details>
+  </section>
+
+  <section class="panel" id="p-quiz" hidden>
+    <div class="chips" id="chips"></div>
+    <div class="card" id="quiz"></div>
+  </section>
+
+  <section class="panel" id="p-cartes" hidden>
+    <h2>Cartes mémoire</h2>
+    <p class="lede">Lis la question, réponds dans ta tête, retourne la carte, puis sois honnête. Une carte sue monte d'une boîte ; une carte ratée retourne en boîte 1. Les cartes des petites boîtes reviennent en premier.</p>
+    <div class="chips" id="fc-chips"></div>
+    <div class="boxes" id="fc-boxes"></div>
+    <div id="fc-zone" style="display:grid;gap:12px"></div>
+  </section>
+
+  <section class="panel" id="p-cell" hidden>
+    <h2>Reconnaître les cellules</h2>
+    <p class="lede">Chaque description reprend ce qu'on voit au MGG à l'objectif x100. Trouve la cellule, puis lis l'explication. Série de 10.</p>
+    <div class="card" id="cell-zone"></div>
+  </section>
+
+  <section class="panel" id="p-photo" hidden>
+    <h2>Quiz photo : reconnaître au microscope</h2>
+    <p class="lede">De vraies photos de frottis colorés, des cellules normales aux anomalies à signaler. Si ta réponse est fausse, un indice s'affiche et tu peux réessayer : 3 essais par photo. Touche une photo pour l'agrandir.</p>
+    <div class="chips" id="ph-chips"></div>
+    <div class="chips" id="ph-mode"></div>
+    <div class="card" id="ph-zone"></div>
+    <details class="blk">
+      <summary>Mémo : les formes anormales des hématies</summary>
+      <div class="inner">
+        <img class="ph-memo" src="photos/memo-poikilocytes.jpg" width="925" height="1107" alt="Planche des formes d'hématies : elliptocyte, sphérocyte, stomatocyte, schizocytes, dacryocyte, drépanocyte, échinocyte, acanthocyte, cellule cible" loading="lazy">
+        <ul class="ph-gloss">
+          <li><b>Elliptocyte</b> : hématie ovale</li>
+          <li><b>Spherocyte</b> : sphérocyte, sans pâleur centrale</li>
+          <li><b>Stomatocyte</b> : pâleur centrale en fente</li>
+          <li><b>Schistocytes</b> : schizocytes, fragments</li>
+          <li><b>Tear drop cell</b> : dacryocyte, en larme</li>
+          <li><b>Sickle cell</b> : drépanocyte, en faucille</li>
+          <li><b>Burr cell</b> : échinocyte, petites pointes régulières</li>
+          <li><b>Spur cell</b> : acanthocyte, pointes irrégulières</li>
+          <li><b>Target cell</b> : cellule cible (codocyte)</li>
+        </ul>
+        <p class="src">Planche : Ed Uthman, S Bhimji et Mikael Häggström, CC BY 4.0, Wikimedia Commons. Les noms sont en anglais sur l'image ; la traduction est à côté.</p>
+      </div>
+    </details>
+    <details class="blk">
+      <summary>Sources des photos</summary>
+      <div class="inner">
+        <p class="src">Toutes les photos viennent de Wikimedia Commons, sous licence libre (domaine public, CC0, CC BY, CC BY-SA ou Apache 2.0). Certaines ont été recadrées pour centrer la cellule à identifier.</p>
+        <ul class="ph-credits" id="ph-credits"></ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel" id="p-cas" hidden>
+    <div class="formula">
+      <span>VR (%) = nombre compté dans la catégorie ÷ total compté × 100 → arrondi à 0,5 près</span>
+      <span>VA (×10⁹/L) = VR × leucocytose ÷ 100 → arrondi à 0,1 près</span>
+      <span>On interprète toujours sur la VA, avec les valeurs de référence de l'âge et du sexe (FP 9).</span>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>Cas aléatoire</h2><button class="btn" id="rand-new">Nouveau cas aléatoire</button></div>
+      <p class="src">Un nouveau patient adulte à chaque clic, avec des valeurs différentes. Idéal pour s'entraîner aux calculs jusqu'à ne plus faire d'erreur.</p>
+    </div>
+    <div id="rand-zone"></div>
+    <h2>Cas guidés</h2>
+    <div id="cases" class="panel"></div>
+  </section>
+
+
+  <section class="panel" id="p-weak" hidden>
+    <h2>Séance ciblée</h2>
+    <p class="lede" id="wk-lead"></p>
+    <div class="card" id="wk-zone"></div>
+    <div id="wk-case"></div>
+  </section>
+
+  <section class="panel" id="p-suivi" hidden>
+    <h2>Suivi du travail</h2>
+    <div class="stats" id="st-stats"></div>
+    <div class="card cal-host">
+      <div class="row" style="justify-content:space-between"><h3>Jours de travail</h3><div class="legend" aria-hidden="true">Moins <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> Plus</div></div>
+      <p class="src">Une case par jour. Plus elle est foncée, plus Ilyan a fait d'activités ce jour-là. Touche une case pour le détail.</p>
+      <div class="cal-wrap" id="cal"></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h3>Compétences</h3><button class="btn" id="wk-btn">Réviser mes points faibles</button></div>
+      <p class="src">Score de maîtrise de 0 à 100 %, calculé sur toutes les réponses données dans le Quiz, les Cartes, les Cellules et les Cas de formule. « Réviser mes points faibles » crée une séance qui mélange tous les types d'exercices, uniquement sur ce qui n'est pas encore acquis. « S'entraîner » cible une seule compétence.</p>
+      <div class="tablewrap"><table class="comp" id="st-comp" style="min-width:560px"></table></div>
+    </div>
+    <div class="card" id="wk-list"></div>
+    <div class="card">
+      <h3>Réussite par thème</h3>
+      <p class="src">Pourcentage de bonnes réponses sur les 30 derniers jours (quiz, cartes, cellules et cas de formule). Le rouge signale le thème à reprendre en premier.</p>
+      <div class="selfcheck" id="st-themes"></div>
+    </div>
+    <div class="card">
+      <h3>Scores aux quiz</h3>
+      <div id="st-hist"></div>
+    </div>
+    <div class="card">
+      <h3>Grille d'auto-évaluation</h3>
+      <p class="src">Cocher seulement ce qui est réussi de mémoire, sans support.</p>
+      <div class="selfcheck" id="st-self"></div>
+    </div>
+    <details class="blk">
+      <summary>Sauvegarder ou transférer la progression</summary>
+      <div class="inner">
+        <p class="src">La progression est enregistrée dans ce navigateur seulement. Pour la retrouver sur un autre appareil, copie le code ici, puis colle-le dans la même case sur l'autre appareil.</p>
+        <div class="row"><button class="btn ghost" id="bk-copy">Copier le code de sauvegarde</button><button class="btn ghost" id="bk-load">Charger le code collé</button></div>
+        <textarea id="bk-text" aria-label="Code de sauvegarde"></textarea>
+        <p class="src" id="bk-msg"></p>
+      </div>
+    </details>
+  </section>
+</div>
+
+<script>
+/* ---------- Suivi : stockage ---------- */
+function load(key,def){try{const o=JSON.parse(localStorage.getItem(key)||"null");return o?Object.assign(def,o):def;}catch(e){return def;}}
+function persist(key,obj){try{localStorage.setItem(key,JSON.stringify(obj));}catch(e){}}
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const AS=load("ilyan-hemato-activity-v1",{days:{}});
+const PS=load("ilyan-hemato-prog-v1",{done:{},self:{}});
+const QS=load("ilyan-hemato-quiz-v1",{hist:[]});
+const KINDS={photos:"Photos",quiz:"Quiz",cas:"Cas de formule",plan:"Séance",cartes:"Cartes",cellules:"Cellules",faibles:"Test points faibles"};
+function dayRec(){const k=dkey(new Date());return AS.days[k]||(AS.days[k]={acts:0,by:{},th:{}});}
+function logAct(kind,theme,ok,n){try{const d=dayRec();d.acts++;d.by[kind]=(d.by[kind]||0)+1;if(theme&&n){const t=d.th[theme]||(d.th[theme]=[0,0]);t[0]+=ok;t[1]+=n;}persist("ilyan-hemato-activity-v1",AS);}catch(e){}}
+function logTheme(theme,ok,n){try{const d=dayRec();const t=d.th[theme]||(d.th[theme]=[0,0]);t[0]+=ok;t[1]+=n;persist("ilyan-hemato-activity-v1",AS);}catch(e){}}
+const WK=load("ilyan-hemato-weak-v1",{q:{},c:{},cell:{},cas:{}});
+function rec(kind,id,ok){try{const m=WK[kind]||(WK[kind]={});const r=m[id]||(m[id]=[0,0,1]);if(ok)r[0]++;else r[1]++;r[2]=ok?1:0;const cid=compOf(kind,id);if(cid){const L=WK.last||(WK.last={});L[cid]=dkey(new Date());}persist("ilyan-hemato-weak-v1",WK);}catch(e){}}
+function compOf(kind,id){if(kind==="cas")return id;if(kind==="cell"||kind==="ph")return "cell";if(kind==="q"){const q=Q.find(x=>x.q===id);return q?q.t:null;}if(kind==="c"){const c=CARDS.find(x=>x.id===id);return c?c.t:null;}return null;}
+function fmtD(k){const [y,m,d]=k.split("-").map(Number);return d+" "+MOIS[m-1];}
+
+const THEMES = { fl: "Formule leucocytaire", hemo: "Hémogramme", hemost: "Hémostase", myco: "Mycologie" };
+const Q = [
+ // ---------- Formule leucocytaire ----------
+ {t:"fl", q:"Avec quelle coloration le frottis de la formule leucocytaire est-il coloré ?", o:["May-Grünwald Giemsa (MGG)","Gram","Ziehl-Neelsen","Bleu de méthylène seul"], a:0, e:"L'examen manuel se fait sur un frottis sanguin coloré au May-Grünwald Giemsa.", s:"FP 8"},
+ {t:"fl", q:"Dans quels cas réalise-t-on une formule leucocytaire manuelle ?", o:["Pour chaque hémogramme, systématiquement","En cas d'alarmes de l'automate, ou pour l'habilitation d'un technicien","Uniquement chez l'enfant","Uniquement sur demande du patient"], a:1, e:"Deux cas : vérifier et identifier les anomalies signalées par l'automate, ou vérifier les compétences d'un technicien qui arrive au poste d'hématologie.", s:"FP 8"},
+ {t:"fl", q:"Combien de leucocytes identifie-t-on et compte-t-on ?", o:["50","100 ou 200","500","1000"], a:1, e:"On identifie et dénombre 100 ou 200 leucocytes selon la technique de parcours.", s:"FP 8"},
+ {t:"fl", q:"À quel grossissement réalise-t-on le comptage de la formule ?", o:["Objectif x10","Objectif x40","Objectif x100 à immersion (x1000 au total)","Objectif x4"], a:2, e:"La formule se fait à l'objectif x100, soit x1000 au total. L'objectif x40 sert seulement au repérage.", s:"FP 8 et fiche TS1"},
+ {t:"fl", q:"À quoi sert l'observation à l'objectif x40 ?", o:["À identifier les 5 types de leucocytes","À juger la qualité du frottis et choisir une zone où les hématies ne se chevauchent pas","À compter les plaquettes","À mesurer le VGM"], a:1, e:"À x40 (x400 au total) : qualité du frottis et de la coloration, densité, choix de la zone, premier regard sur les hématies et repérage d'un monomorphisme inhabituel.", s:"FP 8"},
+ {t:"fl", q:"Où trouve-t-on surtout les grandes cellules sur un frottis ?", o:["Au centre","Sur les bords et aux extrémités","Réparties uniformément","Uniquement au début du frottis"], a:1, e:"Les éléments volumineux sont plus nombreux sur les bords et aux extrémités, les plus petits au centre. C'est pour cela qu'on suit une technique de parcours.", s:"FP 8"},
+ {t:"fl", q:"Quelles zones faut-il éviter pour compter ?", o:["Les zones extrêmes : cellules entassées au début, abîmées par l'étirement à la fin","Le centre du frottis","Les bords latéraux","Aucune, on compte partout"], a:0, e:"Aux extrémités, les leucocytes sont difficiles à identifier : entassés et condensés au début, abîmés par l'étirement à la fin.", s:"FP 8"},
+ {t:"fl", q:"On a compté 57 GN sur 200 leucocytes. Valeur relative des GN ?", o:["57 %","28,5 %","28 %","11,4 %"], a:1, e:"57 ÷ 200 × 100 = 28,5 %. Le résultat est déjà arrondi à 0,5 % près, donc on le garde.", s:"FP 8"},
+ {t:"fl", q:"On a compté 33 lymphocytes sur 200 leucocytes. Valeur relative ?", o:["16 %","16,5 %","17 %","33 %"], a:1, e:"33 ÷ 200 × 100 = 16,5 %.", s:"FP 8"},
+ {t:"fl", q:"À quelle précision arrondit-on une valeur relative (%) ?", o:["À l'unité","À 0,5 % près","À 0,1 % près","On n'arrondit pas"], a:1, e:"Valeur relative : arrondie à 0,5 % près.", s:"FP 8"},
+ {t:"fl", q:"À quelle précision arrondit-on une valeur absolue (×10⁹/L) ?", o:["À l'unité","À 0,5 près","À un chiffre après la virgule (0,1)","À deux chiffres après la virgule"], a:2, e:"Valeur absolue : un chiffre après la virgule. Exemple de la fiche : 3,15 devient 3,2 ×10⁹/L.", s:"FP 8"},
+ {t:"fl", q:"GN = 62 %, leucocytose = 8,0 ×10⁹/L. Valeur absolue des GN ?", o:["4,96 ×10⁹/L","5,0 ×10⁹/L","4,9 ×10⁹/L","49,6 ×10⁹/L"], a:1, e:"62 × 8,0 ÷ 100 = 4,96, arrondi à 0,1 près : 5,0 ×10⁹/L.", s:"FP 8"},
+ {t:"fl", q:"Lymphocytes = 25 %, leucocytose = 6,6 ×10⁹/L. Valeur absolue ?", o:["1,65 ×10⁹/L","1,6 ×10⁹/L","1,7 ×10⁹/L","16,5 ×10⁹/L"], a:2, e:"25 × 6,6 ÷ 100 = 1,65, arrondi à 0,1 près : 1,7 ×10⁹/L.", s:"FP 8"},
+ {t:"fl", q:"Que faut-il toujours vérifier après le calcul des valeurs relatives ?", o:["Que la somme des 5 pourcentages fait 100 %","Que GN + L = 50 %","Que chaque VA est supérieure à la VR","Rien de particulier"], a:0, e:"%GN + %GE + %GB + %L + %M = 100 %.", s:"FP 8"},
+ {t:"fl", q:"GN au-dessus des valeurs de référence : comment l'appelle-t-on ?", o:["Neutropénie","Neutrophilie","Hyperleucocytose","Éosinophilie"], a:1, e:"GN augmentés : neutrophilie. GN diminués : neutropénie.", s:"FP 8"},
+ {t:"fl", q:"Lymphocytes en dessous des valeurs de référence : comment l'appelle-t-on ?", o:["Hyperlymphocytose","Lymphopénie","Leucopénie","Monocytopénie"], a:1, e:"Lymphocytes diminués : lymphopénie. Augmentés : hyperlymphocytose.", s:"FP 8"},
+ {t:"fl", q:"Monocytes au-dessus des valeurs de référence : comment l'appelle-t-on ?", o:["Monocytopénie","Hyperleucocytose","Hypermonocytose","Basophilie"], a:2, e:"Monocytes augmentés : hypermonocytose. Diminués : monocytopénie.", s:"FP 8"},
+ {t:"fl", q:"Leucocytes totaux au-dessus des valeurs de référence : comment l'appelle-t-on ?", o:["Leucopénie","Hyperleucocytose","Neutrophilie","Hyperlymphocytose"], a:1, e:"Leucocytes augmentés : hyperleucocytose. Diminués : leucopénie.", s:"FP 8"},
+ {t:"fl", q:"GE au-dessus des valeurs : comment l'appelle-t-on ?", o:["Éosinophilie","Basophilie","Neutrophilie","Éosinopénie sévère"], a:0, e:"GE augmentés : éosinophilie. GB augmentés : basophilie. S'ils sont bas, on écrit simplement « diminués ».", s:"FP 8"},
+ {t:"fl", q:"Que fait-on des érythroblastes vus pendant la formule ?", o:["On les compte dans les 100 %","On les compte en dehors des 100 %, en %, et si > 5 % on corrige la numération des leucocytes","On ne les note jamais","On les compte comme des lymphocytes"], a:1, e:"Les érythroblastes sont comptés hors des 100 % et donnés en %. Au-delà de 5 %, il faut corriger la numération des leucocytes.", s:"FP 8 et FP 9"},
+ {t:"fl", q:"Que fait-on des cellules immatures (précurseurs leucocytaires) rencontrées en pathologie ?", o:["On les ignore","On les compte et on les inclut dans les 100 %","On les compte hors des 100 %","On recommence le frottis"], a:1, e:"Les précurseurs, normaux ou anormaux, sont comptés et englobés dans le total des 100 %. Ce sont les érythroblastes qui sont comptés à part.", s:"FP 8"},
+ {t:"fl", q:"Pour interpréter la formule, on compare aux valeurs de référence…", o:["les valeurs relatives (%)","les valeurs absolues (×10⁹/L)","le nombre brut compté","la leucocytose seule"], a:1, e:"La valeur absolue est celle qui permet d'exploiter les résultats. Un pourcentage élevé peut correspondre à une valeur absolue normale si la leucocytose est basse.", s:"FP 8 et FP 9"},
+ {t:"fl", q:"Homme de 40 ans : leucocytes 9,0 ×10⁹/L, lymphocytes 70 %. Que conclure pour les lymphocytes ?", o:["Normal","Hyperlymphocytose (6,3 > 4,8 ×10⁹/L)","Lymphopénie","Hyperleucocytose"], a:1, e:"VA = 70 × 9,0 ÷ 100 = 6,3 ×10⁹/L. Référence homme 15–69 ans : 1 – 4,8. Donc hyperlymphocytose (les leucocytes, eux, sont normaux).", s:"FP 8 et FP 9"},
+ {t:"fl", q:"Femme de 30 ans : leucocytes 3,0 ×10⁹/L, lymphocytes 60 %. Que conclure pour les lymphocytes ?", o:["Hyperlymphocytose, car 60 % c'est beaucoup","Valeur absolue normale (1,8 ×10⁹/L)","Lymphopénie","Impossible à dire"], a:1, e:"VA = 60 × 3,0 ÷ 100 = 1,8 ×10⁹/L, dans les références (1 – 4,8). Piège classique : ne jamais conclure sur le pourcentage.", s:"FP 8 et FP 9"},
+ {t:"fl", q:"Faut-il distinguer petits et grands lymphocytes ?", o:["Toujours","Non, sauf si l'anomalie porte sur les lymphocytes","Seulement chez l'enfant","Jamais, on ne peut pas les voir"], a:1, e:"La distinction n'a pas d'importance si l'anomalie ne porte pas sur les lymphocytes.", s:"FP 8"},
+ {t:"fl", q:"Quelle phrase de synthèse est rédigée comme dans la fiche ?", o:["Leucopénie associée à une neutropénie et une lymphopénie","Leucocytes bas et GN bas","Neutropénie donc infection","Il y a 30 % de GN, c'est faible"], a:0, e:"Modèle : [état des leucocytes] associée à [anomalies de la formule]. Par exemple « Hyperleucocytose associée à une hyperlymphocytose ».", s:"FP 8"},
+ {t:"fl", q:"Homme de 15 à 69 ans : valeurs de référence des GN ?", o:["1,4 – 7,7 ×10⁹/L","4 – 11 ×10⁹/L","1 – 4,8 ×10⁹/L","0,18 – 1 ×10⁹/L"], a:0, e:"GN 1,4 – 7,7 ; leucocytes 4 – 11 ; lymphocytes 1 – 4,8 ; monocytes 0,18 – 1 ; GE 0,02 – 0,63 ; GB 0 – 0,11 (×10⁹/L).", s:"FP 9"},
+ {t:"fl", q:"Homme de 15 à 69 ans : valeurs de référence des leucocytes ?", o:["4 – 11 ×10⁹/L","150 – 400 ×10⁹/L","1,4 – 7,7 ×10⁹/L","9 – 30 ×10⁹/L"], a:0, e:"4 – 11 ×10⁹/L (femme : 3,8 – 11). 150 – 400, ce sont les plaquettes ; 9 – 30, les leucocytes du nouveau-né.", s:"FP 9"},
+ {t:"fl", q:"Alarme BLAST ou IG sur l'automate : que faire ?", o:["Valider directement","Faire une lame (frottis MGG) pour rechercher des cellules immatures","Repasser le tube après 1 h à 37 °C","Diluer l'échantillon"], a:1, e:"BLAST : suspicion de cellules jeunes de grande taille. IG : suspicion de polynucléaires immatures. Dans les deux cas, on fait une lame.", s:"FP 9"},
+ {t:"fl", q:"Nuages de points superposés sur le scattergramme des leucocytes : que suspecter ?", o:["Une confusion des populations par l'automate (cellules anormales ?) : examen cytologique et formule manuelle","Une anémie","Des agrégats plaquettaires","Rien, c'est normal"], a:0, e:"Des nuages non distincts font suspecter des cellules anormales que l'automate confond. On fait une formule manuelle.", s:"Fiche TS1"},
+ // ---------- Hémogramme ----------
+ {t:"hemo", q:"Hb et CCMH sont données en g/dL sur la feuille de l'automate. Pour les comparer aux références en g/L, on…", o:["multiplie par 10","divise par 10","les garde telles quelles","multiplie par 100"], a:0, e:"1 g/dL = 10 g/L. Exemple : 14,5 g/dL = 145 g/L.", s:"Fiche TS1"},
+ {t:"hemo", q:"Que fait suspecter un IDR > 15 % ?", o:["Une anisocytose","Une hypochromie","Une thrombopénie","Une leucopénie"], a:0, e:"IDR élevé ou histogramme élargi : anisocytose. Attention : un VGM normal avec un IDR > 15 % peut cacher une double population.", s:"Fiche TS1"},
+ {t:"hemo", q:"VGM diminué avec histogramme élargi vers les petits volumes : que suspecter ?", o:["Une anisocytose à tendance microcytaire","Une anisocytose à tendance macrocytaire","Une poïkilocytose","Une normocytose"], a:0, e:"VGM bas : tendance microcytaire. VGM haut : tendance macrocytaire.", s:"Fiche TS1"},
+ {t:"hemo", q:"Que fait suspecter une CCMH diminuée ?", o:["Une hypochromie","Une polychromatophilie","Une macrocytose","Des agrégats plaquettaires"], a:0, e:"CCMH basse : hypochromie, à vérifier par l'examen cytologique des hématies.", s:"Fiche TS1"},
+ {t:"hemo", q:"Comment appelle-t-on une anomalie de forme des hématies ?", o:["Anisocytose","Poïkilocytose","Anisochromie","Normocytose"], a:1, e:"Forme : poïkilocytose (en précisant les anomalies vues). Taille : anisocytose. Couleur : anisochromie, hypochromie, polychromatophilie.", s:"Fiche TS1"},
+ {t:"hemo", q:"Thrombopénie à l'automate : que recherche-t-on sur le frottis ?", o:["Des agrégats plaquettaires, mieux vus sur les bords (vraie ou fausse thrombopénie)","Des érythroblastes","Des blastes","Rien"], a:0, e:"Agrégats présents : fausse thrombopénie. Pas d'agrégats : vraie thrombopénie. C'est à écrire dans la conclusion.", s:"Fiche TS1"},
+ {t:"hemo", q:"Combien de plaquettes par champ à x1000 est un nombre normal ?", o:["1 à 2","10 à 15","50 à 100","Plus de 200"], a:1, e:"10 à 15 plaquettes par champ.", s:"Fiche TS1"},
+ {t:"hemo", q:"CCMH > 37 g/dL avec une alarme RBC MORPH : que suspecter et faire ?", o:["Une agglutinine froide : repasser le tube après 1 h à 37 °C","Une anémie : refaire la prise de sang","Une leucémie : faire une lame","Rien"], a:0, e:"Autre cause possible : un plasma lactescent (remplacer le plasma par du diluant, puis recalculer Ht et CCMH).", s:"FP 9"},
+ {t:"hemo", q:"Que signifie le « s » sur la feuille d'hémogramme ?", o:["Données hétérogènes : c'est une alarme, il faut faire et observer un frottis MGG","Valeur sûre","Sexe du patient","Valeur supérieure à la normale"], a:0, e:"Le « s » signale des données hétérogènes et justifie un frottis coloré au MGG.", s:"Fiche TS1"},
+ {t:"hemo", q:"Quelles sont les 4 parties obligatoires du compte rendu d'étude de cas ?", o:["Analyse de la feuille d'hémogramme, examen cytologique, tableau de résultats, conclusion","Prélèvement, centrifugation, coloration, lecture","Hypothèse, matériel, résultats, discussion","Identité, ordonnance, résultats, facture"], a:0, e:"Toujours ces 4 parties, dans cet ordre.", s:"Fiche TS1"},
+ {t:"hemo", q:"Dès quel grossissement les anomalies des hématies doivent-elles se voir ?", o:["x400","x1000 seulement","x100","À l'œil nu"], a:0, e:"S'il y a des anomalies des GR, elles doivent se voir dès x400.", s:"Fiche TS1"},
+ {t:"hemo", q:"Quelle est l'unité du VGM ?", o:["fL","pg","g/L","%"], a:0, e:"VGM en fL ; TCMH en pg ; CCMH en g/L (g/dL sur l'automate) ; IDR en %.", s:"FP 9"},
+ {t:"hemo", q:"Pourquoi relever l'âge et le sexe du patient dans le contexte ?", o:["Pour choisir les bonnes valeurs de référence","Pour remplir l'en-tête seulement","Ça n'a aucune importance","Pour savoir combien de leucocytes compter"], a:0, e:"Les valeurs de référence changent avec l'âge et le sexe (tableaux de la FP 9).", s:"Fiche TS1 et FP 9"},
+ {t:"hemo", q:"Homme de 15 à 69 ans : valeurs de référence des plaquettes ?", o:["150 – 400 ×10⁹/L","4 – 11 ×10⁹/L","130 – 180 ×10⁹/L","10 – 120 ×10⁹/L"], a:0, e:"150 – 400 ×10⁹/L. 130 – 180, c'est l'hémoglobine en g/L ; 10 – 120, les réticulocytes.", s:"FP 9"},
+ // ---------- Hémostase ----------
+ {t:"hemost", q:"Durée d'incubation (T2) pour un TCA ?", o:["60 s","180 s","120 s","30 s"], a:1, e:"TCA, TCA corrigé, TCK : 180 s. TT et TQ : 60 s.", s:"FP 23"},
+ {t:"hemost", q:"Durée d'incubation (T2) pour un TQ ?", o:["60 s","180 s","120 s","300 s"], a:0, e:"TQ et TT : 60 s.", s:"FP 23"},
+ {t:"hemost", q:"Quel volume de plasma à tester pour un TQ ?", o:["25 µL","50 µL","100 µL","200 µL"], a:1, e:"50 µL de plasma pour TT, TCA, TCK et TQ.", s:"FP 23"},
+ {t:"hemost", q:"Pour un TCA corrigé, que dépose-t-on ?", o:["25 µL de plasma patient + 25 µL de plasma normal","50 µL de plasma patient","50 µL de plasma patient + 50 µL de plasma normal","100 µL de plasma normal"], a:0, e:"25 µL de plasma patient + 25 µL de plasma normal, puis on attend 2 min avant d'ajouter le réactif.", s:"FP 23"},
+ {t:"hemost", q:"Quel réactif déclenche le TQ (distribué à la Finpipette) ?", o:["100 µL STA-Neoptimal","50 µL STA-CaCl2","50 µL STA-Thrombin","50 µL CK-Prest"], a:0, e:"Le TQ n'a pas de réactif avant l'incubation. Après, on distribue 100 µL de STA-Neoptimal, qui contient le calcium.", s:"FP 23"},
+ {t:"hemost", q:"Quel réactif déclenche le TCA et le TCK ?", o:["50 µL STA-CaCl2","100 µL STA-Neoptimal","50 µL STA-Thrombin","50 µL STA-PTT"], a:0, e:"TCA, TCA corrigé et TCK sont déclenchés par 50 µL de STA-CaCl2.", s:"FP 23"},
+ {t:"hemost", q:"Quel réactif ajoute-t-on avant l'incubation pour un TCK ?", o:["50 µL CK-Prest","50 µL STA-PTT","100 µL STA-Neoptimal","Aucun"], a:0, e:"TCK : CK-Prest. TCA et TCA corrigé : STA-PTT.", s:"FP 23"},
+ {t:"hemost", q:"Quel réactif déclenche le TT ?", o:["50 µL STA-Thrombin","50 µL STA-CaCl2","100 µL STA-Neoptimal","50 µL CK-Prest"], a:0, e:"TT : 50 µL de STA-Thrombin.", s:"FP 23"},
+ {t:"hemost", q:"Où amorce-t-on la Finpipette ?", o:["Au-dessus de la poubelle DASRI","Dans la cuve de mesure","Au-dessus de l'évier","On ne l'amorce pas"], a:0, e:"On l'amorce au-dessus de la DASRI (il y a un bip sonore).", s:"FP 23"},
+ // ---------- Mycologie ----------
+ {t:"myco", q:"Que contient toujours un milieu chromogène ?", o:["Un ou plusieurs substrats chromogènes","Un indicateur de pH","Des antifongiques","Du sang"], a:0, e:"Un milieu chromogène contient toujours au moins un substrat chromogène. Il peut être sélectif ou non.", s:"AT 10"},
+ {t:"myco", q:"Sur quoi repose le principe d'un milieu chromogène ?", o:["Une activité enzymatique spécifique qui libère un produit coloré à partir d'un substrat chromogène","L'acidification du milieu par les glucides","Le virage d'un indicateur de pH","La lyse des hématies"], a:0, e:"L'enzyme propre à une espèce coupe le substrat chromogène et colore la colonie.", s:"AT 10"},
+ {t:"myco", q:"Le milieu CandiSelect 4 est…", o:["un milieu sélectif des levures","un milieu non sélectif","un milieu sélectif des bactéries urinaires","un milieu sélectif des Aspergillus"], a:0, e:"Il contient des antibiotiques qui inhibent les bactéries, ce qui le rend sélectif des levures.", s:"AT 10"},
+ {t:"myco", q:"Aspect de Candida albicans sur CandiSelect 4 ?", o:["Colonies violettes, activité hexosaminidase","Colonies bleu turquoise, activité phosphatase","Colonies vertes, activité phosphatase","Colonies blanches sans couleur"], a:0, e:"C. albicans : colonies roses à violettes (hexosaminidase). Les autres espèces testées donnent des colonies bleu turquoise (phosphatase), qu'on distingue par leur aspect.", s:"AT 10, à vérifier sur la fiche technique Bio-Rad"},
+ {t:"myco", q:"Aspect de Candida krusei sur CandiSelect 4 ?", o:["Bleu turquoise, type R, contour irrégulier, activité phosphatase","Violet, type S, hexosaminidase","Vert, type S","Blanc, type S"], a:0, e:"C. krusei donne des colonies rugueuses (R), irrégulières, bleu turquoise.", s:"AT 10, à vérifier sur la fiche technique Bio-Rad"},
+ {t:"myco", q:"Que permet CandiSelect 4 pour C. albicans et pour C. glabrata, C. krusei, C. tropicalis ?", o:["Identification directe de C. albicans, présomptive des trois autres","Identification présomptive de toutes","Identification directe de toutes","Aucune identification"], a:0, e:"C. albicans est identifiée directement par sa couleur. Les espèces bleu turquoise n'ont qu'une identification présomptive.", s:"AT 10, à vérifier sur la fiche technique Bio-Rad"},
+ {t:"myco", q:"À quoi sert le coffret Bichro-latex albicans ?", o:["Confirmer C. albicans par agglutination antigène-anticorps","Compter les levures","Tester les antifongiques","Colorer les levures"], a:0, e:"C'est l'identification d'un antigène par formation d'un complexe antigène-anticorps (agglutination de particules de latex).", s:"AT 10"},
+ {t:"myco", q:"Pourquoi isole-t-on le prélèvement vaginal sur Sabouraud + chloramphénicol ?", o:["Pour faire pousser les levures en inhibant les bactéries","Pour faire pousser les bactéries","Pour colorer les levures","Pour tester l'Econazole"], a:0, e:"Le chloramphénicol est un antibiotique : il bloque les bactéries, le Sabouraud favorise les champignons.", s:"AT 10"},
+ // ---------- Ajouts vérifiés sur sources en ligne ----------
+ {t:"fl", q:"Cellule de 10–12 µm, noyau à 2 à 5 lobes, cytoplasme rosé à fines granulations beige-rosé : laquelle ?", o:["Polynucléaire neutrophile","Polynucléaire éosinophile","Monocyte","Lymphocyte"], a:0, e:"Le GN a un noyau segmenté en 2 à 5 lobes et de fines granulations neutres, peu colorées au MGG.", s:"Cours « Tissu sanguin », univ. Tiaret"},
+ {t:"fl", q:"Cellule de 12–14 µm, noyau souvent bilobé, grosses granulations rouge-orangé : laquelle ?", o:["Polynucléaire basophile","Polynucléaire éosinophile","Polynucléaire neutrophile","Monocyte"], a:1, e:"Les granulations du GE sont grosses, rondes et rouge-orangé (acidophiles) ; le noyau est typiquement bilobé.", s:"Cours « Tissu sanguin », univ. Tiaret"},
+ {t:"fl", q:"Cellule dont les grosses granulations violet foncé recouvrent en partie le noyau : laquelle ?", o:["Polynucléaire basophile","Polynucléaire éosinophile","Lymphocyte","Plaquette"], a:0, e:"Les granulations basophiles, très sombres, masquent souvent le noyau du GB.", s:"Cours « Tissu sanguin », univ. Tiaret"},
+ {t:"fl", q:"Noyau rond et dense qui occupe presque toute la cellule, fin liseré de cytoplasme bleu : laquelle ?", o:["Monocyte","Lymphocyte","Polynucléaire neutrophile","Érythroblaste"], a:1, e:"C'est l'aspect du petit lymphocyte : rapport noyau/cytoplasme très élevé, cytoplasme réduit à un liseré.", s:"Cours « Tissu sanguin », univ. Tiaret"},
+ {t:"fl", q:"La plus grande cellule du frottis, noyau réniforme ou encoché, cytoplasme gris-bleu abondant : laquelle ?", o:["Lymphocyte","Monocyte","Polynucléaire basophile","Polynucléaire éosinophile"], a:1, e:"Le monocyte est le plus grand leucocyte (jusqu'à 20 µm et plus), avec un noyau en rein ou encoché et un cytoplasme gris-bleu.", s:"Cours « Tissu sanguin », univ. Tiaret"},
+ {t:"fl", q:"Chez l'adulte, quelle est la proportion habituelle des GN dans la formule ?", o:["1 à 3 %","25 à 40 %","50 à 70 %","2 à 10 %"], a:2, e:"Repères habituels : GN 50–70 %, lymphocytes 25–40 %, monocytes 2–10 %, GE 1–3 %, GB 0–1 %. On interprète quand même sur les valeurs absolues.", s:"Cours « Tissu sanguin », univ. Tiaret"},
+ {t:"fl", q:"Quel repère de taille aide à juger les leucocytes sur le frottis ?", o:["L'hématie, environ 7 µm","La plaquette, environ 20 µm","Le monocyte, environ 2 µm","Le champ du microscope"], a:0, e:"L'hématie mesure environ 7 µm : un petit lymphocyte fait à peu près sa taille, un GN 1,5 fois, un monocyte 2 à 3 fois.", s:"Cours « Tissu sanguin », univ. Tiaret"},
+ {t:"fl", q:"Neutrophilie chez un adulte fébrile : quelle cause est la plus fréquente ?", o:["Une infection bactérienne","Une allergie","Une parasitose","Une infection virale"], a:0, e:"Une neutrophilie oriente d'abord vers une infection bactérienne. L'éosinophilie oriente vers une allergie ou une parasitose, l'hyperlymphocytose vers une infection virale.", s:"Cours d'hématologie, connaissance générale"},
+ {t:"fl", q:"Éosinophilie : quelles orientations classiques ?", o:["Allergie ou parasitose","Infection bactérienne aiguë","Carence en fer","Hémophilie"], a:0, e:"Les deux grandes causes à citer : les allergies et les parasitoses (helminthes surtout).", s:"Cours d'hématologie, connaissance générale"},
+ {t:"fl", q:"Hyperlymphocytose avec des lymphocytes atypiques (alarme LYM AT) chez un adolescent : que suspecter ?", o:["Une infection virale (par ex. mononucléose)","Une carence en vitamine B12","Une hémophilie","Une allergie"], a:0, e:"Les lymphocytes activés (atypiques, hyperbasophiles) se voient dans les infections virales, typiquement la mononucléose infectieuse.", s:"FP 9 et cours d'hématologie"},
+ {t:"hemo", q:"Selon la définition habituelle, à partir de quelle hémoglobine parle-t-on d'anémie chez l'homme adulte ?", o:["< 130 g/L","< 160 g/L","< 100 g/L","< 120 g/L pour tous"], a:0, e:"Anémie : Hb < 130 g/L chez l'homme, < 120 g/L chez la femme (seuils différents chez l'enfant).", s:"Laboratoires Maymat, « Diagnostic des anémies »"},
+ {t:"hemo", q:"Anémie microcytaire hypochrome : quelle est la cause la plus fréquente ?", o:["La carence en fer (carence martiale)","La carence en vitamine B12","L'hémolyse","L'insuffisance rénale"], a:0, e:"Microcytose + hypochromie : penser d'abord carence martiale (saignements chroniques, apports insuffisants…). La thalassémie donne plutôt une microcytose normochrome.", s:"Laboratoires Maymat, « Diagnostic des anémies »"},
+ {t:"hemo", q:"Anémie macrocytaire : quelles carences rechercher en premier ?", o:["Vitamine B12 et folates","Fer et zinc","Vitamine C et D","Calcium et magnésium"], a:0, e:"Macrocytose : carence en B12 ou en folates (l'alcool est aussi une cause classique de macrocytose).", s:"Laboratoires Maymat, « Diagnostic des anémies »"},
+ {t:"hemo", q:"Anémie avec des réticulocytes nettement élevés : comment la qualifie-t-on ?", o:["Régénérative : la moelle compense (hémorragie, hémolyse)","Arégénérative : la moelle ne répond pas","Microcytaire","Macrocytaire"], a:0, e:"Réticulocytes élevés (au-delà de 100–120 ×10⁹/L selon les sources) : anémie régénérative. Bas : arégénérative, origine centrale.", s:"Laboratoires Maymat ; FP 9 (réf. 10–120 ×10⁹/L)"},
+ {t:"hemo", q:"Ht = 0,42 L/L et GR = 4,7 ×10¹²/L. Quel est le VGM ?", o:["89 fL","11 fL","197 fL","8,9 fL"], a:0, e:"VGM (fL) = Ht (L/L) ÷ GR (×10¹²/L) × 1000 = 0,42 ÷ 4,7 × 1000 ≈ 89 fL. Normal chez l'adulte.", s:"Formules des constantes érythrocytaires (FP 9 pour les unités)"},
+ {t:"hemo", q:"Hb = 140 g/L et Ht = 0,42 L/L. Quelle est la CCMH ?", o:["333 g/L","59 g/L","29,8 pg","0,3 g/L"], a:0, e:"CCMH (g/L) = Hb (g/L) ÷ Ht (L/L) = 140 ÷ 0,42 ≈ 333 g/L. Normal (310–365).", s:"Formules des constantes érythrocytaires (FP 9)"},
+ {t:"hemo", q:"Hb = 140 g/L et GR = 4,7 ×10¹²/L. Quelle est la TCMH ?", o:["29,8 pg","333 g/L","89 fL","3,0 pg"], a:0, e:"TCMH (pg) = Hb (g/L) ÷ GR (×10¹²/L) = 140 ÷ 4,7 ≈ 29,8 pg.", s:"Formules des constantes érythrocytaires (FP 9)"},
+ {t:"hemo", q:"Sur quel tube prélève-t-on un hémogramme ?", o:["EDTA (bouchon violet)","Citrate (bouchon bleu)","Tube sec","Héparine"], a:0, e:"Hémogramme : sang total sur EDTA. Le citrate est réservé à l'hémostase.", s:"Cours d'hématologie, connaissance générale"},
+ {t:"hemost", q:"Sur quel tube prélève-t-on un bilan d'hémostase (TQ, TCA) ?", o:["Citrate de sodium 3,2 %, 1 volume pour 9 volumes de sang, tube bien rempli","EDTA","Tube sec avec gel","Héparine de lithium"], a:0, e:"Le rapport 1/9 doit être respecté : un tube mal rempli fausse les temps de coagulation.", s:"Biomnis, « Focus TCA »"},
+ {t:"hemost", q:"Le TQ explore principalement…", o:["la voie extrinsèque (facteur VII) et la voie commune (X, V, II, fibrinogène)","la voie intrinsèque (XII, XI, IX, VIII)","l'hémostase primaire","la fibrinolyse"], a:0, e:"TQ : facteur tissulaire + facteur VII, puis voie commune.", s:"UNF3S, cours d'hémostase"},
+ {t:"hemost", q:"Le TCA (ou TCK) explore principalement…", o:["la voie intrinsèque (XII, XI, IX, VIII) et la voie commune","le facteur VII seul","les plaquettes","le fibrinogène seul"], a:0, e:"Le TCA est sensible aux déficits en VIII, IX, XI et XII, et à l'héparine.", s:"Biomnis, « Focus TCA »"},
+ {t:"hemost", q:"À partir de quel rapport temps malade / temps témoin un TCA est-il considéré comme allongé ?", o:["> 1,2","> 2","> 0,8","> 5"], a:0, e:"Un rapport M/T supérieur à 1,2 est considéré comme anormal.", s:"UNF3S ; Biomnis, « Focus TCA »"},
+ {t:"hemost", q:"TCA allongé isolé (TQ normal) : quelles orientations ?", o:["Déficit en VIII, IX ou XI (hémophilie), anticoagulant circulant ou héparine","Déficit en facteur VII","Carence en fer","Thrombopénie"], a:0, e:"TQ allongé isolé : plutôt facteur VII. TQ et TCA allongés : voie commune (II, V, X) ou déficit combiné.", s:"UNF3S, cours d'hémostase"},
+ {t:"hemost", q:"TCA allongé corrigé par l'ajout de plasma normal (TCA corrigé) : que conclure ?", o:["Un déficit en facteur","Un anticoagulant circulant","Une erreur de tube","Rien"], a:0, e:"Le plasma normal apporte le facteur manquant : l'allongement se corrige. S'il ne se corrige pas, on évoque un inhibiteur (anticoagulant circulant).", s:"UNF3S, cours d'hémostase ; FP 23"},
+ {t:"hemost", q:"À quoi sert l'INR ?", o:["À la surveillance des traitements par AVK","À la surveillance de l'héparine","Au diagnostic d'hémophilie","Au comptage des plaquettes"], a:0, e:"L'INR, calculé à partir du TQ, est réservé à la surveillance des antivitamines K.", s:"UNF3S, cours d'hémostase"},
+ {t:"hemost", q:"Quel traitement anticoagulant allonge le TCA et se surveille classiquement avec lui ?", o:["L'héparine non fractionnée","Les AVK","L'aspirine","La vitamine K"], a:0, e:"L'héparine non fractionnée allonge le TCA ; les AVK se surveillent par l'INR.", s:"Biomnis, « Focus TCA »"},
+ {t:"myco", q:"Aspect de Candida tropicalis sur CandiSelect 4 ?", o:["Bleu turquoise intense, colonies lisses et rondes","Rose à violet","Turquoise pâle, plates, en « œil de poisson »","Bleu, rugueuses, irrégulières"], a:0, e:"Les trois espèces bleues se distinguent par l'aspect : tropicalis lisse et turquoise intense, glabrata plate et pâle en « œil de poisson », krusei rugueuse et irrégulière.", s:"Fiche CandiSelect (Medtraining) ; AT 10"},
+ {t:"myco", q:"Aspect de Candida glabrata sur CandiSelect 4 ?", o:["Turquoise pâle, plates et brillantes, souvent en « œil de poisson »","Rose à violet","Bleu turquoise intense, lisses et rondes","Bleu, rugueuses, irrégulières"], a:0, e:"C. glabrata : petites colonies plates, brillantes, turquoise pâle, avec un centre plus foncé (« œil de poisson »).", s:"Fiche CandiSelect (Medtraining) ; AT 10"},
+ {t:"myco", q:"Test de filamentation (blastèse) : conditions et résultat positif ?", o:["Sérum, 37 °C, 3 h maximum : tubes germinatifs sans étranglement à la base → C. albicans","Sabouraud, 30 °C, 48 h : colonies blanches","Eau distillée, 4 °C, 24 h : levures rondes","Gélose au sang, 37 °C, 18 h : hémolyse"], a:0, e:"Au-delà de 3 h, C. tropicalis peut former des pseudo-filaments trompeurs (avec un étranglement à la base).", s:"Microbeonline, « Germ tube test »"},
+ {t:"myco", q:"À l'état frais d'un prélèvement vaginal, quel aspect évoque une candidose ?", o:["Levures bourgeonnantes, parfois avec des pseudo-filaments","Bacilles à Gram négatif","Trichomonas mobiles","Cocci en chaînettes"], a:0, e:"Les levures sont ovoïdes, bourgeonnantes ; la présence de filaments est en faveur d'une colonisation active.", s:"AT 10 et cours de mycologie"}
+];
+
+// ---------- Quiz engine ----------
+const quizEl = document.getElementById("quiz");
+const chipsEl = document.getElementById("chips");
+let theme = "fl", deck = [], idx = 0, score = 0, misses = [], answered = false;
+
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function renderChips(){
+  const list = [["fl"],["hemo"],["hemost"],["myco"],["all"]];
+  chipsEl.innerHTML = list.map(([k]) => {
+    const n = k==="all" ? Q.length : Q.filter(q=>q.t===k).length;
+    const label = k==="all" ? "Tout mélangé" : THEMES[k];
+    return `<button class="chip" aria-pressed="${k===theme}" data-k="${k}">${label}<span class="n">${n}</span></button>`;
+  }).join("");
+  chipsEl.querySelectorAll(".chip").forEach(b => b.onclick = () => { theme = b.dataset.k; renderChips(); start(); });
+}
+
+function start(list){
+  const pool = list || (theme==="all" ? Q : Q.filter(q=>q.t===theme));
+  deck = shuffle(pool).map(q => {
+    const order = shuffle(q.o.map((_,i)=>i));
+    return {...q, order};
+  });
+  idx = 0; score = 0; misses = []; renderQ();
+}
+
+function renderQ(){
+  answered = false;
+  const q = deck[idx];
+  const pct = Math.round(idx/deck.length*100);
+  quizEl.innerHTML = `
+    <div class="meta"><span>Question <b>${idx+1}</b> / <b>${deck.length}</b></span><span>Score <b>${score}</b></span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div><span class="tag">${THEMES[q.t]}</span></div>
+    <p class="q">${esc(q.q)}</p>
+    <div class="opts">${q.order.map((oi,pos)=>`<button class="opt" data-oi="${oi}"><span class="k">${"ABCD"[pos]}</span><span>${esc(q.o[oi])}</span></button>`).join("")}</div>
+    <div id="fb"></div>`;
+  quizEl.querySelectorAll(".opt").forEach(b => b.onclick = () => choose(+b.dataset.oi));
+}
+
+function choose(oi){
+  if(answered) return; answered = true;
+  const q = deck[idx], good = oi === q.a;
+  if(good) score++; else misses.push(q);
+  logTheme(q.t, good?1:0, 1); rec("q", q.q, good);
+  quizEl.querySelectorAll(".opt").forEach(b => {
+    const v = +b.dataset.oi; b.disabled = true;
+    if(v===q.a) b.classList.add("right"); else if(v===oi) b.classList.add("wrong");
+  });
+  const last = idx === deck.length-1;
+  document.getElementById("fb").innerHTML = `
+    <div class="explain ${good?"ok":"ko"}">
+      <strong>${good?"Bonne réponse.":"Pas tout à fait. Bonne réponse : "+esc(q.o[q.a])}</strong>
+      <span>${esc(q.e)}</span>
+      <span class="src">À revoir dans : ${esc(q.s)}</span>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="next">${last?"Voir mon résultat":"Question suivante"}</button></div>`;
+  quizEl.querySelector(".meta b:last-child").textContent = score;
+  const nx = document.getElementById("next"); nx.focus();
+  nx.onclick = () => { if(last) renderEnd(); else { idx++; renderQ(); } };
+}
+
+function renderEnd(){
+  const total = deck.length, pct = Math.round(score/total*100);
+  logAct("quiz"); QS.hist.push({d:dkey(new Date()), s:score, n:total, t:theme}); persist("ilyan-hemato-quiz-v1",QS);
+  const byT = {};
+  deck.forEach(q => { byT[q.t] = byT[q.t] || [0,0]; byT[q.t][1]++; });
+  deck.forEach(q => { if(!misses.includes(q)) byT[q.t][0]++; });
+  const verdict = pct>=85 ? "Très bien, c'est acquis." : pct>=65 ? "Bien. Relis les erreurs ci-dessous puis refais-les." : "À retravailler : relis les fiches indiquées, puis refais le quiz.";
+  quizEl.innerHTML = `
+    <div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div><p class="eyebrow">Résultat</p><p class="score">${score}/${total}</p></div>
+      <p style="max-width:40ch">${verdict}</p>
+    </div>
+    <div class="themes">${Object.entries(byT).map(([k,[g,n]])=>`<div><span>${THEMES[k]}</span><span>${g}/${n}</span></div>`).join("")}</div>
+    <div class="row">
+      ${misses.length?`<button class="btn" id="redo">Refaire mes ${misses.length} erreur${misses.length>1?"s":""}</button>`:""}
+      <button class="btn ghost" id="again">Recommencer ce thème</button>
+    </div>
+    ${misses.length?`<div class="miss"><h3>Mes erreurs</h3><ul>${misses.map(q=>`<li><span>${esc(q.q)}</span><span class="ok-t">${esc(q.o[q.a])}</span><span class="src">${esc(q.e)} · ${esc(q.s)}</span></li>`).join("")}</ul></div>`:""}`;
+  const r = document.getElementById("redo"); if(r) r.onclick = () => start(misses.slice());
+  document.getElementById("again").onclick = () => start();
+}
+
+renderChips(); start();
+
+// ---------- Cases ----------
+const CATS = ["GN","Lymphocytes","Monocytes","GE","GB"];
+const TERMS = {
+  Leucocytes:["Normal","Leucopénie","Hyperleucocytose"],
+  GN:["Normal","Neutropénie","Neutrophilie"],
+  Lymphocytes:["Normal","Lymphopénie","Hyperlymphocytose"],
+  Monocytes:["Normal","Monocytopénie","Hypermonocytose"],
+  GE:["Normal","Diminué","Éosinophilie"],
+  GB:["Normal","Diminué","Basophilie"]
+};
+const CASES = [
+  { title:"Cas 1 · Homme, 45 ans", ctx:"Fièvre depuis 3 jours. Hémogramme : leucocytes 12,5 ×10⁹/L, alarme sur la population des neutrophiles. Formule manuelle sur 200 leucocytes.",
+    total:200, leuco:12.5, refs:{Leucocytes:"4 – 11",GN:"1,4 – 7,7",Lymphocytes:"1 – 4,8",Monocytes:"0,18 – 1",GE:"0,02 – 0,63",GB:"0 – 0,11"}, refLabel:"Homme 15–69 ans",
+    counts:{GN:158,Lymphocytes:30,Monocytes:8,GE:3,GB:1},
+    sol:{GN:[79,9.9,"Neutrophilie"],Lymphocytes:[15,1.9,"Normal"],Monocytes:[4,0.5,"Normal"],GE:[1.5,0.2,"Normal"],GB:[0.5,0.1,"Normal"],Leucocytes:"Hyperleucocytose"},
+    synth:"Hyperleucocytose associée à une neutrophilie. Le reste de la formule est normal en valeurs absolues."},
+  { title:"Cas 2 · Femme, 25 ans", ctx:"Fatigue. Hémogramme : leucocytes 3,2 ×10⁹/L. Formule manuelle sur 100 leucocytes.",
+    total:100, leuco:3.2, refs:{Leucocytes:"3,8 – 11",GN:"1,4 – 7,7",Lymphocytes:"1 – 4,8",Monocytes:"0,15 – 1",GE:"0,02 – 0,58",GB:"0 – 0,11"}, refLabel:"Femme 15–69 ans",
+    counts:{GN:30,Lymphocytes:60,Monocytes:7,GE:2,GB:1},
+    sol:{GN:[30,1.0,"Neutropénie"],Lymphocytes:[60,1.9,"Normal"],Monocytes:[7,0.2,"Normal"],GE:[2,0.1,"Normal"],GB:[1,0.0,"Normal"],Leucocytes:"Leucopénie"},
+    synth:"Leucopénie associée à une neutropénie. Piège : 60 % de lymphocytes semble élevé, mais la valeur absolue (1,9 ×10⁹/L) est normale. Il n'y a pas d'hyperlymphocytose."},
+  { title:"Cas 3 · Homme, 72 ans", ctx:"Bilan de routine. Hémogramme : leucocytes 15,0 ×10⁹/L, alarme LYM AT. Formule manuelle sur 200 leucocytes. Attention à la tranche d'âge des valeurs de référence.",
+    total:200, leuco:15.0, refs:{Leucocytes:"3,8 – 10",GN:"1,6 – 5,9",Lymphocytes:"1,07 – 4,1",Monocytes:"0,23 – 0,71",GE:"0,03 – 0,5",GB:"0 – 0,09"}, refLabel:"Homme > 70 ans",
+    counts:{GN:61,Lymphocytes:127,Monocytes:8,GE:4,GB:0},
+    sol:{GN:[30.5,4.6,"Normal"],Lymphocytes:[63.5,9.5,"Hyperlymphocytose"],Monocytes:[4,0.6,"Normal"],GE:[2,0.3,"Normal"],GB:[0,0.0,"Normal"],Leucocytes:"Hyperleucocytose"},
+    synth:"Hyperleucocytose associée à une hyperlymphocytose. L'alarme LYM AT impose de rechercher des lymphocytes atypiques sur le frottis et de le signaler dans la conclusion."}
+];
+
+function num(v){ const n = parseFloat(String(v).replace(",",".").trim()); return isNaN(n)?null:n; }
+function fr(n,d=1){ return n.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+const casesEl = document.getElementById("cases");
+function caseHTML(c,ci){ return `
+  <article class="card" id="case${ci}">
+    <div class="case-head"><h2>${c.title}</h2><p>${c.ctx}</p><p class="src">Références utilisées : ${c.refLabel} (FP 9), en ×10⁹/L</p></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Cellules</th><th>Compté</th><th>VR (%)</th><th>VA (×10⁹/L)</th><th>Références</th><th>Interprétation</th></tr></thead>
+      <tbody>
+        <tr><td><b>Leucocytes</b></td><td class="num">${c.total}</td><td class="num">100</td><td class="num">${fr(c.leuco)}</td><td class="ref">${c.refs.Leucocytes}</td>
+          <td><select id="c${ci}-Leucocytes-i" aria-label="Interprétation leucocytes"><option value="">…</option>${TERMS.Leucocytes.map(t=>`<option>${t}</option>`).join("")}</select></td></tr>
+        ${CATS.map(k=>`<tr><td>${k}</td><td class="num">${c.counts[k]}</td>
+          <td><input id="c${ci}-${k}-vr" inputmode="decimal" aria-label="VR ${k}"></td>
+          <td><input id="c${ci}-${k}-va" inputmode="decimal" aria-label="VA ${k}"></td>
+          <td class="ref">${c.refs[k]}</td>
+          <td><select id="c${ci}-${k}-i" aria-label="Interprétation ${k}"><option value="">…</option>${TERMS[k].map(t=>`<option>${t}</option>`).join("")}</select></td></tr>`).join("")}
+      </tbody></table></div>
+    <label for="c${ci}-syn"><b>Ta phrase de synthèse</b></label>
+    <textarea id="c${ci}-syn" placeholder="Ex. : Leucopénie associée à …"></textarea>
+    <div class="row"><button class="btn" data-check="${ci}">Vérifier mes réponses</button><button class="btn ghost" data-show="${ci}">Voir la correction</button><span class="src" id="c${ci}-res"></span></div>
+    <div id="c${ci}-sol"></div>
+  </article>`; }
+casesEl.innerHTML = CASES.map(caseHTML).join("");
+
+// Cas aléatoire
+const REFN = {
+  H:{label:"Homme 15–69 ans", Leucocytes:[4,11], GN:[1.4,7.7], Lymphocytes:[1,4.8], Monocytes:[0.18,1], GE:[0.02,0.63], GB:[0,0.11]},
+  F:{label:"Femme 15–69 ans", Leucocytes:[3.8,11], GN:[1.4,7.7], Lymphocytes:[1,4.8], Monocytes:[0.15,1], GE:[0.02,0.58], GB:[0,0.11]}
+};
+const PROFILES = [
+  {ctx:"Bilan de santé systématique.", L:[5,9.5], GN:[50,68], M:[3,8], GE:[1.5,3], GB:[0,1]},
+  {ctx:"Fièvre et toux depuis 4 jours.", L:[12,19], GN:[78,88], M:[3,7], GE:[1.5,2.5], GB:[0,0.5]},
+  {ctx:"Fatigue et ganglions cervicaux.", L:[11,18], GN:[18,32], M:[3,7], GE:[1.5,3], GB:[0,1]},
+  {ctx:"Fatigue, infections ORL à répétition.", L:[2.5,3.6], GN:[22,38], M:[5,9], GE:[2.5,4], GB:[0,1]},
+  {ctx:"Prurit, retour d'un séjour en zone tropicale.", L:[8,11], GN:[45,55], M:[4,8], GE:[10,18], GB:[0,1]},
+  {ctx:"Infection en cours de guérison.", L:[9,13], GN:[60,68], M:[11,16], GE:[1.5,3], GB:[0,1]}
+];
+const rr=(a,b)=>a+Math.random()*(b-a);
+const r1=x=>Math.round(x*10+1e-9)/10;
+const fmtR=r=>r.map(x=>x.toLocaleString("fr-FR",{maximumFractionDigits:2})).join(" – ");
+const LOWT={Leucocytes:"Leucopénie",GN:"Neutropénie",Lymphocytes:"Lymphopénie",Monocytes:"Monocytopénie",GE:"Diminué",GB:"Diminué"};
+const HIGHT={Leucocytes:"Hyperleucocytose",GN:"Neutrophilie",Lymphocytes:"Hyperlymphocytose",Monocytes:"Hypermonocytose",GE:"Éosinophilie",GB:"Basophilie"};
+const PHR={Neutrophilie:"une neutrophilie",Neutropénie:"une neutropénie",Hyperlymphocytose:"une hyperlymphocytose",Lymphopénie:"une lymphopénie",Hypermonocytose:"une hypermonocytose",Monocytopénie:"une monocytopénie",Éosinophilie:"une éosinophilie",Basophilie:"une basophilie"};
+function interp(k,v,ref){ return v<ref[k][0]?LOWT[k]:v>ref[k][1]?HIGHT[k]:"Normal"; }
+function makeRandom(){
+  const sex=Math.random()<.5?"H":"F", ref=REFN[sex], pr=PROFILES[Math.floor(Math.random()*PROFILES.length)];
+  const total=Math.random()<.5?100:200, leuco=r1(rr(pr.L[0],pr.L[1]));
+  const counts={}; let sum=0;
+  [["GN","GN"],["Monocytes","M"],["GE","GE"],["GB","GB"]].forEach(([k,pk])=>{counts[k]=Math.round(rr(pr[pk][0],pr[pk][1])*total/100);sum+=counts[k];});
+  counts.Lymphocytes=total-sum;
+  const sol={}, ab=[];
+  CATS.forEach(k=>{const vr=Math.round(counts[k]/total*200)/2; const va=r1(vr*leuco/100); const it=interp(k,va,ref); sol[k]=[vr,va,it]; if(it!=="Normal") ab.push(it==="Diminué"?`des ${k} diminués`:PHR[it]);});
+  sol.Leucocytes=interp("Leucocytes",leuco,ref);
+  const age=sex==="H"?Math.floor(rr(18,65)):Math.floor(rr(18,65));
+  let synth;
+  if(sol.Leucocytes==="Normal"&&!ab.length) synth="Numération leucocytaire et formule leucocytaire normales.";
+  else synth=(sol.Leucocytes==="Normal"?"Numération leucocytaire normale":sol.Leucocytes)+(ab.length?" associée à "+ab.join(" et "):" sans anomalie de la formule en valeur absolue")+".";
+  const refs={}; ["Leucocytes",...CATS].forEach(k=>refs[k]=fmtR(ref[k]));
+  return {title:`Cas aléatoire · ${sex==="H"?"Homme":"Femme"}, ${age} ans`, ctx:`${pr.ctx} Leucocytes ${fr(leuco)} ×10⁹/L. Formule manuelle sur ${total} leucocytes.`, total, leuco, refs, refLabel:ref.label, counts, sol, synth};
+}
+const RAND=CASES.length;
+function newRandom(){ CASES[RAND]=makeRandom(); document.getElementById("rand-zone").innerHTML=caseHTML(CASES[RAND],RAND); }
+document.getElementById("rand-new").onclick=newRandom;
+newRandom();
+
+function check(ci, reveal){
+  const c = CASES[ci]; let good = 0, n = 0;
+  const mark = (el, ok, solTxt) => {
+    el.classList.remove("good","badf"); el.classList.add(ok?"good":"badf"); n++; if(ok) good++;
+    const td = el.parentElement; let s = td.querySelector(".sol");
+    if(reveal){ if(!s){ s = document.createElement("span"); s.className="sol"; td.appendChild(s); } s.textContent = solTxt; }
+  };
+  CATS.forEach(k => {
+    const [vr,va,it] = c.sol[k];
+    const vrEl = document.getElementById(`c${ci}-${k}-vr`), vaEl = document.getElementById(`c${ci}-${k}-va`), iEl = document.getElementById(`c${ci}-${k}-i`);
+    const vrv = num(vrEl.value), vav = num(vaEl.value);
+    const b1 = vrv!==null && Math.abs(vrv-vr)<0.01, b2 = vav!==null && Math.abs(vav-va)<0.01, b3 = iEl.value===it;
+    mark(vrEl, b1, fr(vr, vr%1?1:0)+" %");
+    mark(vaEl, b2, fr(va));
+    mark(iEl, b3, it);
+    if(!reveal){ rec("cas","vr",b1); rec("cas","va",b2); rec("cas","it",b3); }
+  });
+  const lEl = document.getElementById(`c${ci}-Leucocytes-i`);
+  mark(lEl, lEl.value===c.sol.Leucocytes, c.sol.Leucocytes);
+  if(!reveal) rec("cas","it",lEl.value===c.sol.Leucocytes);
+  document.getElementById(`c${ci}-res`).textContent = `${good} / ${n} cases justes`;
+  if(!reveal) logAct("cas","fl",good,n);
+  if(reveal){
+    const calc = CATS.map(k => `${k} : ${c.counts[k]} ÷ ${c.total} × 100 = ${fr(c.sol[k][0], c.sol[k][0]%1?1:0)} % → ${fr(c.sol[k][0], c.sol[k][0]%1?1:0)} × ${fr(c.leuco)} ÷ 100 = ${fr(c.sol[k][1])}`).join("<br>");
+    document.getElementById(`c${ci}-sol`).innerHTML = `<div class="answer"><b>Correction</b><span class="src" style="font-family:var(--f-mono)">${calc}</span><span><b>Synthèse attendue :</b> ${c.synth}</span></div>`;
+  }
+}
+document.getElementById("p-cas").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.check!==undefined) check(+b.dataset.check, false);
+  if(b.dataset.show!==undefined) check(+b.dataset.show, true);
+});
+
+
+// ---------- Cartes mémoire ----------
+const CARDS=[];
+function C(t,q,a){CARDS.push({id:t+"|"+q,t,q,a});}
+C("fl","Coloration du frottis pour la formule ?","May-Grünwald Giemsa (MGG)");
+C("fl","Deux raisons de faire une formule manuelle ?","Alarmes de l'automate ; habilitation d'un technicien");
+C("fl","Combien de leucocytes compter ?","100 ou 200");
+C("fl","À quoi sert l'objectif x40 ?","Juger la qualité du frottis et choisir une zone où les hématies ne se chevauchent pas");
+C("fl","Où sont les grandes cellules sur le frottis ?","Sur les bords et aux extrémités (les petites au centre)");
+C("fl","Formule de la valeur relative ?","VR (%) = nombre compté dans la catégorie ÷ total compté × 100, arrondie à 0,5 près");
+C("fl","Formule de la valeur absolue ?","VA (×10⁹/L) = VR × leucocytose ÷ 100, arrondie à 0,1 près");
+C("fl","Que vérifier après les VR ?","Que la somme des 5 pourcentages fait 100 %");
+C("fl","On interprète sur quelle valeur ?","La valeur absolue, comparée aux références de l'âge et du sexe");
+C("fl","GN augmentés / diminués ?","Neutrophilie / neutropénie");
+C("fl","Lymphocytes augmentés / diminués ?","Hyperlymphocytose / lymphopénie");
+C("fl","Monocytes augmentés / diminués ?","Hypermonocytose / monocytopénie");
+C("fl","GE et GB augmentés ?","Éosinophilie ; basophilie");
+C("fl","Leucocytes augmentés / diminués ?","Hyperleucocytose / leucopénie");
+C("fl","Érythroblastes dans la formule ?","Comptés hors des 100 %, en % ; si > 5 %, corriger la numération des leucocytes");
+C("fl","Cellules immatures dans la formule ?","Comptées et incluses dans les 100 %");
+C("fl","Modèle de phrase de synthèse ?","« [état des leucocytes] associée à [anomalies de la formule] »");
+C("fl","Réf. GN, homme 15–69 ans ?","1,4 – 7,7 ×10⁹/L");
+C("fl","Réf. lymphocytes, adulte 15–69 ans ?","1 – 4,8 ×10⁹/L");
+C("fl","Réf. leucocytes, homme 15–69 ans ?","4 – 11 ×10⁹/L (femme : 3,8 – 11)");
+C("fl","Causes classiques d'une neutrophilie ?","Infection bactérienne (aussi inflammation, corticoïdes)");
+C("fl","Causes classiques d'une éosinophilie ?","Allergie, parasitose");
+C("hemo","Les 4 parties du compte rendu d'étude de cas ?","Analyse de la feuille d'hémogramme, examen cytologique, tableau de résultats, conclusion");
+C("hemo","Que signifie le « s » sur la feuille ?","Données hétérogènes : alarme, faire un frottis MGG");
+C("hemo","Conversion g/dL → g/L ?","Multiplier par 10");
+C("hemo","IDR > 15 % ?","Anisocytose (attention à la double population si VGM normal)");
+C("hemo","Taille / forme / couleur anormales des GR ?","Anisocytose / poïkilocytose / hypochromie, anisochromie ou polychromatophilie");
+C("hemo","Plaquettes normales par champ à x1000 ?","10 à 15");
+C("hemo","Thrombopénie : que chercher ?","Des agrégats plaquettaires (bords du frottis) : fausse thrombopénie s'il y en a");
+C("hemo","CCMH > 37 g/dL ?","Agglutinine froide (repasser après 1 h à 37 °C) ou plasma lactescent");
+C("hemo","Formule du VGM ?","Ht (L/L) ÷ GR (×10¹²/L) × 1000, en fL");
+C("hemo","Formule de la CCMH ?","Hb (g/L) ÷ Ht (L/L), en g/L");
+C("hemo","Formule de la TCMH ?","Hb (g/L) ÷ GR (×10¹²/L), en pg");
+C("hemo","Anémie microcytaire hypochrome ?","Penser d'abord à une carence en fer");
+C("hemo","Anémie macrocytaire ?","Carence en vitamine B12 ou en folates (ou alcool)");
+C("hemo","Tube de l'hémogramme ?","EDTA (bouchon violet)");
+C("hemost","Tube de l'hémostase ?","Citrate de sodium 3,2 %, 1 volume pour 9 volumes de sang, bien rempli");
+C("hemost","Voies explorées par le TQ ?","Extrinsèque (VII) + commune (X, V, II, fibrinogène)");
+C("hemost","Voies explorées par le TCA ?","Intrinsèque (XII, XI, IX, VIII) + commune");
+C("hemost","Incubations FP 23 ?","TT et TQ : 60 s ; TCA, TCA corrigé, TCK : 180 s");
+C("hemost","Réactifs déclenchants FP 23 ?","TQ : 100 µL STA-Neoptimal ; TCA/TCK : 50 µL STA-CaCl2 ; TT : 50 µL STA-Thrombin");
+C("hemost","TCA corrigé : composition ?","25 µL plasma patient + 25 µL plasma normal, 2 min avant le réactif");
+C("hemost","TCA corrigé normalisé ?","Déficit en facteur (sinon : anticoagulant circulant)");
+C("hemost","TCA allongé si M/T > ?","1,2");
+C("hemost","INR : pour quoi ?","Surveiller un traitement par AVK");
+C("myco","C. albicans sur CandiSelect 4 ?","Colonies roses à violettes (hexosaminidase)");
+C("myco","C. tropicalis sur CandiSelect 4 ?","Bleu turquoise intense, lisses, rondes");
+C("myco","C. glabrata sur CandiSelect 4 ?","Turquoise pâle, plates, brillantes, « œil de poisson »");
+C("myco","C. krusei sur CandiSelect 4 ?","Bleu turquoise, rugueuses (R), irrégulières");
+C("myco","Confirmation rapide de C. albicans ?","Bichro-latex albicans (agglutination) ou test de filamentation (sérum, 37 °C, 3 h)");
+C("myco","Milieu d'isolement des levures du PV ?","Sabouraud + chloramphénicol");
+let LB={};try{LB=JSON.parse(localStorage.getItem("ilyan-hemato-cards-v1")||"{}")||{};}catch(e){LB={};}
+const box=id=>LB[id]||1;
+let fcTheme="all", fc=null;
+function setBox(id,b){LB[id]=Math.max(1,Math.min(5,b));try{localStorage.setItem("ilyan-hemato-cards-v1",JSON.stringify(LB));}catch(e){}}
+function cardsOf(t){return t==="all"?CARDS:CARDS.filter(c=>c.t===t);}
+function drawFcChips(){const L=[["all","Toutes"],...Object.entries(THEMES)];
+  document.getElementById("fc-chips").innerHTML=L.map(([k,n])=>`<button class="chip" aria-pressed="${k===fcTheme}" data-k="${k}">${n}<span class="n">${cardsOf(k).length}</span></button>`).join("");
+  document.querySelectorAll("#fc-chips .chip").forEach(b=>b.onclick=()=>{fcTheme=b.dataset.k;drawFcChips();fcStart();});}
+function drawBoxes(){const n=[0,0,0,0,0];cardsOf(fcTheme).forEach(c=>n[box(c.id)-1]++);
+  const lab=["à apprendre","en cours","presque","acquises","maîtrisées"];
+  document.getElementById("fc-boxes").innerHTML=n.map((x,i)=>`<div><b>${x}</b><small>Boîte ${i+1}<br>${lab[i]}</small></div>`).join("");}
+function fcStart(){const list=shuffle(cardsOf(fcTheme)).sort((a,b)=>box(a.id)-box(b.id));fc={deck:list.slice(0,12),i:0,ok:0};drawBoxes();fcShow(false);}
+function fcShow(flipped){const z=document.getElementById("fc-zone");
+  if(fc.i>=fc.deck.length){logAct("cartes");z.innerHTML=`<div class="card"><p class="score">${fc.ok}/${fc.deck.length}</p><p>cartes sues dans cette série.</p><div class="row"><button class="btn" id="fc-again">Nouvelle série</button></div></div>`;document.getElementById("fc-again").onclick=fcStart;drawBoxes();return;}
+  const c=fc.deck[fc.i];
+  z.innerHTML=`<div class="meta"><span>Carte <b>${fc.i+1}</b> / <b>${fc.deck.length}</b> · boîte ${box(c.id)}</span><span class="tag">${THEMES[c.t]}</span></div>
+   <div class="flash${flipped?" back":""}" id="fc-card" role="button" tabindex="0"><div><div class="w">${esc(flipped?c.a:c.q)}</div><div class="hint">${flipped?"Réponse":"Touche la carte pour voir la réponse"}</div></div></div>
+   ${flipped?`<div class="row"><button class="btn ok" id="fc-yes">Je savais</button><button class="btn ko" id="fc-no">À revoir</button></div>`:""}`;
+  const card=document.getElementById("fc-card");const flip=()=>{if(!flipped)fcShow(true);};card.onclick=flip;card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}};
+  if(flipped){document.getElementById("fc-yes").onclick=()=>{setBox(c.id,box(c.id)+1);fc.ok++;logTheme(c.t,1,1);rec("c",c.id,true);fc.i++;drawBoxes();fcShow(false);};
+    document.getElementById("fc-no").onclick=()=>{setBox(c.id,1);logTheme(c.t,0,1);rec("c",c.id,false);fc.i++;drawBoxes();fcShow(false);};document.getElementById("fc-yes").focus();}}
+drawFcChips();fcStart();
+
+// ---------- Reconnaître les cellules ----------
+const CELLS=["Polynucléaire neutrophile","Polynucléaire éosinophile","Polynucléaire basophile","Lymphocyte","Monocyte","Érythroblaste","Blaste","Plaquette"];
+const CDESC=[
+ [0,"10–12 µm. Noyau découpé en 3 ou 4 lobes reliés par de fins ponts de chromatine. Cytoplasme rosé, fines granulations beige-rosé.","Noyau polylobé + fines granulations neutres : GN. C'est la cellule la plus nombreuse chez l'adulte."],
+ [0,"Cellule ronde, cytoplasme clair légèrement rosé, noyau en « bâtonnet » ou à 2 à 5 segments, sans grosses granulations colorées.","Noyau segmenté sans grosses granulations : GN (un noyau non segmenté en bâtonnet correspond à un GN jeune)."],
+ [1,"12–14 µm. Noyau à deux lobes « en lunettes ». Cytoplasme rempli de grosses granulations rondes rouge-orangé, bien séparées.","Grosses granulations orangées + noyau bilobé : GE."],
+ [1,"Cellule un peu plus grande qu'un GN, granulations nombreuses, brillantes, couleur orange vif, qui ne masquent pas le noyau.","Granulations orange (acidophiles) : GE. Elles ne cachent pas le noyau, contrairement au GB."],
+ [2,"8–10 µm. Grosses granulations violet très foncé, irrégulières, qui recouvrent le noyau au point de le rendre peu visible.","Granulations noir-violet qui masquent le noyau : GB, la plus rare des cellules (0 à 1 %)."],
+ [3,"Taille d'une hématie environ (7–9 µm). Noyau rond, chromatine dense en mottes, occupant presque toute la cellule. Fin liseré de cytoplasme bleu ciel.","Petit lymphocyte : noyau rond dense, cytoplasme réduit à un liseré."],
+ [3,"12–15 µm. Noyau rond ou ovale, chromatine dense. Cytoplasme bleu pâle plus abondant, contenant quelques granulations azurophiles.","Grand lymphocyte : on le compte avec les lymphocytes ; la distinction petit / grand n'a d'importance que si l'anomalie porte sur les lymphocytes."],
+ [4,"La plus grande cellule (15–20 µm et plus). Noyau en forme de rein, encoché ou replié, chromatine fine « peignée ». Cytoplasme gris-bleu abondant, parfois vacuolé.","Grande taille + noyau réniforme + cytoplasme gris-bleu : monocyte."],
+ [4,"Grande cellule aux contours irréguliers, cytoplasme gris-bleu « en verre dépoli » avec de très fines granulations, noyau irrégulier et volumineux.","Cytoplasme gris-bleu dépoli et grande taille : monocyte. Ne pas confondre avec un grand lymphocyte (cytoplasme bleu plus net, noyau rond)."],
+ [5,"Cellule nucléée de la taille d'un petit lymphocyte, noyau parfaitement rond, très dense, presque noir. Cytoplasme bleu, gris ou rosé selon la maturité.","Érythroblaste : précurseur des hématies. Il se compte hors des 100 % et, au-delà de 5 %, impose de corriger la numération leucocytaire."],
+ [6,"Grande cellule, noyau volumineux à chromatine fine avec un ou plusieurs nucléoles, cytoplasme bleu foncé peu abondant, sans granulations.","Chromatine fine + nucléoles + cytoplasme basophile : blaste (cellule immature). Il est compté dans les 100 % et doit être signalé ; c'est ce que recherche l'alarme BLAST."],
+ [7,"Petit élément de 2–4 µm, sans noyau, contenant des granulations violettes au centre. Souvent groupé avec d'autres.","Plaquette (thrombocyte). En amas, ce sont des agrégats : penser à une fausse thrombopénie."]
+];
+let cl=null;
+function clStart(){cl={deck:shuffle(CDESC).slice(0,10),i:0,ok:0,done:false};clShow();}
+function clShow(){const z=document.getElementById("cell-zone");
+  if(cl.i>=cl.deck.length){logAct("cellules","fl",cl.ok,cl.deck.length);z.innerHTML=`<p class="eyebrow">Résultat</p><p class="score">${cl.ok}/${cl.deck.length}</p><div class="row"><button class="btn" id="cl-again">Nouvelle série</button></div>`;document.getElementById("cl-again").onclick=clStart;return;}
+  const [ans,txt]=cl.deck[cl.i];cl.done=false;
+  z.innerHTML=`<div class="meta"><span>Cellule <b>${cl.i+1}</b> / <b>${cl.deck.length}</b></span><span>Score <b>${cl.ok}</b></span></div><div class="bar"><i style="width:${cl.i/cl.deck.length*100}%"></i></div>
+   <p class="q">${esc(txt)}</p><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${CELLS.map((n,i)=>`<button class="opt" data-c="${i}">${esc(n)}</button>`).join("")}</div><div id="cl-fb"></div>`;
+  z.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(cl.done)return;cl.done=true;const v=+b.dataset.c,good=v===ans;if(good)cl.ok++;rec("cell",cl.deck[cl.i][1],good);
+    z.querySelectorAll(".opt").forEach(x=>{x.disabled=true;const xv=+x.dataset.c;if(xv===ans)x.classList.add("right");else if(xv===v)x.classList.add("wrong");});
+    document.getElementById("cl-fb").innerHTML=`<div class="explain ${good?"ok":"ko"}"><strong>${good?"Bonne réponse.":"C'était : "+CELLS[ans]}</strong><span>${esc(cl.deck[cl.i][2])}</span><span class="src">Sources : FP 8 ; ${"Cours « Tissu sanguin », univ. Tiaret"}</span></div><div class="row" style="margin-top:12px"><button class="btn" id="cl-next">${cl.i===cl.deck.length-1?"Voir mon résultat":"Cellule suivante"}</button></div>`;
+    const nx=document.getElementById("cl-next");nx.focus();nx.onclick=()=>{cl.i++;clShow();};});}
+clStart();
+
+
+const PH_ANS={"hem": {"l": "Hématies normales", "s": ["hematie normale", "hematies normales", "normocyte", "normocytes", "globules rouges normaux", "erythrocytes normaux", "erythrocyte normal", "hematie", "hematies"]}, "gn": {"l": "Polynucléaire neutrophile (GN)", "s": ["gn", "pnn", "neutrophile", "polynucleaire neutrophile", "granulocyte neutrophile", "neutro"]}, "gnj": {"l": "GN non segmenté (bâtonnet)", "s": ["baton", "batonnet", "gn non segmente", "neutrophile non segmente", "neutrophile jeune", "gn jeune", "band"]}, "ge": {"l": "Polynucléaire éosinophile (GE)", "s": ["ge", "pne", "eosinophile", "polynucleaire eosinophile", "granulocyte eosinophile", "eosino"]}, "gb": {"l": "Polynucléaire basophile (GB)", "s": ["gb", "pnb", "basophile", "polynucleaire basophile", "granulocyte basophile", "baso"]}, "ly": {"l": "Lymphocyte", "s": ["lymphocyte", "lymphocytes", "lympho", "petit lymphocyte"]}, "mo": {"l": "Monocyte", "s": ["monocyte", "monocytes", "mono"]}, "pl": {"l": "Plaquettes en amas (agrégat plaquettaire)", "s": ["plaquette", "plaquettes", "thrombocyte", "thrombocytes", "agregat", "agregat plaquettaire", "amas plaquettaire"]}, "erb": {"l": "Érythroblaste", "s": ["erythroblaste", "erythroblastes", "normoblaste", "hematie nucleee", "globule rouge nuclee"]}, "schz": {"l": "Schizocytes", "s": ["schizocyte", "schizocytes", "schistocyte", "schistocytes", "fragments d hematies", "hematies fragmentees"]}, "sph": {"l": "Sphérocytes", "s": ["spherocyte", "spherocytes", "microspherocyte", "microspherocytes"]}, "cib": {"l": "Cellules cibles (codocytes)", "s": ["cellule cible", "cellules cibles", "codocyte", "codocytes", "cellule en cible", "cellules en cible"]}, "dre": {"l": "Drépanocytes", "s": ["drepanocyte", "drepanocytes", "hematie falciforme", "hematies falciformes", "cellule falciforme", "cellules falciformes", "faucille"]}, "hj": {"l": "Corps de Howell-Jolly", "s": ["howell jolly", "corps de jolly", "corps de howell jolly", "jolly", "corps de howell"]}, "ell": {"l": "Elliptocytes (ovalocytes)", "s": ["elliptocyte", "elliptocytes", "ovalocyte", "ovalocytes"]}, "dac": {"l": "Dacryocytes (hématies en larme)", "s": ["dacryocyte", "dacryocytes", "dacrocyte", "dacrocytes", "larme", "hematie en larme", "hematies en larme", "en goutte"]}, "aca": {"l": "Acanthocyte", "s": ["acanthocyte", "acanthocytes"]}, "pb": {"l": "Ponctuations basophiles", "s": ["ponctuation basophile", "ponctuations basophiles", "granulations basophiles", "hematies ponctuees"]}, "hyp": {"l": "GN hypersegmenté", "s": ["hypersegmente", "gn hypersegmente", "neutrophile hypersegmente", "polynucleaire hypersegmente", "hypersegmentation"]}, "lhb": {"l": "Lymphocytes hyperbasophiles (activés)", "s": ["hyperbasophile", "lymphocyte hyperbasophile", "lymphocytes hyperbasophiles", "lymphocyte active", "lymphocytes actives", "lymphocyte atypique", "lymphocytes atypiques", "lymphocyte reactionnel", "lymphocytes reactionnels", "grand lymphocyte hyperbasophile"]}, "bla": {"l": "Blastes", "s": ["blaste", "blastes", "myeloblaste", "myeloblastes", "cellule immature", "cellules immatures"]}, "aue": {"l": "Corps d'Auer", "s": ["auer", "corps d auer", "batonnet d auer", "batonnets d auer", "corps d'auer"]}, "gum": {"l": "Ombres de Gumprecht", "s": ["gumprecht", "ombre de gumprecht", "ombres de gumprecht", "cellule ecrasee", "cellules ecrasees", "noyau ecrase", "smudge"]}};
+const PH_ITEMS=[{"id": "hem", "img": "photos/hem.jpg", "w": 746, "h": 560, "cat": "normal", "a": "hem", "q": "Regarde les globules rouges de ce frottis d'adulte en bonne santé. Comment les décris-tu ?", "opts": ["hem", "sph", "cib", "schz", "dre"], "hints": ["Compare-les entre elles : ont-elles toutes la même taille et la même forme ?", "Elles sont rondes, de taille homogène (environ 7 µm), avec une zone centrale plus claire (pâleur centrale) : aucune anomalie."], "ex": "Hématies normales : disques biconcaves, taille régulière, pâleur centrale qui occupe environ un tiers du diamètre. Les petits points violets entre elles sont des plaquettes.", "src": {"author": "Keith Chambers", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Normal_Adult_Blood_Smear.JPG", "file": "Normal_Adult_Blood_Smear.JPG", "cropped": true}}, {"id": "gn", "img": "photos/gn.jpg", "w": 747, "h": 560, "cat": "normal", "a": "gn", "q": "Identifie le leucocyte au centre de l'image.", "opts": ["gn", "ge", "gb", "mo", "ly"], "hints": ["Compte les morceaux du noyau : il est découpé en plusieurs lobes.", "Noyau en 3 à 5 lobes reliés par de fins ponts de chromatine, cytoplasme rosé avec de fines granulations : c'est la cellule la plus nombreuse chez l'adulte."], "ex": "Polynucléaire neutrophile : 10–12 µm, noyau polylobé, fines granulations beige-rosé (neutres). 40 à 75 % des leucocytes chez l'adulte.", "src": {"author": "Keith Chambers", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Normal_Adult_Blood_Smear.JPG", "file": "Normal_Adult_Blood_Smear.JPG", "cropped": true}}, {"id": "gnj", "img": "photos/gnj.jpg", "w": 533, "h": 560, "cat": "normal", "a": "gnj", "q": "Identifie ce leucocyte : regarde bien la forme du noyau.", "opts": ["gnj", "gn", "mo", "ly", "ge"], "hints": ["Le cytoplasme est rosé avec de fines granulations, comme un GN… mais le noyau n'est pas découpé en lobes.", "Noyau en forme de « U » ou de bâton, d'épaisseur régulière, sans lobes séparés : c'est une forme jeune de la lignée neutrophile."], "ex": "GN non segmenté (bâtonnet) : un GN jeune, dont le noyau n'est pas encore segmenté. Il se compte avec les GN ; une augmentation traduit souvent une infection.", "src": {"author": "Ajay Kumar Chaurasiya", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Band_form_neutrophil_in_Wright_stained_PBS_microscopy.jpg", "file": "Band_form_neutrophil_in_Wright_stained_PBS_microscopy.jpg", "cropped": true}}, {"id": "ge", "img": "photos/ge.jpg", "w": 552, "h": 560, "cat": "normal", "a": "ge", "q": "Identifie le leucocyte de cette image.", "opts": ["ge", "gn", "gb", "mo", "ly"], "hints": ["Regarde la couleur des granulations : elles sont grosses et bien visibles.", "Grosses granulations rouge-orangé qui remplissent le cytoplasme, noyau souvent à 2 lobes « en lunettes »."], "ex": "Polynucléaire éosinophile : 12–14 µm, noyau bilobé, grosses granulations orangées (acidophiles) qui ne masquent pas le noyau. 1 à 4 % des leucocytes.", "src": {"author": "Echinaceapallida", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Blood-eosinophil2.jpg", "file": "Blood-eosinophil2.jpg", "cropped": true}}, {"id": "ge2", "img": "photos/ge2.jpg", "w": 760, "h": 548, "cat": "normal", "a": "ge", "q": "Cette coloration est un peu différente du MGG habituel. Quelle est cette cellule ?", "opts": ["ge", "gn", "gb", "mo", "ly"], "hints": ["Ne te laisse pas piéger par la couleur du fond : regarde les granulations du cytoplasme.", "Granulations nombreuses, rondes, rose-orangé, et noyau en deux lobes : même cellule qu'au MGG."], "ex": "Polynucléaire éosinophile (Giemsa, objectif x63). Les granulations orangées et le noyau bilobé restent les critères clés quelle que soit la teinte du fond.", "src": {"author": "Itayba", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Eosinophil.jpg", "file": "Eosinophil.jpg", "cropped": false}}, {"id": "gb", "img": "photos/gb.jpg", "w": 604, "h": 560, "cat": "normal", "a": "gb", "q": "Identifie ce leucocyte.", "opts": ["gb", "ge", "gn", "ly", "mo"], "hints": ["Arrives-tu à voir le noyau ? Quelque chose le cache.", "Grosses granulations violet très foncé, presque noires, qui recouvrent le noyau : c'est la plus rare des cellules de la formule."], "ex": "Polynucléaire basophile : 8–10 µm, granulations noir-violet irrégulières qui masquent le noyau. 0 à 1 % des leucocytes.", "src": {"author": "Animalculist", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Basophil_in_blood.jpg", "file": "Basophil_in_blood.jpg", "cropped": true}}, {"id": "gb2", "img": "photos/gb2.jpg", "w": 688, "h": 528, "cat": "normal", "a": "gb", "q": "Et celui-ci ?", "opts": ["gb", "ge", "ly", "gn", "mo"], "hints": ["Les granulations sont-elles orange ou violet foncé ?", "Granulations violet foncé, serrées, qui couvrent le noyau : même famille que la cellule précédente."], "ex": "Polynucléaire basophile. Ne pas confondre avec le GE : chez le GE, les granulations sont orangées et laissent voir le noyau.", "src": {"author": "Department of Histology, Jagiellonian University Medical College", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Basophil.jpg", "file": "Basophil.jpg", "cropped": false}}, {"id": "ly", "img": "photos/ly.jpg", "w": 562, "h": 560, "cat": "normal", "a": "ly", "q": "Identifie le leucocyte au centre.", "opts": ["ly", "mo", "gb", "erb", "gn"], "hints": ["Compare sa taille à celle des hématies autour : elle est à peine plus grande.", "Noyau rond et dense qui occupe presque toute la cellule, avec juste un fin liseré de cytoplasme bleu."], "ex": "Petit lymphocyte : 7–9 µm, noyau rond à chromatine dense, cytoplasme réduit à un liseré bleu ciel. 20 à 40 % des leucocytes chez l'adulte.", "src": {"author": "Echinaceapallida", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Blood-lymphocyte1.jpg", "file": "Blood-lymphocyte1.jpg", "cropped": true}}, {"id": "pl", "img": "photos/pl.jpg", "w": 760, "h": 481, "cat": "normal", "a": "pl", "q": "Ce gros amas violet au milieu des hématies, qu'est-ce que c'est ?", "opts": ["pl", "gb", "bla", "pb", "hj"], "hints": ["Ce n'est pas une seule cellule : ce sont de nombreux petits éléments sans noyau collés ensemble.", "Petits éléments de 2–4 µm à granulations violettes : en amas, ils peuvent faire croire à tort que leur nombre est bas."], "ex": "Agrégat plaquettaire (MGG, x100). Les amas faussent la numération : l'automate compte moins de plaquettes qu'il n'y en a (fausse thrombopénie). Il faut le signaler.", "src": {"author": "Tleonardi", "lic": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Platelets.jpg", "file": "Platelets.jpg", "cropped": true}}, {"id": "erb", "img": "photos/erb.jpg", "w": 760, "h": 485, "cat": "anomalie", "a": "erb", "q": "Quelle est la cellule montrée par la flèche ?", "opts": ["erb", "ly", "gb", "bla", "hj"], "hints": ["Elle a la taille d'une hématie, mais elle possède un noyau.", "Noyau parfaitement rond, très dense, presque noir : c'est un précurseur des globules rouges, normalement absent du sang de l'adulte."], "ex": "Érythroblaste. Il se compte en dehors des 100 % de la formule ; au-delà de 5 %, il faut corriger la numération des leucocytes (FP 8).", "src": {"author": "Dr. Roshan Nasimudeen", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Normoblast_1.jpg", "file": "Normoblast_1.jpg", "cropped": false}}, {"id": "schz", "img": "photos/schz.jpg", "w": 612, "h": 560, "cat": "anomalie", "a": "schz", "q": "Parmi ces hématies, certaines ont une forme anormale. Laquelle de ces anomalies vois-tu ?", "opts": ["schz", "sph", "dre", "dac", "cib"], "hints": ["Cherche les éléments plus petits que les hématies, aux bords anguleux.", "Ce sont des morceaux d'hématies cassées : en casque, en triangle, en croissant irrégulier."], "ex": "Schizocytes : fragments d'hématies déchirées dans les vaisseaux (hémolyse mécanique : microangiopathie, PTT, valve cardiaque). À signaler et à chiffrer.", "src": {"author": "Prof. Osaro Erhabor", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Schistocytes.jpg", "file": "Schistocytes.jpg", "cropped": true}}, {"id": "sph", "img": "photos/sph.jpg", "w": 749, "h": 560, "cat": "anomalie", "a": "sph", "q": "Observe ces globules rouges. Quelle anomalie domine ?", "opts": ["sph", "hem", "cib", "ell", "schz"], "hints": ["Cherche la pâleur centrale : est-elle visible sur toutes les hématies ?", "Beaucoup d'hématies sont petites, bien rondes, plus foncées et sans zone claire au centre."], "ex": "Sphérocytes : hématies sphériques, sans pâleur centrale, plus petites et plus denses (CCMH élevée). Exemple : sphérocytose héréditaire (maladie de Minkowski-Chauffard), hémolyse auto-immune.", "src": {"author": "Paulo Henrique Orlandi Mourao", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Hereditary_Spherocytosis_smear_2010-03-17.JPG", "file": "Hereditary_Spherocytosis_smear_2010-03-17.JPG", "cropped": true}}, {"id": "cib", "img": "photos/cib.jpg", "w": 668, "h": 560, "cat": "anomalie", "a": "cib", "q": "Regarde l'hématie au centre de l'image (et quelques voisines). Quel est son aspect ?", "opts": ["cib", "sph", "dre", "hem", "aca"], "hints": ["Regarde le centre des hématies : il n'est pas simplement clair.", "Un point coloré au centre, entouré d'un anneau clair puis d'une bordure colorée, comme une cible de tir."], "ex": "Cellules cibles (codocytes) : on les voit dans les thalassémies, les hémoglobinoses C, les atteintes du foie et après ablation de la rate.", "src": {"author": "Prof. Osaro Erhabor", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Target_cells.jpg", "file": "Target_cells.jpg", "cropped": true}}, {"id": "dre", "img": "photos/dre.jpg", "w": 746, "h": 560, "cat": "anomalie", "a": "dre", "q": "Quelle hématie anormale la flèche montre-t-elle ?", "opts": ["dre", "ell", "schz", "dac", "cib"], "hints": ["Regarde sa forme : elle est très allongée et recourbée.", "Forme de faucille ou de croissant pointu aux deux bouts, due à la polymérisation de l'hémoglobine S."], "ex": "Drépanocytes (hématies falciformes) : signe de la drépanocytose (hémoglobine S). Le leucocyte à côté est un GN.", "src": {"author": "Paulo Henrique Orlandi Mourao", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Sickle-cell_smear_2015-09-10.jpg", "file": "Sickle-cell_smear_2015-09-10.jpg", "cropped": false}}, {"id": "hj", "img": "photos/hj.jpg", "w": 570, "h": 560, "cat": "anomalie", "a": "hj", "q": "Que montre la flèche à l'intérieur de cette hématie ?", "opts": ["hj", "pb", "pl", "erb", "aue"], "hints": ["C'est une inclusion unique, ronde et dense, dans une hématie sans noyau.", "C'est un petit reste de noyau, normalement éliminé par la rate."], "ex": "Corps de Howell-Jolly : petit reste de noyau, rond, violet foncé, souvent unique. On le voit après ablation de la rate (splénectomie) ou quand la rate fonctionne mal.", "src": {"author": "Paulo Henrique Orlandi Mourao and Mikael Häggström", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Howell-Jolly_body.png", "file": "Howell-Jolly_body.png", "cropped": false}}, {"id": "ell", "img": "photos/ell.jpg", "w": 749, "h": 560, "cat": "anomalie", "a": "ell", "q": "Ne regarde pas le leucocyte : quelle est l'anomalie des hématies ?", "opts": ["ell", "dre", "sph", "dac", "schz"], "hints": ["Les hématies ne sont pas rondes, mais elles ne sont pas pointues non plus.", "Forme ovale ou en ellipse, bouts arrondis, régulière."], "ex": "Elliptocytes (ovalocytes) : hématies ovales. Nombreuses dans l'elliptocytose héréditaire ; quelques-unes dans les carences en fer. La cellule au centre est un lymphocyte.", "src": {"author": "TheNewMessiah at English Wikipedia", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Elliptocytosis.jpg", "file": "Elliptocytosis.jpg", "cropped": false}}, {"id": "dac", "img": "photos/dac.jpg", "w": 747, "h": 560, "cat": "anomalie", "a": "dac", "q": "Quelle forme anormale prennent plusieurs de ces hématies ?", "opts": ["dac", "dre", "ell", "schz", "aca"], "hints": ["Un seul bout est effilé, l'autre reste arrondi.", "Forme de goutte d'eau ou de larme."], "ex": "Dacryocytes (hématies en larme) : évocateurs d'une fibrose de la moelle osseuse (myélofibrose) ou d'un envahissement de la moelle.", "src": {"author": "Paulo Henrique Orlandi Mourao", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Teardrop_Cells_smear_2009-09-22.JPG", "file": "Teardrop_Cells_smear_2009-09-22.JPG", "cropped": false}}, {"id": "aca", "img": "photos/aca.jpg", "w": 664, "h": 560, "cat": "anomalie", "a": "aca", "q": "Regarde l'hématie au centre de l'image. Quelle est son anomalie ?", "opts": ["aca", "sph", "schz", "cib", "hj"], "hints": ["Regarde son contour : il n'est pas lisse.", "Petite hématie dense avec quelques pointes irrégulières, de longueur inégale, sur son bord."], "ex": "Acanthocyte : hématie hérissée de quelques spicules irréguliers. On en voit dans les maladies graves du foie et certaines anomalies des lipides.", "src": {"author": "Paulo Henrique Orlandi Mourao", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Acanthocyte_smear_2009-10-08.JPG", "file": "Acanthocyte_smear_2009-10-08.JPG", "cropped": true}}, {"id": "pb", "img": "photos/pb.jpg", "w": 760, "h": 350, "cat": "anomalie", "a": "pb", "q": "Les flèches montrent des hématies anormales. Que contiennent-elles ?", "opts": ["pb", "hj", "pl", "dre", "sph"], "hints": ["Ce n'est pas une seule inclusion : regarde de près, ce sont de nombreux petits grains.", "Fins grains bleu-violet répartis dans toute l'hématie ; ici chez un patient intoxiqué au plomb."], "ex": "Ponctuations basophiles : nombreux grains de ribosomes dans l'hématie. On les voit dans le saturnisme (intoxication au plomb) et les thalassémies.", "src": {"author": "Herbert L. Fred, MD and Hendrik A. van Dijk", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Lead_poisoning_-_blood_film.jpg", "file": "Lead_poisoning_-_blood_film.jpg", "cropped": false}}, {"id": "hyp", "img": "photos/hyp.jpg", "w": 647, "h": 560, "cat": "anomalie", "a": "hyp", "q": "Compte les lobes du noyau du leucocyte de droite. Comment l'appelle-t-on ?", "opts": ["hyp", "gn", "ge", "mo", "bla"], "hints": ["Un GN normal a 3 à 5 lobes. Combien en compte-t-il ?", "Plus de 5 lobes : on parle d'hypersegmentation."], "ex": "GN hypersegmenté (6 lobes ou plus) : signe d'une carence en vitamine B12 ou en folates (anémie mégaloblastique, macrocytaire).", "src": {"author": "Bobjgalindo", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Hypersegmented_PMN.JPG", "file": "Hypersegmented_PMN.JPG", "cropped": true}}, {"id": "hyp2", "img": "photos/hyp2.jpg", "w": 707, "h": 560, "cat": "anomalie", "a": "hyp", "q": "La flèche rouge montre un leucocyte particulier. Lequel ?", "opts": ["hyp", "gn", "ge", "ly", "gb"], "hints": ["C'est un neutrophile… mais son noyau a quelque chose de spécial.", "Compte les lobes : il y en a beaucoup plus que 5."], "ex": "GN hypersegmenté, sur le frottis d'un patient atteint d'anémie mégaloblastique (carence en B12 ou folates).", "src": {"author": "Paul Weisz Carrington, M.D.", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Hypersegmented_neutrophil.png", "file": "Hypersegmented_neutrophil.png", "cropped": false}}, {"id": "lhb", "img": "photos/lhb.jpg", "w": 747, "h": 560, "cat": "anomalie", "a": "lhb", "q": "Ces deux grandes cellules viennent d'un patient atteint de mononucléose. Que sont-elles ?", "opts": ["lhb", "mo", "bla", "ly", "gb"], "hints": ["Leur cytoplasme est très bleu, surtout sur les bords, et s'étale autour des hématies.", "Ce sont des lymphocytes stimulés par un virus : grands, cytoplasme abondant bleu foncé, qui « moule » les hématies voisines."], "ex": "Lymphocytes hyperbasophiles (activés) : grands lymphocytes à cytoplasme bleu foncé, typiques d'une mononucléose infectieuse (virus EBV) ou d'autres infections virales.", "src": {"author": "Ed Uthman, MD.", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Infectious_Mononucleosis_2.jpg", "file": "Infectious_Mononucleosis_2.jpg", "cropped": false}}, {"id": "lhb2", "img": "photos/lhb2.jpg", "w": 760, "h": 506, "cat": "anomalie", "a": "lhb", "q": "Identifie ces deux grandes cellules à cytoplasme bleu.", "opts": ["lhb", "mo", "bla", "ly", "ge"], "hints": ["Le cytoplasme bleu est plus foncé à la périphérie qu'au centre.", "Même type de cellule que dans la mononucléose : un lymphocyte activé par un virus."], "ex": "Lymphocytes hyperbasophiles. À différencier du monocyte (cytoplasme gris-bleu pâle, noyau réniforme) et du blaste (chromatine fine avec nucléoles).", "src": {"author": "Guy Waterval", "lic": "Apache License 2.0", "url": "https://commons.wikimedia.org/wiki/File:Mononucl%C3%A9ose_infectieuse-7.JPG", "file": "Mononucléose_infectieuse-7.JPG", "cropped": false}}, {"id": "lhb3", "img": "photos/lhb3.jpg", "w": 426, "h": 560, "cat": "anomalie", "a": "lhb", "q": "Et cette cellule qui s'étale entre les hématies ?", "opts": ["lhb", "mo", "ly", "bla", "gn"], "hints": ["Elle est grande, avec un cytoplasme bleu qui s'étale et touche les hématies voisines.", "Lymphocyte activé : son bord bleu foncé « lèche » les hématies."], "ex": "Lymphocyte hyperbasophile (réactionnel).", "src": {"author": "Bobjgalindo", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Reactive_lymphocyte_closeup.JPG", "file": "Reactive_lymphocyte_closeup.JPG", "cropped": false}}, {"id": "bla", "img": "photos/bla.jpg", "w": 747, "h": 560, "cat": "anomalie", "a": "bla", "q": "Ces grandes cellules sont presque toutes du même type (monomorphisme). Que sont-elles ?", "opts": ["bla", "mo", "ly", "lhb", "gn"], "hints": ["Regarde la chromatine du noyau : elle est fine et régulière, et le noyau est très gros par rapport au cytoplasme.", "Cellules immatures : chromatine fine, parfois un nucléole, cytoplasme bleu peu abondant. C'est ce que recherche l'alarme BLAST de l'automate."], "ex": "Blastes (ici des myéloblastes de leucémie aiguë myéloïde, MGG). Une population qui « prend le dessus » sur les autres doit alerter (FP 8). Les blastes sont comptés dans les 100 % et signalés.", "src": {"author": "Paulo Henrique Orlandi Mourao", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Myeloblast_with_Auer_rod_smear_2010-01-27.JPG", "file": "Myeloblast_with_Auer_rod_smear_2010-01-27.JPG", "cropped": true}}, {"id": "aue", "img": "photos/aue.jpg", "w": 722, "h": 560, "cat": "anomalie", "a": "aue", "q": "Dans le cytoplasme de ce blaste, on voit une fine baguette rose-violet. Comment s'appelle-t-elle ?", "opts": ["aue", "hj", "pb", "pl", "gum"], "hints": ["Cette inclusion n'existe que dans les blastes de la lignée myéloïde.", "Fine baguette en forme d'aiguille, qui porte le nom d'un médecin américain."], "ex": "Corps d'Auer : baguette rouge-violet dans le cytoplasme d'un myéloblaste. Il signe l'origine myéloïde d'une leucémie aiguë (LAM).", "src": {"author": "Paulo Henrique Orlandi Mourao", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Myeloblast_with_Auer_rod_smear_2010-01-27.JPG", "file": "Myeloblast_with_Auer_rod_smear_2010-01-27.JPG", "cropped": true}}, {"id": "gum", "img": "photos/gum.jpg", "w": 760, "h": 522, "cat": "anomalie", "a": "gum", "q": "Frottis de leucémie lymphoïde. Que sont les taches violettes « écrasées », aux contours flous ?", "opts": ["gum", "pl", "bla", "gb", "aue"], "hints": ["Ce ne sont plus des cellules entières : elles ont éclaté pendant l'étalement du frottis.", "Noyaux de lymphocytes fragiles écrasés, typiques de la leucémie lymphoïde chronique (LLC)."], "ex": "Ombres de Gumprecht : lymphocytes fragiles écrasés lors de l'étalement. Nombreuses dans la LLC. Les petites cellules à noyau très foncé autour sont des lymphocytes.", "src": {"author": "Dr Graham Beards", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Smear_cells.jpg", "file": "Smear_cells.jpg", "cropped": true}}];
+// ---------- Quiz photo : reconnaître sur image ----------
+const phNorm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+function phLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];}
+// Returns the answer key the typed text names (the most specific synonym wins), or null.
+function phMatch(txt){
+  const t=" "+phNorm(txt)+" "; if(t.trim().length<2) return null;
+  let best=null,bl=0;
+  Object.entries(PH_ANS).forEach(([k,v])=>{[v.l,...v.s].forEach(sy=>{const n=phNorm(sy);if(!n)return;
+    let hit=t.includes(" "+n+" ");
+    if(!hit&&n.length>=6){const words=t.trim().split(" "),nw=n.split(" ").length;for(let i=0;i+nw<=words.length&&!hit;i++){if(phLev(words.slice(i,i+nw).join(" "),n)<=(n.length>=9?2:1))hit=true;}}
+    if(hit&&n.length>bl){best=k;bl=n.length;}});});
+  return best;
+}
+let phCat="all", phMode="qcm", ph=null;
+const PH_CATS=[["all","Toutes les photos"],["normal","Cellules normales"],["anomalie","Anomalies"]];
+function phPool(){return phCat==="all"?PH_ITEMS:PH_ITEMS.filter(x=>x.cat===phCat);}
+function phDrawChips(){
+  document.getElementById("ph-chips").innerHTML=PH_CATS.map(([k,l])=>`<button class="chip" aria-pressed="${k===phCat}" data-k="${k}">${l}<span class="n">${k==="all"?PH_ITEMS.length:PH_ITEMS.filter(x=>x.cat===k).length}</span></button>`).join("");
+  document.getElementById("ph-mode").innerHTML=[["qcm","Choisir dans une liste"],["libre","Écrire la réponse"]].map(([k,l])=>`<button class="chip" aria-pressed="${k===phMode}" data-m="${k}">${l}</button>`).join("");
+  document.querySelectorAll("#ph-chips .chip").forEach(b=>b.onclick=()=>{phCat=b.dataset.k;phDrawChips();phStart();});
+  document.querySelectorAll("#ph-mode .chip").forEach(b=>b.onclick=()=>{phMode=b.dataset.m;phDrawChips();if(ph&&!ph.done)phShow();});
+}
+function phStart(list){const pool=list||phPool();ph={deck:shuffle(pool).slice(0,list?pool.length:12),i:0,pts:0,first:0,miss:[]};phShow();}
+function phCredit(it){const s=it.src;return `Photo : ${esc(s.author)} · ${esc(s.lic)} · <a href="${esc(s.url)}" target="_blank" rel="noopener">Wikimedia Commons</a>${s.cropped?" (recadrée)":""}`;}
+function phShow(){
+  const z=document.getElementById("ph-zone");
+  if(ph.i>=ph.deck.length) return phEnd();
+  const it=ph.deck[ph.i]; ph.tries=0; ph.done=false; ph.wrong=new Set();
+  ph.order=shuffle(it.opts);
+  z.innerHTML=`<div class="meta"><span>Photo <b>${ph.i+1}</b> / <b>${ph.deck.length}</b></span><span>Points <b id="ph-pts">${ph.pts}</b></span></div>
+   <div class="bar"><i style="width:${ph.i/ph.deck.length*100}%"></i></div>
+   <div class="row"><span class="tag">${it.cat==="normal"?"Cellule normale":"Anomalie"}</span><span class="ph-try" id="ph-try">Essai <b>1</b> / 3</span></div>
+   <figure class="ph-fig" id="ph-fig"><img class="ph-img" src="${esc(it.img)}" width="${it.w}" height="${it.h}" alt="Frottis sanguin à identifier" title="Toucher pour agrandir"><figcaption>${phCredit(it)}</figcaption></figure>
+   <p class="q">${esc(it.q)}</p>
+   ${phMode==="qcm"
+     ?`<div class="opts ph-opts">${ph.order.map(k=>`<button class="opt" data-k="${k}">${esc(PH_ANS[k].l)}</button>`).join("")}</div>`
+     :`<form class="ph-type" id="ph-form" autocomplete="off"><input id="ph-in" aria-label="Ta réponse" placeholder="Ex. : polynucléaire éosinophile"><button class="btn" type="submit">Valider</button></form>`}
+   <div class="row"><button class="btn ghost sm" id="ph-help">Je bloque : un indice</button></div>
+   <div id="ph-fb" style="display:grid;gap:10px"></div>`;
+  const fig=document.getElementById("ph-fig"); fig.querySelector("img").onclick=()=>fig.classList.toggle("zoom");
+  if(phMode==="qcm") z.querySelectorAll(".opt").forEach(b=>b.onclick=()=>phAnswer(b.dataset.k,b));
+  else { const f=document.getElementById("ph-form"),inp=document.getElementById("ph-in");
+    f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v){inp.focus();return;}phAnswer(phMatch(v),null,v);}; }
+  document.getElementById("ph-help").onclick=()=>phAnswer(null,null,null,true);
+}
+function phAnswer(k,btn,typed,help){
+  if(ph.done) return; const it=ph.deck[ph.i];
+  if(!help&&k===it.a){ return phWin(it); }
+  ph.tries++;
+  if(btn){btn.disabled=true;btn.classList.add("wrong");}
+  const fb=document.getElementById("ph-fb");
+  if(ph.tries>=3) return phLose(it);
+  const other=!help&&k&&PH_ANS[k]?`Non, ce n'est pas : ${esc(PH_ANS[k].l)}.`:help?"Voici un indice.":typed?"Je ne reconnais pas cette réponse comme juste.":"";
+  fb.innerHTML=`<div class="hint-box" role="status"><b>Indice ${ph.tries} / 2</b><span>${other?other+" ":""}${esc(it.hints[ph.tries-1])}</span></div>`;
+  document.getElementById("ph-try").innerHTML=`Essai <b>${ph.tries+1}</b> / 3`;
+  const inp=document.getElementById("ph-in"); if(inp){inp.value="";inp.focus();}
+}
+function phReveal(it,good){
+  ph.done=true;
+  document.querySelectorAll("#ph-zone .opt").forEach(x=>{x.disabled=true;if(x.dataset.k===it.a)x.classList.add("right");});
+  const f=document.getElementById("ph-form"); if(f) f.querySelectorAll("input,button").forEach(x=>x.disabled=true);
+  document.getElementById("ph-help").disabled=true;
+  const last=ph.i===ph.deck.length-1;
+  const pts=good?3-ph.tries:0;
+  document.getElementById("ph-fb").innerHTML=`<div class="explain ${good?"ok":"ko"}"><strong>${good?(ph.tries?`Trouvé au ${ph.tries+1}e essai : `:"Bonne réponse du premier coup : ")+esc(PH_ANS[it.a].l)+` (+${pts} point${pts>1?"s":""})`:"La réponse était : "+esc(PH_ANS[it.a].l)}</strong><span>${esc(it.ex)}</span><span class="src">Cours : FP 8 (examen cytologique du frottis) · ${phCredit(it)}</span></div>
+   <div class="row"><button class="btn" id="ph-next">${last?"Voir mon résultat":"Photo suivante"}</button></div>`;
+  const nx=document.getElementById("ph-next"); nx.focus(); nx.onclick=()=>{ph.i++;phShow();};
+}
+function phWin(it){const pts=3-ph.tries;ph.pts+=pts;if(!ph.tries)ph.first++;else ph.miss.push(it);document.getElementById("ph-pts").textContent=ph.pts;rec("ph",it.id,ph.tries===0);logTheme("fl",ph.tries===0?1:0,1);phReveal(it,true);}
+function phLose(it){ph.miss.push(it);rec("ph",it.id,false);logTheme("fl",0,1);phReveal(it,false);}
+function phEnd(){
+  const z=document.getElementById("ph-zone"),n=ph.deck.length,max=n*3;
+  logAct("photos","fl",ph.first,0);
+  const pct=Math.round(ph.pts/max*100);
+  const verdict=pct>=85?"Excellent : tu reconnais ces cellules au premier coup d'œil.":pct>=60?"Bien. Refais les photos où tu as eu besoin d'un indice.":"Continue : relis les explications, puis refais la série.";
+  z.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-end"><div><p class="eyebrow">Résultat</p><p class="score">${ph.pts}/${max}</p></div><p style="max-width:40ch">${verdict}</p></div>
+   <p class="src">${ph.first} photo${ph.first>1?"s":""} sur ${n} trouvée${ph.first>1?"s":""} du premier coup. 3 points au premier essai, 2 au deuxième, 1 au troisième.</p>
+   <div class="row">${ph.miss.length?`<button class="btn" id="ph-redo">Refaire mes ${ph.miss.length} photo${ph.miss.length>1?"s":""} difficile${ph.miss.length>1?"s":""}</button>`:""}<button class="btn ghost" id="ph-again">Nouvelle série</button></div>
+   ${ph.miss.length?`<div class="miss"><h3>À revoir</h3><ul>${ph.miss.map(it=>`<li><span class="ok-t">${esc(PH_ANS[it.a].l)}</span><span class="src">${esc(it.ex)}</span></li>`).join("")}</ul></div>`:""}`;
+  const r=document.getElementById("ph-redo"); if(r) r.onclick=()=>phStart(ph.miss.slice());
+  document.getElementById("ph-again").onclick=()=>phStart();
+}
+function phCredits(){
+  const seen=new Set();const rows=[];
+  PH_ITEMS.forEach(it=>{if(seen.has(it.src.file))return;seen.add(it.src.file);rows.push(`<li>${esc(it.src.file)} : ${esc(it.src.author)}, ${esc(it.src.lic)}, <a href="${esc(it.src.url)}" target="_blank" rel="noopener">page Wikimedia Commons</a></li>`);});
+  rows.push(`<li>Poikilocytes - Red blood cell types.jpg : Ed Uthman, S Bhimji et Mikael Häggström, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Poikilocytes_-_Red_blood_cell_types.jpg" target="_blank" rel="noopener">page Wikimedia Commons</a></li>`);
+  document.getElementById("ph-credits").innerHTML=rows.join("");
+}
+phDrawChips(); phStart(); phCredits();
+
+
+// ---------- Points faibles ----------
+const SKILL={vr:"Calcul des valeurs relatives (%)",va:"Calcul des valeurs absolues (×10⁹/L)",it:"Interprétation : vocabulaire et valeurs de référence"};
+const COMPS=[["vr","Calcul des valeurs relatives"],["va","Calcul des valeurs absolues"],["it","Interprétation et vocabulaire"],["cell","Reconnaître les cellules"],["fl","Formule leucocytaire : cours"],["hemo","Hémogramme"],["hemost","Hémostase"],["myco","Mycologie"]];
+const CNAME=Object.fromEntries(COMPS);
+const isWeak=r=>r&&r[1]>0&&(r[2]===0||r[1]>=r[0]);
+const wscore=r=>r[1]*2-r[0]+(r[2]===0?2:0);
+function weakItems(){
+  const out=[];
+  Object.entries(WK.q||{}).forEach(([id,r])=>{if(!isWeak(r))return;const q=Q.find(x=>x.q===id);if(q)out.push({type:"q",item:q,r,t:q.t,c:q.t,label:q.q});});
+  Object.entries(WK.cell||{}).forEach(([id,r])=>{if(!isWeak(r))return;const d=CDESC.find(x=>x[1]===id);if(d)out.push({type:"cell",item:d,r,t:"fl",c:"cell",label:"Reconnaître : "+CELLS[d[0]]});});
+  Object.entries(WK.c||{}).forEach(([id,r])=>{if(!isWeak(r))return;const c=CARDS.find(x=>x.id===id);if(c)out.push({type:"card",item:c,r,t:c.t,c:c.t,label:c.q});});
+  return out.sort((a,b)=>wscore(b.r)-wscore(a.r));
+}
+function weakSkills(){return Object.entries(WK.cas||{}).filter(([k,r])=>isWeak(r)).map(([k,r])=>({k,r,label:SKILL[k]}));}
+function compStats(){
+  const st={};COMPS.forEach(([c])=>st[c]=[0,0]);
+  const add=(c,r)=>{if(st[c]){st[c][0]+=r[0];st[c][1]+=r[0]+r[1];}};
+  Object.entries(WK.cas||{}).forEach(([k,r])=>add(k,r));
+  Object.entries(WK.cell||{}).forEach(([k,r])=>add("cell",r));
+  Object.entries(WK.ph||{}).forEach(([k,r])=>add("cell",r));
+  Object.entries(WK.q||{}).forEach(([k,r])=>{const q=Q.find(x=>x.q===k);if(q)add(q.t,r);});
+  Object.entries(WK.c||{}).forEach(([k,r])=>{const c=CARDS.find(x=>x.id===k);if(c)add(c.t,r);});
+  return st;
+}
+const stLab=p=>p<50?[0,"À reprendre","ko"]:p<70?[1,"Fragile","warn"]:p<85?[2,"En progrès",""]:[3,"Maîtrisé","ok"];
+function drawWeak(){
+  const items=weakItems(), skills=weakSkills(), cs=compStats();
+  document.getElementById("st-comp").innerHTML=`<tr><th>Compétence</th><th>Maîtrise</th><th>Dernière activité</th><th></th></tr>`+COMPS.map(([id,n])=>{const [o,m]=cs[id];const p=m?Math.round(o/m*100):null;const [li,lab,cls]=p==null?[0,"Pas commencé",""]:stLab(p);
+    const nw=items.filter(i=>i.c===id).length+(skills.find(x=>x.k===id)?1:0);
+    return `<tr><td>${n}${nw?` <span class="pill ko">${nw} point${nw>1?"s":""} faible${nw>1?"s":""}</span>`:""}</td><td>${p==null?`<span class="pill">Pas commencé</span>`:`<span class="mb"><i class="st${li}" style="width:${p}%"></i></span><span class="num" style="font-family:var(--f-mono);font-size:.85rem">${p} %</span> <span class="pill ${cls}">${lab}</span><br><span class="src">${m} réponse${m>1?"s":""}</span>`}</td><td class="src">${WK.last&&WK.last[id]?fmtD(WK.last[id]):"—"}</td><td><button class="btn ghost sm" data-tr="${id}">S'entraîner</button></td></tr>`;}).join("");
+  document.querySelectorAll("#st-comp [data-tr]").forEach(b=>b.onclick=()=>wkStart(b.dataset.tr));
+  const L=document.getElementById("wk-list");
+  if(!items.length&&!skills.length){
+    L.innerHTML=`<h3>Mes points faibles</h3><p class="src">Aucune erreur en attente. Chaque erreur faite dans le Quiz, les Cartes, les Cellules ou les Cas de formule viendra s'ajouter ici automatiquement.</p>`;
+  } else {
+    L.innerHTML=`<h3>Mes points faibles</h3><p class="src">Ce qui a été raté et n'est pas encore acquis. Une notion sort de la liste dès qu'elle est réussie plus souvent qu'elle n'est ratée, et que la dernière réponse est juste.</p>
+     ${skills.map(s=>`<div class="wk-item"><span><span class="tag">Cas de formule</span> ${esc(s.label)}</span><span class="k">${s.r[1]} erreur${s.r[1]>1?"s":""} / ${s.r[0]+s.r[1]}</span></div>`).join("")}
+     ${items.slice(0,12).map(i=>`<div class="wk-item"><span><span class="tag">${CNAME[i.c]}</span> ${esc(i.label)}</span><span class="k">${i.r[1]} erreur${i.r[1]>1?"s":""} / ${i.r[0]+i.r[1]}</span></div>`).join("")}
+     ${items.length>12?`<p class="src">… et ${items.length-12} autre${items.length-12>1?"s":""}. La séance prend les plus fragiles en premier.</p>`:""}`;
+  }
+}
+document.getElementById("wk-btn").onclick=()=>wkStart();
+let wk=null;
+const RX={vr:/valeur relative/i,va:/valeur absolue/i,it:/appelle-t-on|conclure|synthèse|valeurs de référence/i};
+function openSession(){["quiz","cas","plan","suivi","cartes","cell","photo"].forEach(p=>document.getElementById("p-"+p).hidden=true);document.getElementById("p-weak").hidden=false;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.p==="suivi"));window.scrollTo(0,0);}
+function wkStart(focus){
+  const items=weakItems(), skills=weakSkills(), cs=compStats();
+  let deck=[], withCase=false, comps;
+  const used=new Set(); const push=d=>{if(!used.has(d.item)){used.add(d.item);deck.push(d);}};
+  const qd=q=>({type:"q",item:q,t:q.t}), cd=c=>({type:"card",item:c,t:c.t}), ld=x=>({type:"cell",item:x,t:"fl"});
+  if(!focus){
+    const pickN=(type,n)=>items.filter(i=>i.type===type).slice(0,n);
+    [...pickN("q",6),...pickN("cell",3),...pickN("card",3)].forEach(push);
+    items.forEach(i=>{if(deck.length<12)push(i);});
+    let worst=COMPS.map(([c])=>{const [o,m]=cs[c];return {c,p:m?o/m:1,m};}).filter(x=>x.m>=3).sort((a,b)=>a.p-b.p)[0];
+    const wc=worst?worst.c:"fl";
+    if(deck.length<8) fillComp(wc,8,push,qd,cd,ld,()=>deck.length);
+    withCase=skills.length>0||["vr","va","it"].includes(wc)&&deck.length<8;
+    comps=[...new Set(deck.map(d=>d.type==="cell"?"cell":d.t))].map(c=>CNAME[c]).filter(Boolean);
+    if(withCase) comps.push("calculs de formule");
+  } else {
+    items.filter(i=>i.c===focus).slice(0,8).forEach(push);
+    fillComp(focus, ["vr","va","it"].includes(focus)?5:10, push,qd,cd,ld,()=>deck.length);
+    withCase=["vr","va","it"].includes(focus);
+    comps=[CNAME[focus]];
+  }
+  deck=shuffle(deck).map(d=>d.type==="q"?{...d,order:shuffle(d.item.o.map((_,i)=>i))}:d);
+  wk={deck,i:0,ok:0,done:false,finished:false,withCase,misses:[],focus};
+  document.getElementById("wk-lead").textContent=`Objectif : ${comps.join(", ")||"points faibles"}. ${deck.length} exercice${deck.length>1?"s":""} mélangé${deck.length>1?"s":""} (${[...new Set(deck.map(d=>({q:"questions",cell:"cellules",card:"cartes"})[d.type]))].join(", ")})${withCase?", puis un cas de formule aléatoire":""}, choisis d'après tes erreurs et tes scores.`;
+  document.getElementById("wk-case").innerHTML="";
+  openSession();
+  if(!deck.length) return wkEnd();
+  wkShow(false);
+}
+function fillComp(c,n,push,qd,cd,ld,len){
+  let pool;
+  if(c==="cell") pool=shuffle(CDESC).map(ld);
+  else if(RX[c]) pool=shuffle(Q.filter(q=>q.t==="fl"&&RX[c].test(q.q))).map(qd);
+  else { const qs=shuffle(Q.filter(q=>q.t===c)).map(qd), cs=shuffle(CARDS.filter(x=>x.t===c)).map(cd); pool=[]; while(qs.length||cs.length){if(qs.length)pool.push(qs.shift());if(qs.length)pool.push(qs.shift());if(cs.length)pool.push(cs.shift());} }
+  pool.forEach(x=>{if(len()<n)push(x);});
+}
+function wkNextBtn(){const last=wk.i===wk.deck.length-1;return `<div class="row" style="margin-top:12px"><button class="btn" id="wk-next">${last?"Voir le bilan":"Exercice suivant"}</button></div>`;}
+function wkBind(){const nx=document.getElementById("wk-next");nx.focus();nx.onclick=()=>{wk.i++;wkShow(false);};}
+function wkShow(flipped){
+  const z=document.getElementById("wk-zone");
+  if(wk.i>=wk.deck.length) return wkEnd();
+  const d=wk.deck[wk.i]; wk.done=false;
+  const head=`<div class="meta"><span>Exercice <b>${wk.i+1}</b> / <b>${wk.deck.length}</b></span><span>Score <b>${wk.ok}</b></span></div><div class="bar"><i style="width:${wk.i/wk.deck.length*100}%"></i></div>`;
+  const kind={q:"Question",cell:"Reconnaître une cellule",card:"Carte mémoire"}[d.type];
+  if(d.type==="q"){
+    const q=d.item;
+    z.innerHTML=head+`<div class="row"><span class="tag">${kind}</span><span class="tag">${THEMES[q.t]}</span></div><p class="q">${esc(q.q)}</p><div class="opts">${d.order.map((oi,pos)=>`<button class="opt" data-oi="${oi}"><span class="k">${"ABCD"[pos]}</span><span>${esc(q.o[oi])}</span></button>`).join("")}</div><div id="wk-fb"></div>`;
+    z.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(wk.done)return;wk.done=true;const oi=+b.dataset.oi,good=oi===q.a;wkAnswer(good,d,q.t);rec("q",q.q,good);
+      z.querySelectorAll(".opt").forEach(x=>{x.disabled=true;const v=+x.dataset.oi;if(v===q.a)x.classList.add("right");else if(v===oi)x.classList.add("wrong");});
+      document.getElementById("wk-fb").innerHTML=`<div class="explain ${good?"ok":"ko"}"><strong>${good?"Bonne réponse.":"Bonne réponse : "+esc(q.o[q.a])}</strong><span>${esc(q.e)}</span><span class="src">À revoir dans : ${esc(q.s)}</span></div>`+wkNextBtn();wkBind();});
+  } else if(d.type==="cell"){
+    const [ans,txt,ex]=d.item;
+    z.innerHTML=head+`<div class="row"><span class="tag">${kind}</span></div><p class="q">${esc(txt)}</p><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${CELLS.map((n,i)=>`<button class="opt" data-c="${i}">${esc(n)}</button>`).join("")}</div><div id="wk-fb"></div>`;
+    z.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(wk.done)return;wk.done=true;const v=+b.dataset.c,good=v===ans;wkAnswer(good,d,"fl");rec("cell",txt,good);
+      z.querySelectorAll(".opt").forEach(x=>{x.disabled=true;const xv=+x.dataset.c;if(xv===ans)x.classList.add("right");else if(xv===v)x.classList.add("wrong");});
+      document.getElementById("wk-fb").innerHTML=`<div class="explain ${good?"ok":"ko"}"><strong>${good?"Bonne réponse.":"C'était : "+CELLS[ans]}</strong><span>${esc(ex)}</span></div>`+wkNextBtn();wkBind();});
+  } else {
+    const c=d.item;
+    z.innerHTML=head+`<div class="row"><span class="tag">${kind}</span><span class="tag">${THEMES[c.t]}</span></div>
+      <div class="flash${flipped?" back":""}" id="wk-card" role="button" tabindex="0"><div><div class="w">${esc(flipped?c.a:c.q)}</div><div class="hint">${flipped?"Réponse : sois honnête":"Réponds dans ta tête, puis touche la carte"}</div></div></div>
+      ${flipped?`<div class="row"><button class="btn ok" id="wk-yes">Je savais</button><button class="btn ko" id="wk-no">À revoir</button></div>`:""}`;
+    const card=document.getElementById("wk-card"),flip=()=>{if(!flipped)wkShow(true);};card.onclick=flip;card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}};
+    if(flipped){const go=good=>{wkAnswer(good,d,c.t);rec("c",c.id,good);setBox(c.id,good?box(c.id)+1:1);wk.i++;wkShow(false);};
+      document.getElementById("wk-yes").onclick=()=>go(true);document.getElementById("wk-no").onclick=()=>go(false);document.getElementById("wk-yes").focus();}
+  }
+}
+function wkAnswer(good,d,t){if(good)wk.ok++;else wk.misses.push(d);logTheme(t,good?1:0,1);}
+function wkEnd(){
+  wk.finished=true; if(wk.deck.length) logAct("faibles");
+  const z=document.getElementById("wk-zone"), n=wk.deck.length;
+  const lab=d=>d.type==="q"?d.item.q:d.type==="cell"?"Reconnaître : "+CELLS[d.item[0]]:d.item.q;
+  const sol=d=>d.type==="q"?d.item.o[d.item.a]:d.type==="cell"?d.item[2]:d.item.a;
+  z.innerHTML=(n?`<p class="eyebrow">Bilan de la séance</p><p class="score">${wk.ok}/${n}</p>
+    <p>${wk.ok===n?"Tout est juste : ces notions sortent de la liste des points faibles.":"Les notions ratées restent dans la liste et reviendront à la prochaine séance."}</p>
+    ${wk.misses.length?`<div class="miss"><h3>À revoir</h3><ul>${wk.misses.map(d=>`<li><span>${esc(lab(d))}</span><span class="ok-t">${esc(sol(d))}</span></li>`).join("")}</ul></div>`:""}`:`<p>Rien à réviser pour l'instant dans cette compétence.</p>`)+`
+    <div class="row"><button class="btn" id="wk-again">Nouvelle séance</button><button class="btn ghost" id="wk-suivi">Voir le Suivi</button></div>`;
+  const f=wk.focus;
+  document.getElementById("wk-again").onclick=()=>wkStart(f);
+  document.getElementById("wk-suivi").onclick=()=>document.getElementById("t-suivi").click();
+  if(wk.withCase){
+    CASES[WKCASE]=makeRandom();
+    document.getElementById("wk-case").innerHTML=`<p class="eyebrow" style="margin-bottom:8px">Pour finir : un cas de formule pour retravailler les calculs</p>`+caseHTML(CASES[WKCASE],WKCASE);
+  }
+}
+const WKCASE=CASES.length+1;
+document.getElementById("wk-case").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.check!==undefined) check(+b.dataset.check, false);
+  if(b.dataset.show!==undefined) check(+b.dataset.show, true);
+});
+
+// ---------- Programme ----------
+const SEANCES = [
+ ["S1","Formule : technique et calculs","Relire FP 8 p. 1 à 3, puis refaire à la main les deux exemples de la fiche (70 % et 3,2 ×10⁹/L). Quiz « Formule leucocytaire », puis une série de Cartes « Formule leucocytaire ».","FP 8 · onglets Quiz et Cartes","fl"],
+ ["S2","Formule : vocabulaire et interprétation","Réciter le tableau du vocabulaire (FP 8 p. 4) et les références adultes (FP 9). Activité Cellules (2 séries) et une série Photos « Cellules normales », puis Cas de formule 1.","FP 8, FP 9 · onglets Cellules et Cas","fl"],
+ ["S3","Valeurs de référence et pièges","Repérer dans la FP 9 les tranches d'âge et de sexe. Cas de formule 2 (piège du pourcentage), puis deux cas aléatoires et « Refaire mes erreurs » au quiz Formule.","FP 9 · onglets Cas et Quiz","fl"],
+ ["S4","Hémogramme : lecture et alarmes","Relire les abréviations et le tableau des alarmes (FP 9). Quiz « Hémogramme » (calculs de VGM, CCMH, TCMH inclus), puis Cartes « Hémogramme ».","FP 9 · onglets Quiz et Cartes","hemo"],
+ ["S5","Méthode de l'étude de cas","Écrire de mémoire le plan du compte rendu en 4 parties (fiche TS1). Cas de formule 3 avec une conclusion complète.","Fiche TS1 · onglet Cas","hemo"],
+ ["S6","Hémostase","Refaire de mémoire le tableau des 5 tests : volumes, réactifs, incubations. Quiz « Hémostase », puis Cartes « Hémostase ».","FP 23 · onglets Quiz et Cartes","hemost"],
+ ["S7","Mycologie","Relire l'AT 10 (milieu chromogène, CandiSelect 4, Bichro-latex). Quiz « Mycologie », puis Cartes « Mycologie ».","AT 10 · onglets Quiz et Cartes","myco"],
+ ["S8","Formule : consolidation","Refaire les 3 cas guidés sans regarder, puis 3 cas aléatoires sans erreur. Quiz « Formule leucocytaire » : viser au moins 32/40.","FP 8, FP 9 · onglets Cas et Quiz","fl"],
+ ["S9","Révision mixte","Quiz « Tout mélangé », une série Photos « Anomalies », puis une série de Cartes « Toutes » et relecture de toutes les erreurs.","Toutes les fiches · onglets Quiz et Cartes","all"],
+ ["S10","Examen blanc","Un cas aléatoire en 30 min chrono, puis un quiz « Tout mélangé ». Finir par la grille d'auto-évaluation du Suivi.","Tout · onglets Cas, Quiz, Suivi","all"]
+];
+const PRIOS = [
+ ["Interpréter sur le pourcentage","Toujours conclure sur la valeur absolue (×10⁹/L), jamais sur le %."],
+ ["Mauvaises valeurs de référence","Lire l'âge et le sexe dans le contexte, puis prendre la bonne colonne de la FP 9."],
+ ["Arrondis","VR à 0,5 % près, VA à 0,1 près. Vérifier que la somme des VR fait 100 %."],
+ ["Érythroblastes dans les 100 %","Ils sont comptés à part, en % ; au-delà de 5 %, corriger la numération des leucocytes."],
+ ["Vocabulaire","Neutrophilie / neutropénie, hyperlymphocytose / lymphopénie, hypermonocytose / monocytopénie, éosinophilie, basophilie."],
+ ["Synthèse mal rédigée","Format : « [état des leucocytes] associée à [anomalies de la formule] »."]
+];
+document.getElementById("prio-zone").innerHTML = PRIOS.map((p,i)=>`<div class="prio"><span class="n">${i+1}</span><b>${esc(p[0])}</b><span class="par">${esc(p[1])}</span></div>`).join("");
+Object.keys(PS.done).forEach(k => { if(/^s\d-\d$/.test(k)) delete PS.done[k]; });
+try { localStorage.removeItem("plan-ilyan"); } catch(e) {}
+if(!PS.mode) PS.mode = "2";
+function drawPlan(){
+  document.getElementById("mode").innerHTML = [["2","Sur 2 semaines"],["1","Sur 1 semaine"]].map(([k,l])=>`<button class="chip" aria-pressed="${PS.mode===k}" data-m="${k}">${l}</button>`).join("");
+  document.querySelectorAll("#mode .chip").forEach(b => b.onclick = () => { PS.mode = b.dataset.m; persist("ilyan-hemato-prog-v1",PS); drawPlan(); });
+  const groups = PS.mode==="2"
+    ? [["Semaine 1","Formule leucocytaire et hémogramme",SEANCES.slice(0,5)],["Semaine 2","Hémostase, mycologie et consolidation",SEANCES.slice(5)]]
+    : [0,1,2,3,4].map(d=>["Jour "+(d+1),"2 séances d'1 h",SEANCES.slice(d*2,d*2+2)]);
+  document.getElementById("prog-zone").innerHTML = groups.map(([t,sub,list])=>`<div style="display:grid;gap:8px"><div class="weekhead"><span class="eyebrow">${t}</span><h3>${sub}</h3></div><div class="seances">${list.map(x=>{const w=PS.done[x[0]];return `<label class="seance${w?" done":""}"><input type="checkbox" data-s="${x[0]}" ${w?"checked":""}><span><span class="code">${x[0]}</span><b>${esc(x[1])}</b>${w?` <span class="when">· faite le ${fmtD(w)}</span>`:""}</span><span class="todo">${esc(x[2])}</span><span class="src">${esc(x[3])}</span></label>`;}).join("")}</div></div>`).join("");
+}
+document.getElementById("prog-zone").addEventListener("change", e => {
+  const id = e.target.dataset.s; if(!id) return;
+  if(e.target.checked){ PS.done[id] = dkey(new Date()); logAct("plan"); } else delete PS.done[id];
+  persist("ilyan-hemato-prog-v1",PS); drawPlan();
+});
+drawPlan();
+
+// ---------- Suivi ----------
+const SELF=["Je calcule une valeur relative et je l'arrondis à 0,5 % près","Je calcule une valeur absolue et je l'arrondis à 0,1 près","Je donne le vocabulaire d'interprétation (baisse et hausse) des 6 lignes de la formule","J'interprète sur la valeur absolue, avec les références de l'âge et du sexe","Je rédige une phrase de synthèse au format « … associée à … »","Je sais où compter les érythroblastes et les cellules immatures","Je décris la technique : x40 puis x100, zones à éviter, 100 ou 200 cellules","J'explique les alarmes BLAST, IG, LYM AT et le « s »","Je cite les 4 parties du compte rendu d'étude de cas","Je convertis g/dL en g/L et j'interprète VGM, CCMH et IDR","Je distingue vraie et fausse thrombopénie","Je cite volumes, réactifs et incubations des 5 tests d'hémostase","Je lis le CandiSelect 4 et je sais confirmer C. albicans au Bichro-latex"];
+const TLIST=Object.entries(THEMES);
+function themeStats(days){const now=new Date();const lim=new Date(now);lim.setDate(now.getDate()-(days-1));const lk=dkey(lim);const out={};TLIST.forEach(([t])=>out[t]=[0,0]);
+ Object.entries(AS.days).forEach(([k,d])=>{if(k>=lk)Object.entries(d.th||{}).forEach(([t,r])=>{if(out[t]){out[t][0]+=r[0];out[t][1]+=r[1];}});});return out;}
+function drawSuivi(){
+ const keys=Object.keys(AS.days).sort();const now=new Date();now.setHours(0,0,0,0);
+ let streak=0;const c=new Date(now);if(!AS.days[dkey(c)])c.setDate(c.getDate()-1);while(AS.days[dkey(c)]){streak++;c.setDate(c.getDate()-1);}
+ const total=keys.reduce((s,k)=>s+AS.days[k].acts,0);
+ let answered=0;keys.forEach(k=>Object.values(AS.days[k].th||{}).forEach(r=>{answered+=r[1];}));
+ const nslots=SEANCES.length,nd=Object.keys(PS.done).length;
+ const last=QS.hist[QS.hist.length-1];
+ document.getElementById("st-stats").innerHTML=[[nd+" / "+nslots,"séances faites"],[streak,"jour"+(streak>1?"s":"")+" d'affilée"],[keys.length,"jour"+(keys.length>1?"s":"")+" actif"+(keys.length>1?"s":"")],[total,"activités terminées"],[answered,"réponses corrigées"],[last?Math.round(last.s/last.n*100)+" %":"—","dernier quiz"]].map(([b,s])=>`<div class="stat"><b>${b}</b><small>${s}</small></div>`).join("");
+ const ts=themeStats(30);
+ document.getElementById("st-themes").innerHTML=TLIST.map(([t,n])=>{const [o,m]=ts[t];const p=m?Math.round(o/m*100):null;const cls=p==null?"":p<60?"lo":p<80?"mid":"hi";
+  return `<div class="tline"><span>${n}</span><span class="bar"><i class="${cls}" style="width:${p||0}%"></i></span><span class="pc">${p==null?"pas encore":p+" % · "+m}</span></div>`;}).join("");
+ const h=QS.hist.slice(-10);
+ document.getElementById("st-hist").innerHTML=h.length?`<div class="hist">${h.map(x=>{const p=Math.round(x.s/x.n*100);return `<div class="hb" title="${fmtD(x.d)} · ${x.t==="all"?"Tout mélangé":(THEMES[x.t]||"")} : ${x.s}/${x.n}"><small>${p} %</small><i style="height:${Math.max(3,p*0.8)}px"></i><small>${fmtD(x.d)}</small></div>`;}).join("")}</div><p class="src">Les 10 derniers quiz terminés, en % de bonnes réponses.</p>`:`<p class="src">Pas encore de quiz terminé. Les scores apparaîtront ici après le premier quiz mené jusqu'au bout.</p>`;
+ document.getElementById("st-self").innerHTML=SELF.map((s,i)=>`<label><input type="checkbox" data-k="${i}" ${PS.self[i]?"checked":""}><span>${esc(s)}</span></label>`).join("")+`<p class="src">${Object.values(PS.self).filter(Boolean).length} / ${SELF.length} compétences cochées.</p>`;
+ document.querySelectorAll("#st-self input").forEach(i=>i.onchange=()=>{PS.self[i.dataset.k]=i.checked;persist("ilyan-hemato-prog-v1",PS);drawSuivi();});
+ drawCal(); drawWeak();
+}
+function level(d){if(!d)return 0;const q=d.acts;return q>=6?4:q>=4?3:q>=2?2:1;}
+function tipHTML(date,d){const title=`${JOURS[date.getDay()]} ${date.getDate()} ${MOIS[date.getMonth()]} ${date.getFullYear()}`;
+ if(!d)return `<b>${title}</b><br><span class="muted">Pas de travail enregistré ce jour-là.</span>`;
+ let o=0,n=0;Object.values(d.th||{}).forEach(r=>{o+=r[0];n+=r[1];});
+ return `<b>${title}</b><br>${d.acts} activité${d.acts>1?"s":""}${n?` · ${Math.round(o/n*100)} % de réussite`:""}<br><span class="muted">${Object.entries(d.by).map(([a,x])=>KINDS[a]+" "+x).join(" · ")}</span>`;}
+function drawCal(){const wrap=document.getElementById("cal");
+ const now=new Date();now.setHours(0,0,0,0);const W=Math.max(8,Math.min(26,Math.floor(((wrap.clientWidth||360)-26)/18)));
+ const start=new Date(now);const dow=(now.getDay()+6)%7;start.setDate(now.getDate()-dow-(W-1)*7);
+ let h=`<div class="cal" style="grid-template-columns:22px repeat(${W},15px);grid-template-rows:15px repeat(7,15px)">`;
+ ["L","","M","","V","","D"].forEach((l,i)=>h+=`<span class="dl" style="grid-column:1;grid-row:${i+2}">${l}</span>`);
+ let lastM=-1;const cells=[];
+ for(let w=0;w<W;w++){for(let r=0;r<7;r++){const d=new Date(start);d.setDate(start.getDate()+w*7+r);
+  if(r===0&&d.getMonth()!==lastM){lastM=d.getMonth();if(w<W-1)h+=`<span class="ml" style="grid-column:${w+2} / span 3;grid-row:1">${MOIS[lastM]}</span>`;}
+  const k=dkey(d),rec=AS.days[k],fut=d>now;cells.push(d);
+  h+=`<button class="c l${fut?0:level(rec)}${fut?" fut":""}${+d===+now?" today":""}" style="grid-column:${w+2};grid-row:${r+2}" data-i="${cells.length-1}" aria-label="${k}" ${fut?'tabindex="-1"':""}></button>`;}}
+ h+=`</div>`;wrap.innerHTML=h;
+ const host=wrap.parentElement;let tip=host.querySelector(".cal-tip");if(!tip){tip=document.createElement("div");tip.className="cal-tip";tip.hidden=true;host.appendChild(tip);}
+ const show=b=>{const d=cells[+b.dataset.i];tip.innerHTML=tipHTML(d,AS.days[dkey(d)]);tip.hidden=false;
+  const hr=host.getBoundingClientRect(),br=b.getBoundingClientRect();const x=Math.min(Math.max(8,br.left-hr.left-110),hr.width-238);tip.style.left=x+"px";tip.style.top=(br.bottom-hr.top+6)+"px";};
+ wrap.querySelectorAll(".c:not(.fut)").forEach(b=>{b.onmouseenter=()=>show(b);b.onfocus=()=>show(b);b.onclick=e=>{e.stopPropagation();show(b);};b.onmouseleave=b.onblur=()=>tip.hidden=true;});}
+document.addEventListener("click",e=>{const t=document.querySelector(".cal-tip");if(t&&!e.target.closest(".cal .c"))t.hidden=true;});
+let calRz;window.addEventListener("resize",()=>{clearTimeout(calRz);calRz=setTimeout(()=>{if(!document.getElementById("p-suivi").hidden)drawCal();},200);});
+
+document.getElementById("bk-copy").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify({a:AS,p:PS,q:QS,w:WK,l:LB}))));const ta=document.getElementById("bk-text"),msg=document.getElementById("bk-msg");ta.value=code;
+ try{navigator.clipboard.writeText(code).then(()=>msg.textContent="Code copié. Colle-le dans cette case sur l'autre appareil, puis touche « Charger le code collé ».",()=>{ta.select();msg.textContent="Le code est sélectionné dans la case : copie-le avec Ctrl+C (ou appui long).";});}catch(e){ta.select();}};
+document.getElementById("bk-load").onclick=()=>{const msg=document.getElementById("bk-msg");try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("bk-text").value.trim()))));
+ if(!o||!o.a||!o.p)throw 0;Object.assign(AS,o.a);Object.assign(PS,o.p);Object.assign(QS,o.q||{hist:[]});if(o.w){Object.assign(WK,o.w);persist("ilyan-hemato-weak-v1",WK);}if(o.l){Object.assign(LB,o.l);try{localStorage.setItem("ilyan-hemato-cards-v1",JSON.stringify(LB));}catch(e){}}
+ persist("ilyan-hemato-activity-v1",AS);persist("ilyan-hemato-prog-v1",PS);persist("ilyan-hemato-quiz-v1",QS);
+ drawPlan();drawSuivi();msg.textContent="Progression chargée.";}catch(e){msg.textContent="Ce code n'est pas reconnu. Recopie-le en entier, sans espace au début ni à la fin.";}};
+
+// ---------- Tabs ----------
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x===t));
+  ["quiz","cas","plan","suivi","cartes","cell","photo","weak"].forEach(p => document.getElementById("p-"+p).hidden = p!==t.dataset.p);
+  if(t.dataset.p==="suivi") drawSuivi();
+});
+</script>
+
+</body></html>
