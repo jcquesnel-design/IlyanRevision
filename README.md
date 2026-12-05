@@ -23,7 +23,7 @@ Sans adresse ou sans code, tout marche comme avant, sur l'appareil seul.
    ```
 2. Sur GitHub : **Settings > Pages > Source : Deploy from a branch**, branche `main`, dossier `/ (root)`.
 3. Le site est en ligne au bout d'une minute environ, à l'adresse
-   `https://jcquesnel-design.github.io/IlyanR-vision/`.
+   `https://jcquesnel-design.github.io/IlyanRevision/`.
 
 ## Ajouter une matière
 
