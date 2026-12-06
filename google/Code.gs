@@ -80,7 +80,7 @@ function autorise_(code) {
 }
 
 function matiere_(cle) {
-  var m = { hemato: "Hémato", amp: "AMP", elec: "Ions", bio: "Biothèques", ed: "Équa diff" };
+  var m = { hemato: "Hémato", amp: "AMP", elec: "Ions", bio: "Biothèques", ed: "Équa diff", bc2: "BC2" };
   var p = cle.split("-")[1];
   return m[p] || "Anglais";
 }
