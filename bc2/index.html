@@ -24,6 +24,7 @@
   --ok: #6fd39d; --ok-soft: #1b3326; --bad: #f2948d; --bad-soft: #3d1f1d; --hint: #f3c66b; --hint-soft: #3a2f17;
   --h0: #2a2738; --h1: #3b3366; --h2: #5a4ca3; --h3: #8c7ce6; --h4: #c3b8ff; color-scheme: dark; } }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--f-body); }
 .wrap { max-width: 860px; margin: 0 auto; padding: 28px max(16px, env(safe-area-inset-left, 0px)) 80px; display: grid; gap: 22px; }
 h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; }
@@ -92,13 +93,73 @@ figure { margin: 0; display: grid; gap: 6px; }
 figure img { width: 100%; max-height: 420px; object-fit: contain; background: #000; border-radius: 10px; }
 figcaption { font-size: .75rem; color: var(--muted); }
 figcaption a { color: inherit; }
+/* Programme */
+h2 + .card, .grp { display: grid; gap: 8px; }
+.note { font-size: .85rem; color: var(--muted); }
+.guide { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.method div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: .92rem; }
+.method b { display: block; font-family: var(--f-mono); font-size: 1.2rem; color: var(--azur); }
+.weekhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.weekhead .eyebrow { color: var(--azur); }
+.seances { display: grid; gap: 8px; }
+.seance { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; align-items: start; }
+.seance.done { background: var(--ok-soft); border-color: var(--ok); }
+.seance input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--ok); cursor: pointer; }
+.seance label { cursor: pointer; }
+.seance .code { font-family: var(--f-mono); font-weight: 500; color: var(--eosin); font-size: .85rem; margin-right: 6px; }
+.seance b { font-family: var(--f-display); font-weight: 600; }
+.seance .todo, .seance .foot { grid-column: 2; font-size: .95rem; }
+.seance .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.seance .when { font-size: .8rem; color: var(--ok); font-weight: 700; }
+.btn.small { padding: 6px 12px; font-size: .88rem; }
+.prio { display: grid; grid-template-columns: 2em 1fr; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.prio:last-child { border-bottom: 0; }
+.prio .n { font-family: var(--f-mono); color: var(--eosin); font-size: 1.1rem; grid-row: span 2; }
+.prio .par { grid-column: 2; font-size: .92rem; background: var(--ok-soft); border-radius: 6px; padding: 4px 8px; }
+details.blk { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+details.blk > summary { cursor: pointer; padding: 14px 18px; font-weight: 700; }
+details.blk .inner { padding: 0 18px 18px; display: grid; gap: 10px; }
 /* Suivi */
-.cal { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 420px; }
-.cal span { aspect-ratio: 1; border-radius: 4px; background: var(--h0); }
-.cal .l1 { background: var(--h1); } .cal .l2 { background: var(--h2); } .cal .l3 { background: var(--h3); } .cal .l4 { background: var(--h4); }
-.cal .today { outline: 2px solid var(--eosin); outline-offset: 1px; }
-.stat { display: grid; grid-template-columns: 9rem 1fr 4.5rem; gap: 10px; align-items: center; font-size: .9rem; }
-.stat .v { font-family: var(--f-mono); text-align: right; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.stat b { font-family: var(--f-mono); font-size: 1.45rem; display: block; font-weight: 500; }
+.stat small { color: var(--muted); font-size: .82rem; }
+.dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: 6px; vertical-align: .05em; }
+table.comp { min-width: 560px; }
+table.comp td { vertical-align: middle; }
+table.comp .mb { display: inline-block; width: 90px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; vertical-align: middle; margin-right: 6px; }
+table.comp .mb i { display: block; height: 100%; }
+table.comp .num { font-family: var(--f-mono); font-size: .85rem; }
+.st0 { background: var(--bad); } .st1 { background: #c98a12; } .st2 { background: var(--azur); } .st3 { background: var(--ok); }
+.pill { display: inline-block; font-size: .75rem; font-weight: 700; border-radius: 99px; padding: 2px 9px; background: var(--azur-soft); color: var(--azur); }
+.pill.ko { background: var(--bad-soft); color: var(--bad); } .pill.warn { background: #fbecd3; color: #7a4c00; } .pill.ok { background: var(--ok-soft); color: var(--ok); }
+.wk-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: .92rem; }
+.wk-item:last-child { border-bottom: 0; }
+.wk-item .k { font-family: var(--f-mono); font-size: .8rem; color: var(--bad); white-space: nowrap; }
+.selfcheck { display: grid; gap: 8px; }
+.selfcheck label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.selfcheck input { width: 18px; height: 18px; flex: none; margin-top: 3px; accent-color: var(--ok); }
+.tline { display: grid; grid-template-columns: minmax(0, 13em) 1fr 6.5em; gap: 10px; align-items: center; font-size: .93rem; }
+.tline .bar { height: 12px; display: block; }
+.tline .bar i.lo { background: var(--bad); } .tline .bar i.mid { background: #c98a12; } .tline .bar i.hi { background: var(--ok); }
+.tline .pc { font-family: var(--f-mono); font-size: .8rem; text-align: right; color: var(--muted); }
+.hist { display: flex; gap: 6px; align-items: flex-end; height: 120px; }
+.hist .hb { flex: 1; max-width: 46px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; }
+.hist .hb i { display: block; width: 100%; background: var(--azur); border-radius: 4px 4px 0 0; min-height: 3px; }
+.hist .hb small { font-size: .68rem; color: var(--muted); font-family: var(--f-mono); white-space: nowrap; }
+.cal-host { position: relative; }
+.cal-wrap { overflow-x: auto; padding-bottom: 4px; }
+.cal { display: grid; gap: 3px; width: max-content; }
+.cal .c { width: 15px; height: 15px; border-radius: 3px; border: 0; padding: 0; cursor: pointer; }
+.cal .c.fut { visibility: hidden; }
+.cal .c.today { outline: 2px solid var(--azur); outline-offset: 1px; }
+.cal .ml, .cal .dl { font-size: .68rem; color: var(--muted); line-height: 15px; white-space: nowrap; }
+.l0 { background: var(--h0); } .l1 { background: var(--h1); } .l2 { background: var(--h2); } .l3 { background: var(--h3); } .l4 { background: var(--h4); }
+.legend { display: flex; align-items: center; gap: 3px; font-size: .75rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.cal-tip { position: absolute; z-index: 3; background: var(--fg); color: var(--bg); border-radius: 8px; padding: 10px 12px; font-size: .88rem; line-height: 1.45; width: 230px; pointer-events: none; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.cal-tip .muted { color: inherit; opacity: .75; font-size: .8rem; }
 textarea { width: 100%; min-height: 80px; font: .8rem var(--f-mono); border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--bg); color: var(--fg); }
 .list { display: grid; gap: 8px; }
 .item { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; text-align: left; font: 1rem var(--f-body); color: var(--fg); width: 100%; }
@@ -114,7 +175,7 @@ textarea { width: 100%; min-height: 80px; font: .8rem var(--f-mono); border: 1px
   <header>
     <span class="eyebrow">BTS 2e année · Bloc de compétences 2</span>
     <h1>Révision BC2</h1>
-    <p class="lede">Hémopathies, leucémies aiguës, hémostase, fibrinolyse, mycologie, LCS et lipides. Choisis les sujets, puis un mode de travail.</p>
+    <p class="lede">Hémopathies, leucémies aiguës, hémostase, fibrinolyse, mycologie, LCS et lipides. Suis le programme sur 2 semaines, ou choisis toi-même les sujets et un mode de travail.</p>
   </header>
   <div class="chips" id="topics" role="group" aria-label="Sujets"></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
