@@ -59,7 +59,7 @@ $("#topics").addEventListener("click", e => {
   else { sel.has(k) ? sel.delete(k) : sel.add(k); if (!sel.size) sel = new Set(Object.keys(T)); }
   renderTopics(); render();
 });
-const TABS = [["prog", "Programme"], ["fiches", "Fiches"], ["cartes", "Cartes"], ["quiz", "Quiz"], ["cas", "Cas cliniques"], ["images", "Images"], ["ctrl", "Contrôle"], ["suivi", "Suivi"]];
+const TABS = [["prog", "Programme"], ["suivi", "Suivi"], ["fiches", "Fiches"], ["cartes", "Cartes"], ["quiz", "Quiz"], ["cas", "Cas cliniques"], ["images", "Images"], ["ctrl", "Contrôle"]];
 function renderTabs() {
   $("#tabs").innerHTML = TABS.map(([k, n]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${tab === k}">${n}</button>`).join("");
   $("#topics").hidden = tab === "prog" || tab === "suivi";
