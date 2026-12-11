@@ -308,6 +308,24 @@ details.rappel .fxb{display:grid;gap:10px;margin-top:10px}
 .exs:has(.formula){grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
 .errs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}.err{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--ko);border-radius:12px;padding:12px 14px;display:grid;gap:6px;min-width:0}.err .ok-r{background:var(--ok-soft);border-radius:8px;padding:6px 10px}
 
+/* Parcours : leçons et points à revoir */
+.lesson{margin-top:10px;border:1px solid var(--line);border-left:4px solid var(--deep);background:var(--deep-soft);border-radius:8px;padding:10px 12px;color:var(--ink);font-size:14.5px;font-weight:400;line-height:1.45;text-align:left}
+.lesson .ls-it+.ls-it{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.lesson .ls-tag{display:inline-block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--deep);margin-right:4px}
+.lesson .ls-def{margin:6px 0 8px}
+.lesson button.ls-open{padding:5px 12px;font-size:14px}
+details.lesson.short>summary{cursor:pointer;font-weight:700;color:var(--deep)}
+details.lesson.short[open]>summary{margin-bottom:8px}
+.ls-flash{animation:lsflash 2.6s ease}
+@keyframes lsflash{0%,55%{background:var(--warn-soft);box-shadow:0 0 0 4px var(--warn-soft)}100%{background:transparent;box-shadow:none}}
+section[data-view="fiches"] h4.fxh,details.rappel>summary{scroll-margin-top:64px}
+#ls-back{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom,0px));white-space:nowrap;z-index:2147483000;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pchip{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;margin:2px 0;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);line-height:1.3}
+.pchip.weak{background:var(--ko-soft);border-color:var(--ko)}.pchip.mid{background:var(--warn-soft);border-color:var(--warn)}.pchip.ok{background:var(--ok-soft);border-color:var(--ok)}.pchip.new{color:var(--muted)}
+.pa-chap{margin:8px 0}.pa-fr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:4px 0}.pa-fn{min-width:64px;font-size:13px;font-weight:700;color:var(--muted)}
+.pa-h{margin:16px 0 6px}.pa-act{display:flex;flex-wrap:wrap;gap:6px}.pa-act button{padding:5px 10px;font-size:14px}
+.pa-def>summary{cursor:pointer;font-size:13px;color:var(--deep);margin-top:4px}.pa-def p{margin:4px 0 0;font-size:14px}
+.pa-log{margin:0;padding-left:18px;display:grid;gap:4px}.pa-log li{font-size:14px}.ls-sum{margin-top:10px}
 </style>
 <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
@@ -360,6 +378,16 @@ details.rappel .fxb{display:grid;gap:10px;margin-top:10px}
     <div class="row spread"><h3>Jours de travail</h3><div class="legend" aria-hidden="true">Moins <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> Plus</div></div>
     <p class="note">Une case par jour. Plus elle est foncée, plus Ilyan a fait d'activités ce jour-là. Touche une case pour le détail.</p>
     <div class="cal-wrap" id="cal"></div>
+  </div>
+  <div class="panel" id="pa-panel">
+    <div class="row spread"><h3>Mon parcours et mes points à revoir</h3><button class="hot" id="pa-rev">Quiz sur mes points à revoir</button></div>
+    <p class="note">Chaque réponse (quiz, séances, calculs, défis, labo, contrôles) est rattachée au paragraphe du cours qui contient la leçon. Un paragraphe passe « à revoir » dès qu'une erreur y est faite ; il en sort quand les réussites dépassent les erreurs et que la dernière réponse est juste. Les quiz, les séances et les défis posent d'abord les questions de ces paragraphes.</p>
+    <div class="stats" id="pa-stats"></div>
+    <div id="pa-weak"></div>
+    <h4 class="pa-h">Carte du cours</h4>
+    <div class="pa-map" id="pa-map"></div>
+    <h4 class="pa-h">Journal des dernières activités</h4>
+    <div id="pa-log"></div>
   </div>
   <div class="panel">
     <div class="row spread"><h3>Compétences</h3><button class="hot" id="st-weak">Réviser mes points faibles</button></div>
@@ -1227,7 +1255,7 @@ details.rappel .fxb{display:grid;gap:10px;margin-top:10px}
 <!-- QUIZ -->
 <section data-view="quiz" hidden>
   <h2>Quiz</h2>
-  <p class="lead">10 questions à choix multiple, avec l'explication après chaque réponse.</p>
+  <p class="lead">10 questions à choix multiple. Après une erreur : la correction, la définition et l'endroit du cours où se trouve la leçon (chapitre › fiche › paragraphe). Les questions sur tes points à revoir passent en premier.</p>
   <div class="panel"><div class="row spread">
     <label class="sel">Thème <select id="qz-cat"></select></label>
     <button id="qz-start">Lancer le quiz</button>
@@ -1782,7 +1810,7 @@ function gradeFields(ex,pfx){let ok=0;const V=fieldVals(ex,pfx);ex.carried=0;ex.
   else{if(f.type==="choice")good=el.value!==""&&+el.value===f.ans;else{const q=parseQty(el.value,f);good=!q.err&&okNum(q.v,f.ans,f.tol);}
     if(!good&&f.type!=="choice"){const c=(ex.carry||CARRY[ex.k]||{})[f.id];if(c){try{const exp=c[0](V,ex.ctx);if(carryOk(V[f.id],exp,f)&&!okNum(exp,f.ans,f.tol)){carry=true;html=carryHTML(ex,f,c[1],V,exp);}}catch(e){}}}}
   el.classList.remove("ok","ko","carry");el.classList.add(good?"ok":carry?"carry":"ko");el.disabled=true;if(good||carry)ok++;if(carry)ex.carried++;ex.res[f.id]=good?"ok":carry?"carry":"ko";
-  const att=`<span class="att">Attendu : ${esc(f.type==="choice"?f.opts[f.ans]:nf(f.ans,3)+" "+(f.unit||""))}</span>`;
+  const att=`<span class="att">Bonne réponse : ${esc(f.type==="choice"?f.opts[f.ans]:nf(f.ans,3)+" "+(f.unit||""))}</span>`;
   const bx=$("#"+pfx+f.id+"-a");bx.innerHTML=good?html:carry?att+html:att+(html||diagHTML(ex,f,el.value));});return ok;}
 function cxNew(){const k=$("#cx-type").value;renderCalc($("#cx-zone"),k,"cx-",null);}
 $("#cx-new").onclick=cxNew;$("#cx-type").onchange=cxNew;
@@ -1857,11 +1885,11 @@ document.addEventListener("click",e=>{const t=document.querySelector(".cal-tip")
 let calRz;window.addEventListener("resize",()=>{clearTimeout(calRz);calRz=setTimeout(drawCal,200);});
 
 /* Sauvegarde */
-$("#bk-copy").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify({a:AS,p:PS,c:CS,l:LB,s:SK}))));const ta=$("#bk-text");ta.value=code;
+$("#bk-copy").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify({a:AS,p:PS,c:CS,l:LB,s:SK,pa:PA}))));const ta=$("#bk-text");ta.value=code;
  const done=()=>$("#bk-msg").textContent="Code copié. Colle-le dans cette case sur l'autre appareil, puis touche « Charger le code collé ».";
  try{navigator.clipboard.writeText(code).then(done,()=>{ta.select();$("#bk-msg").textContent="Le code est sélectionné dans la case : copie-le avec Ctrl+C (ou appui long).";});}catch(e){ta.select();}};
 $("#bk-load").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("#bk-text").value.trim()))));
- if(!o||!o.a||!o.p)throw 0;Object.assign(AS,o.a);Object.assign(PS,o.p);Object.assign(CS,o.c||{hist:[]});LB=o.l||{};if(o.s)Object.assign(SK,o.s);persist(K_SK,SK);
+ if(!o||!o.a||!o.p)throw 0;Object.assign(AS,o.a);Object.assign(PS,o.p);Object.assign(CS,o.c||{hist:[]});LB=o.l||{};if(o.s)Object.assign(SK,o.s);persist(K_SK,SK);if(o.pa){Object.assign(PA,o.pa);paSave();}
  persist(K_ACT,AS);persist(K_PROG,PS);persist(K_CTRL,CS);try{localStorage.setItem(K_CARDS,JSON.stringify(LB));}catch(e){}
  drawProg();drawBoxes();drawSuivi();$("#bk-msg").textContent="Progression chargée.";}catch(e){$("#bk-msg").textContent="Ce code n'est pas reconnu. Recopie-le en entier, sans espace au début ni à la fin.";}};
 
@@ -2093,26 +2121,26 @@ const DEFIS={
    z.querySelectorAll("select").forEach(x=>x.disabled=true);$("#eq-ok").disabled=true;
    $("#eq-res").innerHTML=`<div class="fb ${ok===4?"ok":ok>=2?"mid":"ko"}">${ok===4?"Équation juste.":"Pas encore."} Réponse : <b>${s.eq[0]}</b></div><ul class="tips" style="margin-top:8px">${msgs.map(m=>`<li>${m}</li>`).join("")}<li>Contrôle : ${s.cat[1]} × (+${s.cat[2]}) + ${s.an[1]} × (−${s.an[2]}) = 0.</li></ul>`;done(ok/4);};}},
  chasse:{name:"Chasse aux erreurs",comp:"cond",desc:"Tu corriges une copie : touche la ligne fausse, nomme le type d'erreur, puis lis la correction.",render(z,done,o){
-  const it=pick(byComp(CHASSE,o&&o.comp));let sel=-1;const cats=shuffle(CHASSE_CATS.filter(c=>c!==it.cat)).slice(0,3).concat(it.cat);const co=shuffle(cats);
+  const it=pickP(byComp(CHASSE,o&&o.comp));PA_DF=it;let sel=-1;const cats=shuffle(CHASSE_CATS.filter(c=>c!==it.cat)).slice(0,3).concat(it.cat);const co=shuffle(cats);
   z.innerHTML=`<span class="tag">Chasse aux erreurs · ${CNAME[it.comp]}</span><div class="enonce">${it.ctx}</div><p class="note">1. Touche la ligne qui contient l'erreur.</p><div class="copy">${it.lines.map((l,i)=>`<button type="button" data-l="${i}" aria-pressed="false">${i+1}. ${l}</button>`).join("")}</div><label class="sel">2. Type d'erreur <select id="ch-cat"><option value="">choisir…</option>${co.map(c=>`<option value="${c}">${ERRCAT[c]}</option>`).join("")}</select></label><div class="row"><button id="ch-ok">Valider</button></div><div id="ch-res"></div>`;
   z.querySelectorAll(".copy button").forEach(b=>b.onclick=()=>{if(b.disabled)return;sel=+b.dataset.l;z.querySelectorAll(".copy button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));});
   $("#ch-ok").onclick=()=>{const okL=sel===it.bad,okC=$("#ch-cat").value===it.cat;z.querySelectorAll(".copy button").forEach(b=>{b.disabled=true;if(+b.dataset.l===it.bad)b.classList.add("right");else if(+b.dataset.l===sel)b.classList.add("wrong");});$("#ch-cat").disabled=true;$("#ch-ok").disabled=true;
    $("#ch-res").innerHTML=`<div class="fb ${okL&&okC?"ok":okL||okC?"mid":"ko"}">${okL?"Bonne ligne.":"L'erreur est à la ligne "+(it.bad+1)+"."} ${okC?"Bon type d'erreur.":"Type d'erreur : "+ERRCAT[it.cat]+"."}</div><div class="corr" style="margin-top:10px"><p><b>Correction.</b> ${it.fix}</p><p><b>Pourquoi.</b> ${it.why}</p></div>`;done((okL?0.6:0)+(okC?0.4:0),{comp:it.comp});};}},
  vf:{name:"Vrai ou faux argumenté",comp:"cond",desc:"Juge l'affirmation, puis choisis la justification. Les deux comptent.",render(z,done,o){
-  const it=pick(byComp(VF,o&&o.comp));const jo=shuffle(it.j.map((t,i)=>i));
+  const it=pickP(byComp(VF,o&&o.comp));PA_DF=it;const jo=shuffle(it.j.map((t,i)=>i));
   z.innerHTML=`<span class="tag">Vrai ou faux argumenté · ${CNAME[it.comp]}</span><p class="q">${it.s}</p><div>${segHTML("vf",["Vrai","Faux"])}</div><p class="note">Justification :</p><div class="opts">${jo.map(i=>`<label class="sel" style="color:var(--ink)"><input type="radio" name="vfj" value="${i}"> ${it.j[i]}</label>`).join("")}</div><div class="row"><button id="vf-ok">Valider</button></div><div id="vf-res"></div>`;bindSeg(z);
   $("#vf-ok").onclick=()=>{const v=segVal(z,"vf");const jv=z.querySelector('input[name="vfj"]:checked');const okV=v===(it.v?0:1),okJ=!!jv&&+jv.value===0;
    z.querySelectorAll(".seg button").forEach(b=>{b.disabled=true;if(+b.dataset.v===(it.v?0:1))b.classList.add("right");else if(+b.dataset.v===v)b.classList.add("wrong");});z.querySelectorAll('input[name="vfj"]').forEach(x=>x.disabled=true);$("#vf-ok").disabled=true;
    $("#vf-res").innerHTML=`<div class="fb ${okV&&okJ?"ok":okV||okJ?"mid":"ko"}">${it.v?"Vrai":"Faux"}. ${it.j[0]}</div>${okV&&!okJ?`<p class="note" style="margin-top:6px">Bon jugement, mais la justification choisie ne prouve rien : c'est elle qui rapporte les points à l'examen.</p>`:""}`;done((okV?0.5:0)+(okJ?0.5:0),{comp:it.comp});};}},
  ordre:{name:"Remettre le raisonnement dans l'ordre",comp:"cond",desc:"Range les étapes avec les flèches, puis valide.",render(z,done,o){
-  const it=pick(byComp(ORDRES,o&&o.comp));let cur=shuffle(it.s.map((s,i)=>i));let tries=0;while(cur.every((v,i)=>v===i)&&tries++<10)cur=shuffle(cur);let fin=false;
+  const it=pickP(byComp(ORDRES,o&&o.comp));PA_DF=it;let cur=shuffle(it.s.map((s,i)=>i));let tries=0;while(cur.every((v,i)=>v===i)&&tries++<10)cur=shuffle(cur);let fin=false;
   const draw=()=>{z.querySelector(".ord").innerHTML=cur.map((v,p)=>`<li class="${fin?(v===p?"right":"wrong"):""}"><span class="n">${p+1}</span><span>${it.s[v]}</span><span class="mv">${fin?"":`<button class="ghost" data-u="${p}" aria-label="Monter" ${p===0?"disabled":""}>↑</button><button class="ghost" data-d="${p}" aria-label="Descendre" ${p===cur.length-1?"disabled":""}>↓</button>`}</span></li>`).join("");
    z.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const p=+b.dataset.u;[cur[p-1],cur[p]]=[cur[p],cur[p-1]];draw();});z.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const p=+b.dataset.d;[cur[p+1],cur[p]]=[cur[p],cur[p+1]];draw();});};
   z.innerHTML=`<span class="tag">Remettre dans l'ordre · ${CNAME[it.comp]}</span><p class="q">${it.t}</p><ol class="ord"></ol><div class="row"><button id="or-ok">Valider l'ordre</button></div><div id="or-res"></div>`;draw();
   $("#or-ok").onclick=()=>{fin=true;draw();const ok=cur.filter((v,p)=>v===p).length;$("#or-ok").disabled=true;
    $("#or-res").innerHTML=`<div class="fb ${ok===cur.length?"ok":ok>=cur.length/2?"mid":"ko"}">${ok} / ${cur.length} étapes à la bonne place.</div><div class="corr" style="margin-top:10px"><ol class="tips">${it.s.map(s=>`<li>${s}</li>`).join("")}</ol><p>${it.why}</p></div>`;done(ok/cur.length,{comp:it.comp});};}},
  formule:{name:"Manipuler une formule",comp:"cond",desc:"Choisis l'expression juste. La correction montre la vérification par les unités.",render(z,done,o){
-  const it=pick(byComp(FORMULES,o&&o.comp));const ord=shuffle(it.o.map((t,i)=>i));
+  const it=pickP(byComp(FORMULES,o&&o.comp));PA_DF=it;const ord=shuffle(it.o.map((t,i)=>i));
   z.innerHTML=`<span class="tag">Manipuler une formule · ${CNAME[it.comp]}</span><p class="q">${it.q}</p><div class="opts">${ord.map(i=>`<button class="opt mono" data-i="${i}">${it.o[i]}</button>`).join("")}</div><div id="fo-res"></div>`;
   z.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const good=+b.dataset.i===0;z.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===0)x.classList.add("right");});if(!good)b.classList.add("wrong");
    $("#fo-res").innerHTML=`<div class="fb ${good?"ok":"ko"}" style="margin-top:10px">${good?"Juste.":"Non."} ${it.why}</div>`;done(good?1:0,{comp:it.comp});});}},
@@ -2165,17 +2193,17 @@ function simElectro(z){const aa=shuffle(AAS).slice(0,3).sort((a,b)=>a[1]-b[1]);l
   if(bad&&st.tries<LAB_MAXT){st.lock=st.lock||{};R0.forEach((r,i)=>{const bs=z.querySelectorAll(`.seg button[data-g="e${i}"]`),seg=bs[0].parentElement,w=$("#elw"+i);w.hidden=false;
     if(r.v===r.d){st.lock[i]=1;seg.classList.remove("ring-ko");bs.forEach(b=>{b.disabled=true;if(+b.dataset.v===r.d)b.classList.add("right");});w.innerHTML=st.hist[i].length>1?histHTML(st.hist[i]):"";}
     else{seg.classList.add("ring-ko");w.innerHTML=histHTML(st.hist[i])+`<div class="diag ghelp"><b>Aide pour trouver ton erreur.</b> ${helpE(aa[i],r.v,r.d)}</div>`;}});
-   const left=LAB_MAXT-st.tries;$("#el-res").innerHTML=`<div class="fb mid">Essai ${st.tries} sur ${LAB_MAXT} : ${bad} prévision${bad>1?"s":""} à revoir, entourée${bad>1?"s":""} en rouge. Lis l'aide, change ta réponse, puis relance. Il te reste ${left} essai${left>1?"s":""}.</div>`;$("#el-go").textContent=`Lancer la migration (essai ${st.tries+1} sur ${LAB_MAXT})`;return;}
+   const left=LAB_MAXT-st.tries;$("#el-res").innerHTML=`<div class="fb mid">Essai ${st.tries} sur ${LAB_MAXT} : ${bad} prévision${bad>1?"s":""} à revoir, entourée${bad>1?"s":""} en rouge. Lis l'aide, change ta réponse, puis relance. Il te reste ${left} essai${left>1?"s":""}.</div>${paLesson(["6.3"],{short:1})}`;$("#el-go").textContent=`Lancer la migration (essai ${st.tries+1} sur ${LAB_MAXT})`;return;}
   st.done=true;$("#el-go").textContent="Lancer la migration";z.querySelectorAll(".seg").forEach(x=>x.classList.remove("ring-ko"));let ok=0;aa.forEach((a,i)=>{const d=dir(pH,a[1]),v=segVal(z,"e"+i);if(v===d)ok++;z.querySelectorAll(`.seg button[data-g="e${i}"]`).forEach(b=>{b.disabled=true;if(+b.dataset.v===d)b.classList.add("right");else if(+b.dataset.v===v)b.classList.add("wrong");});
    const w=$("#elw"+i);w.hidden=false;w.innerHTML=(st.hist[i]&&st.hist[i].length>1?histHTML(st.hist[i]):"")+(d===1?`pH = pHi : charge globale nulle, pas de migration.`:d===2?`pH ${fr(pH,1)} > pHi ${fr(a[1],1)} : charge globale négative → vers le pôle +.`:`pH ${fr(pH,1)} < pHi ${fr(a[1],1)} : charge globale positive → vers le pôle −.`);});
-  draw(true);$("#el-go").disabled=true;logAct("labo");logTheme("electro",ok,aa.length);award("electro",ok/aa.length,{kind:"labo"});
+  draw(true);$("#el-go").disabled=true;logAct("labo");logTheme("electro",ok,aa.length);award("electro",ok/aa.length,{kind:"labo"});paTrack("lab:electro",["6.3"],ok===aa.length);paLog("labo","Labo · électrophorèse",ok,aa.length,ok===aa.length?[]:["6.3"]);
   const A=aa[0],B=aa[aa.length-1];
-  $("#el-res").innerHTML=`<div class="fb ${ok===aa.length?"ok":ok?"mid":"ko"}">${ok} / ${aa.length} prévisions justes${ok===aa.length?(st.tries===1?", du premier coup":` (au ${st.tries}e essai)`):` après ${LAB_MAXT} essais`}.</div><div class="panel" style="margin-top:10px"><h3>Défi séparation</h3><p>Trouve un pH où <b>${A[0]}</b> migre vers le pôle + et <b>${B[0]}</b> vers le pôle −.</p><label class="sel" for="el-sl">pH = <span class="mono" id="el-slv">${fr(pH,1)}</span></label><input type="range" id="el-sl" min="1" max="12" step="0.1" value="${pH}" style="width:100%"><div class="row"><button id="el-sep">Valider ce pH (essai 1 sur ${LAB_MAXT})</button></div><div id="el-sepr"></div></div>`;
+  $("#el-res").innerHTML=`<div class="fb ${ok===aa.length?"ok":ok?"mid":"ko"}">${ok} / ${aa.length} prévisions justes${ok===aa.length?(st.tries===1?", du premier coup":` (au ${st.tries}e essai)`):` après ${LAB_MAXT} essais`}.</div>${ok===aa.length?"":`<div class="diag" style="margin-top:8px"><b>Correction.</b> À pH ${fr(pH,1)} : ${aa.map(a=>`${a[0]} (pHi ${fr(a[1],1)}) ${["migre vers le pôle −","reste immobile","migre vers le pôle +"][dir(pH,a[1])]}`).join(" ; ")}.</div>${paLesson(["6.3"])}`}<div class="panel" style="margin-top:10px"><h3>Défi séparation</h3><p>Trouve un pH où <b>${A[0]}</b> migre vers le pôle + et <b>${B[0]}</b> vers le pôle −.</p><label class="sel" for="el-sl">pH = <span class="mono" id="el-slv">${fr(pH,1)}</span></label><input type="range" id="el-sl" min="1" max="12" step="0.1" value="${pH}" style="width:100%"><div class="row"><button id="el-sep">Valider ce pH (essai 1 sur ${LAB_MAXT})</button></div><div id="el-sepr"></div></div>`;
   $("#el-sl").oninput=e=>{pH=+e.target.value;$("#el-slv").textContent=fr(pH,1);$("#el-ph").textContent=fr(pH,1);draw(true);};
   $("#el-sep").onclick=()=>{const good=pH>A[1]+0.2&&pH<B[1]-0.2;st.sepT=(st.sepT||0)+1;(st.sepH=st.sepH||[]).push(["pH "+fr(pH,1),good?"ok":"ko"]);const D=["vers le pôle −","immobile","vers le pôle +"];
-   if(good){$("#el-sepr").innerHTML=`<div class="fb ok" style="margin-top:8px">${histHTML(st.sepH.length>1?st.sepH:null)}Oui : pH entre les deux pHi (${fr(A[1],1)} et ${fr(B[1],1)}), ${A[0]} est chargé négativement et ${B[0]} positivement.</div>`;$("#el-sep").disabled=true;$("#el-sl").disabled=true;award("electro",st.sepT===1?1:st.sepT===2?0.8:0.6,{kind:"sep",base:60});return;}
-   if(st.sepT<LAB_MAXT){const left=LAB_MAXT-st.sepT;$("#el-sepr").innerHTML=`<div class="diag ghelp" style="margin-top:8px">${histHTML(st.sepH)}<b>Pas encore. Aide :</b> à pH ${fr(pH,1)}, ${A[0]} est ${D[dir(pH,A[1])]} et ${B[0]} est ${D[dir(pH,B[1])]}. Pour aller vers le pôle +, un acide aminé doit être chargé négativement, donc pH &gt; son pHi ; pour aller vers le pôle −, il faut pH &lt; son pHi. Déplace le curseur et regarde la bande. <i>(il te reste ${left} essai${left>1?"s":""})</i></div>`;$("#el-sep").textContent=`Valider ce pH (essai ${st.sepT+1} sur ${LAB_MAXT})`;return;}
-   $("#el-sepr").innerHTML=`<div class="fb ko" style="margin-top:8px">${histHTML(st.sepH)}Non : il faut un pH strictement compris entre pHi(${A[0]}) = ${fr(A[1],1)} et pHi(${B[0]}) = ${fr(B[1],1)}. Entre les deux, ${A[0]} a perdu des H⁺ (charge négative, vers +) et ${B[0]} en a gagné (charge positive, vers −).</div>`;$("#el-sep").disabled=true;$("#el-sl").disabled=true;award("electro",0.3,{kind:"sep",base:0,weight:0.15});};
+   if(good){$("#el-sepr").innerHTML=`<div class="fb ok" style="margin-top:8px">${histHTML(st.sepH.length>1?st.sepH:null)}Oui : pH entre les deux pHi (${fr(A[1],1)} et ${fr(B[1],1)}), ${A[0]} est chargé négativement et ${B[0]} positivement.</div>`;$("#el-sep").disabled=true;$("#el-sl").disabled=true;award("electro",st.sepT===1?1:st.sepT===2?0.8:0.6,{kind:"sep",base:60});paTrack("lab:sep",["6.4"],st.sepT===1);paSave();return;}
+   if(st.sepT<LAB_MAXT){const left=LAB_MAXT-st.sepT;$("#el-sepr").innerHTML=`<div class="diag ghelp" style="margin-top:8px">${histHTML(st.sepH)}<b>Pas encore. Aide :</b> à pH ${fr(pH,1)}, ${A[0]} est ${D[dir(pH,A[1])]} et ${B[0]} est ${D[dir(pH,B[1])]}. Pour aller vers le pôle +, un acide aminé doit être chargé négativement, donc pH &gt; son pHi ; pour aller vers le pôle −, il faut pH &lt; son pHi. Déplace le curseur et regarde la bande. <i>(il te reste ${left} essai${left>1?"s":""})</i></div>${paLesson(["6.4"],{short:1})}`;$("#el-sep").textContent=`Valider ce pH (essai ${st.sepT+1} sur ${LAB_MAXT})`;return;}
+   $("#el-sepr").innerHTML=`<div class="fb ko" style="margin-top:8px">${histHTML(st.sepH)}Non : il faut un pH strictement compris entre pHi(${A[0]}) = ${fr(A[1],1)} et pHi(${B[0]}) = ${fr(B[1],1)}. Entre les deux, ${A[0]} a perdu des H⁺ (charge négative, vers +) et ${B[0]} en a gagné (charge positive, vers −).</div>${paLesson(["6.4"])}`;$("#el-sep").disabled=true;$("#el-sl").disabled=true;award("electro",0.3,{kind:"sep",base:0,weight:0.15});paTrack("lab:sep",["6.4"],false);paSave();};
 
   $("#el-res").insertAdjacentHTML("beforeend",`<div class="row" style="margin-top:10px"><button id="el-again">Nouvelle électrophorèse</button></div>`);$("#el-again").onclick=()=>simElectro(z);};}
 function simDilution(z){const PIP=[1,2,5,10,20,25,50],FIO=[50,100,200,250,500];let C0,Vf,F,Vm,tries=0;do{C0=pick([0.10,0.20,0.50,1.00]);Vf=pick([50,100,200,250]);F=pick([2,4,5,10,20,25,50]);Vm=Vf/F;tries++;}while(!PIP.includes(Vm)&&tries<300);const Cf=C0/F;
@@ -2207,12 +2235,12 @@ function simDilution(z){const PIP=[1,2,5,10,20,25,50],FIO=[50,100,200,250,500];l
    Object.keys(OK).forEach(k=>{if(dL[k])return;const b=$(box[k]);
     if(OK[k]){dL[k]=1;b.innerHTML=dH[k].length>1?histHTML(dH[k]):"";if(k==="R"){sel.disabled=true;sel.classList.remove("ko");sel.classList.add("ok");}if(k==="V"){$("#dl-vm").disabled=true;$("#dl-vm").classList.remove("ko");$("#dl-vm").classList.add("ok");}if(k==="I")["#dl-ins","#dl-fio"].forEach(id=>{$(id).classList.remove("ring-ko");$(id).querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.getAttribute("aria-pressed")==="true")x.classList.add("right");});});if(k==="S"){$("#dl-st").classList.remove("ring-ko");$("#dl-reset").disabled=true;$("#dl-st").querySelectorAll("button").forEach(x=>x.disabled=true);}}
     else{b.innerHTML=histHTML(dH[k])+`<div class="diag ghelp"><b>Aide pour trouver ton erreur.</b> ${helpD[k](q)}</div>`;if(k==="R")sel.classList.add("ko");if(k==="V")$("#dl-vm").classList.add("ko");if(k==="I"){$("#dl-ins").classList.toggle("ring-ko",ip!=="p"+Vm);$("#dl-fio").classList.toggle("ring-ko",fo!=="f"+Vf);}if(k==="S")$("#dl-st").classList.add("ring-ko");}});
-   const left=LAB_MAXT-dT;$("#dl-res").innerHTML=`<div class="fb mid">Essai ${dT} sur ${LAB_MAXT} : ${nb} étape${nb>1?"s":""} à revoir, entourée${nb>1?"s":""} en rouge. Lis l'aide, corrige, puis valide à nouveau. Il te reste ${left} essai${left>1?"s":""}.</div>`;$("#dl-ok").textContent=`Valider la préparation (essai ${dT+1} sur ${LAB_MAXT})`;tex($("#dl-res").parentElement);return;}
+   const left=LAB_MAXT-dT;$("#dl-res").innerHTML=`<div class="fb mid">Essai ${dT} sur ${LAB_MAXT} : ${nb} étape${nb>1?"s":""} à revoir, entourée${nb>1?"s":""} en rouge. Lis l'aide, corrige, puis valide à nouveau. Il te reste ${left} essai${left>1?"s":""}.</div>${paLesson(["2.5"],{short:1})}`;$("#dl-ok").textContent=`Valider la préparation (essai ${dT+1} sur ${LAB_MAXT})`;tex($("#dl-res").parentElement);return;}
   ["#dl-ins","#dl-fio","#dl-st"].forEach(id=>$(id).classList.remove("ring-ko"));["R","V","I","S"].forEach(k=>{const b=$({R:"#dl-rel-a",V:"#dl-vm-a",I:"#dl-I-a",S:"#dl-S-a"}[k]);b.innerHTML=dH[k].length>1?histHTML(dH[k]):"";});$("#dl-ok").textContent="Valider la préparation";
   const ok=[okR,okV,okI,okS].filter(Boolean).length;const errs=[];if(!okV)errs.push(q.err?"conv":"formule");if(!okS)errs.push("interp");logErrs(errs);
   z.querySelectorAll("select,input,.kit button,#dl-reset").forEach(x=>x.disabled=true);$("#dl-ok").disabled=true;fl(true);
   $("#dl-res").innerHTML=`<div class="fb ${ok===4?"ok":ok>=2?"mid":"ko"}">${ok===4?"Préparation réussie":"Préparation à reprendre"} (${ok} / 4 étapes justes${ok===4?(dT===1?", du premier coup":`, au ${dT}e essai`):`, après ${LAB_MAXT} essais`}).</div><div class="corr" style="margin-top:10px"><p>${okR?"✓":"✗"} Relation : la quantité de soluté se conserve, C_mère × V_mère = C_fille × V_fille.</p>`+R`\[V_{\text{mère}}=\frac{C_{\text{fille}}\times V_{\text{fille}}}{C_{\text{mère}}}=\frac{${tx(Cf,3)}\times ${Vf}}{${tx(C0,3)}}=${tx(Vm,3)}\ \text{mL}\]`+`<p>${okV?"✓":"✗"} Volume : ${nf(Vm,3)} mL (facteur de dilution F = ${F}).</p><p>${okI?"✓":"✗"} Verrerie : pipette jaugée de ${Vm} mL et fiole jaugée de ${Vf} mL. Une éprouvette ou un bécher ne sont pas assez précis.</p><p>${okS?"✓":"✗"} Gestes : ${STEPS.join(" → ")}.</p></div><div class="row" style="margin-top:10px"><button id="dl-again">Nouvelle dilution</button></div>`;
-  logAct("labo");logTheme("conc",ok,4);award("conc",ok/4,{kind:"labo",base:120});$("#dl-again").onclick=()=>simDilution(z);tex(z);};}
+  logAct("labo");logTheme("conc",ok,4);award("conc",ok/4,{kind:"labo",base:120});paTrack("lab:dilution",["2.5"],ok===4);paLog("labo","Labo · dilution",ok,4,ok===4?[]:["2.5"]);if(ok<4){const cc=$("#dl-res .corr");if(cc)cc.insertAdjacentHTML("afterend",paLesson(["2.5"]));}$("#dl-again").onclick=()=>simDilution(z);tex(z);};}
 function lbNew(){const k=$("#lb-type").value;$("#lb-desc").textContent=LABOS[k].desc;LABOS[k].render($("#lb-zone"));}
 
 /* ---------- Séance ciblée « Réviser mes points faibles » ---------- */
@@ -2228,9 +2256,9 @@ function qcmSet(zone,qs,done){zone.innerHTML=`<span class="tag">Questions de cou
   $("#sq-ok").disabled=true;logAct("quiz");Object.entries(th).forEach(([t,r])=>{logTheme(t,r[0],r[1]);award(THEME2COMP[t],r[0]/r[1],{base:15*r[1],kind:"quiz",weight:0.25});});done(ok/qs.length);};}
 function startSession(focus){const comps=focus?[focus]:pickWeak();const acts=[];
  comps.forEach((c,ci)=>{const calcs=COMP_CALC[c]||[],defs=COMP_DEFI[c]||["vf"];const th=COMP2THEME[c]==="calc"?"cond":COMP2THEME[c];
-  if(calcs.length)acts.push({l:`Calcul · ${CNAME[c]}`,run:(z,d)=>renderCalc(z,pick(calcs),"se-",d)});
+  if(calcs.length)acts.push({l:`Calcul · ${CNAME[c]}`,run:(z,d)=>renderCalc(z,paPickGen(calcs),"se-",d)});
   acts.push({l:`Défi · ${CNAME[c]}`,run:(z,d)=>runDefi(z,pick(defs),c,d)});
-  if(ci===0||focus)acts.push({l:`Questions de cours · ${CNAME[c]}`,run:(z,d)=>qcmSet(z,shuffle(QCM.filter(q=>q.t===th)).slice(0,3),d)});
+  if(ci===0||focus)acts.push({l:`Questions de cours · ${CNAME[c]}`,run:(z,d)=>qcmSet(z,prioQ(QCM.filter(q=>q.t===th),3),d)});
   if(focus)acts.push({l:`Défi · ${CNAME[c]}`,run:(z,d)=>runDefi(z,pick(defs),c,d)});});
  if(!focus&&!comps.includes("unites")&&(SK.errs.conv||0)>=2)acts.push({l:"Calcul · Conversions d'unités",run:(z,d)=>renderCalc(z,"conv","se-",d)});
  while(acts.length<5)acts.push({l:"Vrai ou faux argumenté",run:(z,d)=>runDefi(z,"vf",comps[0],d)});
@@ -2833,7 +2861,7 @@ function simTitrage(z,mission){
  const ask=()=>{if(pts.length>=6&&$("#tp-splitw").hidden){$("#tp-splitw").hidden=false;st.split=Math.round(V/2*10)/10;$("#tp-split").value=st.split;$("#tp-splitv").textContent=fr(st.split,1)+" mL";refit();draw();}
   if(pts.length>=6&&!$("#tp-q").innerHTML){const spn=S.sp(1,0).map(x=>x[0]);const fields=[{id:"ve",label:"Volume équivalent Véq (lu à l'intersection des droites)",unit:"mL",ans:Ve,tol:0.4},{id:"cons",label:"Espèce titrée, consommée avant l'équivalence",type:"choice",opts:spn,ans:spn.indexOf(S.cons)},{id:"av",label:"Allure avant l'équivalence",type:"choice",opts:AVO,ans:S.av},{id:"c1",label:"Concentration C₁ dans le bécher",unit:"mol·L⁻¹",ans:C1,tol:C1*0.05}];
    if(mission){fields.push({id:"cm",label:"Teneur du sérum non dilué en NaCl",unit:"g·L⁻¹",ans:C1*20*58.5,tol:C1*20*58.5*0.05},{id:"lab",label:"Étiquette du flacon",type:"choice",opts:["0,45 %","0,9 % (isotonique)","1,4 %"],ans:["0,45 %","0,9 % (isotonique)","1,4 %"].indexOf(sample.l)});}
-   st.ex={k:"labo",fields,ctx:{}};$("#tp-q").innerHTML=`<p class="note">Verse au-delà de l'équivalence (au moins 4 points après), règle la frontière pour que chaque droite passe par ses points, zoome sur l'intersection, puis réponds.</p><div class="fields">${fields.map(f=>fieldHTML(f,"tp-")).join("")}</div>${guideBar("tp",GL)}<div class="row"><button id="tp-ok">Valider</button></div><div id="tp-res"></div>`;$("#tp-ok").onclick=labTry(st,"tp-",validate,help);bindGuideBar("tp",GL,st,mkG);}};
+   st.ex={k:"labo",lk:"tp",fields,ctx:{}};$("#tp-q").innerHTML=`<p class="note">Verse au-delà de l'équivalence (au moins 4 points après), règle la frontière pour que chaque droite passe par ses points, zoome sur l'intersection, puis réponds.</p><div class="fields">${fields.map(f=>fieldHTML(f,"tp-")).join("")}</div>${guideBar("tp",GL)}<div class="row"><button id="tp-ok">Valider</button></div><div id="tp-res"></div>`;$("#tp-ok").onclick=labTry(st,"tp-",validate,help);bindGuideBar("tp",GL,st,mkG);}};
  const GL=mission?[["c1",`Calcul guidé : ${IM("C_1")}`],["cm","Calcul guidé : teneur du sérum"]]:[["c1",`Calcul guidé : ${IM("C_1")}`]];
  const titrIon=S.titr.includes("HO⁻")?"HO⁻":"Ag⁺";
  const mkG=k=>guideC1({id:"tp"+k,C2:S.C2,V1,Veau,VEt:Ve,r:1,eq:S.eq,titrant:titrIon,titre:S.cons,veTol:0.4,mission:k==="cm",
@@ -2936,7 +2964,7 @@ function simPot(z){
    {id:"c1",label:`Concentration C₁ en ${S.tt}`,unit:"mol·L⁻¹",ans:C1,tol:C1*0.04}];
   if(S.kind==="redox")fields.push({id:"e0",label:"E°(Fe³⁺/Fe²⁺) déduit de ta lecture à V<sub>E</sub>/2",unit:"V",ans:0.77,tol:0.025},{id:"ind",label:"Indicateur coloré qui conviendrait",type:"choice",opts:["Ferroïne (E° = 1,06 V)","2,6-dichloroindophénol (E° = 0,67 V)","Bleu de méthylène (E° = 0,53 V)"],ans:0});
   else fields.push({id:"pks",label:`pK<sub>s</sub> déduit de ta lecture à V<sub>E</sub>/2`,unit:"",ans:S.pKs,tol:0.25},{id:"ref",label:"Électrode de référence adaptée",type:"choice",opts:["ECS reliée par un pont salin au KNO₃","ECS plongée directement dans le bécher","Électrode de platine"],ans:0});
-  st.ex={k:"labo",fields,ctx:{}};
+  st.ex={k:"labo",lk:S.kind==="redox"?"ppr":"ppp",fields,ctx:{}};
   $("#pp-q").innerHTML=`<p class="note">Verse au-delà du saut (quelques points après), repère V<sub>E</sub> avec la dérivée, puis lis ΔE à V<sub>E</sub>/2 avec le curseur. Zoome pour lire précisément. Les deux lectures et le raisonnement sont notés séparément.</p><div class="fields">${fields.map(f=>fieldHTML(f,"pp-")).join("")}</div>${guideBar("pp",GL)}<div class="row"><button id="pp-ok">Valider</button></div><div id="pp-res"></div>`;$("#pp-ok").onclick=labTry(st,"pp-",validate,help);bindGuideBar("pp",GL,st,mkG);};
  const GL=[["c1",`Calcul guidé : ${IM("C_1")}`],S.kind==="redox"?["e0",`Calcul guidé : ${IM(R`E^\circ`)}`]:["pks",`Calcul guidé : ${IM(R`pK_s`)}`]];
  const gctx=k=>({id:"pp"+k,C2:S.C2,V1,Veau,VEt,r,eq:S.eq,tt:S.tt,titrant:S.ti,titre:S.tt,pKs:S.pKs,E1:S.E1,veTol:0.3,
@@ -3073,6 +3101,204 @@ function simPot(z){
 /* ---------- Démarrage ---------- */
 $("#prio-zone").innerHTML=PRIOS.map((p,i)=>`<div class="prio"><span class="n">${i+1}</span><span><b>${esc(p[0])}</b> <span class="where">· ${esc(p[1])}</span></span><span class="par">${esc(p[2])}</span></div>`).join("");
 $("#cx-type").innerHTML=[[1,"Chapitre 1 · solutions électrolytiques"],[3,"Chapitre 3 · électrodes et titrages"]].map(([c,l])=>`<optgroup label="${l}">${Object.entries(GEN).filter(([k,g])=>(g.ch||1)===c).map(([k,g])=>`<option value="${k}">${g.name}</option>`).join("")}</optgroup>`).join("");
+/* ===== Parcours de l'élève : correction, leçon (chapitre › fiche › §), points à revoir, priorités ===== */
+const PA_K="ilyan-elec-path-v1";
+let PA=load(PA_K,{q:{},les:{},log:[]});if(!PA.q)PA.q={};if(!PA.les)PA.les={};if(!Array.isArray(PA.log))PA.log=[];
+const PA_CH={1:"Chapitre 1 · Solutions électrolytiques",3:"Chapitre C3 · Électrodes de mesure et titrages potentiométriques"};
+const PA_FT={1:"Électrolytes et dissolution",2:"Concentrations, électroneutralité, dilution",3:"Conductance et conductivité",4:"Loi de Kohlrausch et conductivités molaires",5:"Titrage conductimétrique",6:"Électrophorèse",7:"Mesure potentiométrique et électrodes",8:"Loi de Nernst et potentiel d'électrode",9:"Titrages potentiométriques",10:"Électrodes spécifiques, étalonnage et électrode de Clark"};
+const PA_LES={
+"1.1":["Les bases à avoir en tête","Un ion est un atome (ou un groupe d'atomes) qui a perdu ou gagné des électrons. Cation : ion positif (Na⁺, Ca²⁺), attiré par la borne −. Anion : ion négatif (Cl⁻, SO₄²⁻), attiré par la borne +. Une molécule sans charge est une espèce neutre. Un solide ionique est un empilement de cations et d'anions, globalement neutre."],
+"1.2":["Qu'est-ce qu'une solution électrolytique ?","Une solution électrolytique contient des ions séparés les uns des autres et dispersés dans l'eau : elle conduit le courant. L'électrolyte est l'ensemble des ions dissous qui permettent ce passage."],
+"1.3":["Dissoudre un solide ionique","La dissolution d'un solide ionique est un processus physique : les ions existaient déjà dans le cristal, l'eau les sépare et les disperse. Dans l'équation, les indices de la formule deviennent des coefficients et la somme des charges formées doit être nulle : Na₂CO₃ → 2 Na⁺ + CO₃²⁻ (2 × (+1) − 2 = 0)."],
+"1.4":["Les molécules qui donnent des ions","Certaines molécules (HCl, HNO₃, H₂SO₄…) ne contiennent pas d'ions : ils sont créés par une réaction avec l'eau, par exemple HCl + H₂O → H₃O⁺ + Cl⁻. L'eau pure contient elle-même un peu d'ions H₃O⁺ et HO⁻ (autoprotolyse : 2 H₂O ⇌ H₃O⁺ + HO⁻)."],
+"1.5":["Limite de solubilité s","La limite de solubilité s est la quantité maximale de soluté que l'on peut dissoudre dans un litre de solution ; au-delà, la solution est saturée. Elle dépend de l'électrolyte et de la température. s (mol·L⁻¹) = s (g·L⁻¹) / M."],
+"1.6":["Produit de solubilité Ks","Le produit de solubilité Ks est la constante de l'équilibre entre un solide ionique et sa solution saturée : c'est le produit des concentrations des ions, chaque coefficient devenant un exposant. Le solide n'y figure pas (activité = 1). Exemple : CaF₂ ⇌ Ca²⁺ + 2 F⁻ donne Ks = [Ca²⁺] × [F⁻]²."],
+"1.7":["Les noms d'ions à connaître","H₃O⁺ oxonium, HO⁻ hydroxyde, NH₄⁺ ammonium, NO₃⁻ nitrate, SO₄²⁻ sulfate, CO₃²⁻ carbonate, HCO₃⁻ hydrogénocarbonate, PO₄³⁻ phosphate, CH₃COO⁻ éthanoate, Cl⁻ chlorure."],
+"1.8":["À retenir","Une solution conduit si elle contient des ions mobiles. Solide ionique : les ions préexistent, la dissolution les sépare. Molécule (HCl…) : les ions sont créés par réaction avec l'eau. Équation : coefficients choisis pour la neutralité. Ks : produit des concentrations, coefficients en exposants."],
+"2.1":["Les bases à avoir en tête","La mole est un paquet de 6,02 × 10²³ entités. La masse molaire M est la masse d'une mole (g·mol⁻¹), somme des masses molaires atomiques : M(NaCl) = 23,0 + 35,5 = 58,5 g·mol⁻¹. 1 L = 1000 mL = 1 dm³ ; 1 m³ = 1000 L."],
+"2.2":["Quantité, concentration molaire et massique","Quantité de matière : n = m / M (mol). Concentration molaire : C = n / V(solution), en mol·L⁻¹. Concentration massique : Cm = m / V = C × M, en g·L⁻¹."],
+"2.3":["Concentration apportée et concentrations des ions","La concentration apportée C est celle du soluté dissous. Pour AₓB_y → x A + y B, la concentration de chaque ion vaut son coefficient × C. Exemple : CaCl₂ à C donne [Ca²⁺] = C et [Cl⁻] = 2C."],
+"2.4":["Électroneutralité","Une solution est électriquement neutre : la somme des charges positives est égale à la somme des charges négatives, Σ z × [cations] = Σ |z| × [anions]. Pour Na₂SO₄ : [Na⁺] = 2 [SO₄²⁻]."],
+"2.5":["Dilution","Diluer, c'est ajouter du solvant : la quantité de soluté prélevée se conserve, donc C_mère × V_mère = C_fille × V_fille. Facteur de dilution F = C_mère / C_fille = V_fille / V_mère : toutes les concentrations sont divisées par F. On prélève à la pipette jaugée et on complète dans une fiole jaugée."],
+"2.6":["Les unités : mol·L⁻¹ et mol·m⁻³","1 m³ = 1000 L, donc 1 mol·L⁻¹ = 10³ mol·m⁻³ et 1 mmol·L⁻¹ = 1 mol·m⁻³. Le nombre exprimé en mol·m⁻³ est 1000 fois plus grand que le nombre en mol·L⁻¹ ; pour revenir en mol·L⁻¹, on divise par 1000."],
+"2.7":["À retenir","n = m/M, C = n/V, Cm = C × M. [ion] = coefficient × concentration apportée. Électroneutralité : on compte les charges. Dilution : C_m × V_m = C_f × V_f. mol·L⁻¹ × 1000 = mol·m⁻³."],
+"3.1":["Les bases à avoir en tête","Le courant électrique est un déplacement de charges. Intensité I en ampères (A), tension U en volts (V), résistance R en ohms (Ω), reliées par la loi d'Ohm U = R × I."],
+"3.2":["Qui porte le courant ?","Dans une solution, le courant est porté par les ions, pas par des électrons : les cations se déplacent vers la borne − du générateur et les anions vers la borne +, en sens opposés."],
+"3.3":["La conductance G","La conductance G mesure la facilité avec laquelle une portion de solution conduit le courant : G = 1/R = I/U, en siemens (S). Elle dépend de la solution mais aussi de la géométrie de la cellule (surface S des plaques et distance L)."],
+"3.4":["La conductivité σ","La conductivité σ ne dépend que de la solution (et de la température) : σ = k × G, où k = L/S est la constante de cellule en m⁻¹. σ s'exprime en S·m⁻¹."],
+"3.5":["La cellule et son étalonnage","La cellule porte deux plaques de platine platiné : le dépôt noir augmente la surface de contact. On applique une tension alternative. Comme L et S ne sont pas connus exactement, on étalonne avec une solution de KCl de conductivité connue pour trouver k."],
+"3.6":["À retenir","Ce sont les ions qui portent le courant. G = 1/R = I/U en siemens. σ = k × G en S·m⁻¹, propre à la solution. k = L/S se détermine par étalonnage au KCl."],
+"4.1":["L'idée de la loi de Kohlrausch","Loi de Kohlrausch : en solution diluée, chaque ion apporte sa part de conductivité, σ = Σ λ°ᵢ × [Xᵢ]. λ° est la conductivité molaire ionique (S·m²·mol⁻¹) et [X] s'exprime en mol·m⁻³. La loi n'est valable que pour les solutions diluées."],
+"4.2":["Calculer une conductivité","Méthode : 1) concentration de chaque ion (équation de dissolution) ; 2) conversion en mol·m⁻³ (× 1000) ; 3) λ° en S·m²·mol⁻¹ (× 10⁻³) ; 4) somme des λ° × [X]. Exemple : CaCl₂ à C donne σ = (λ°Ca²⁺ + 2 λ°Cl⁻) × C."],
+"4.3":["Retrouver une concentration","La loi de Kohlrausch marche dans les deux sens : on mesure σ et on retrouve la concentration. Pour NaCl : C = σ / (λ°Na⁺ + λ°Cl⁻), obtenue en mol·m⁻³, puis ÷ 1000 pour l'avoir en mol·L⁻¹."],
+"4.4":["Pourquoi les λ° sont différentes","λ° traduit la mobilité d'un ion : elle augmente avec sa charge et diminue avec sa taille (ion entouré de molécules d'eau). H₃O⁺ (35,0) et HO⁻ (19,9 mS·m²·mol⁻¹) sont hors catégorie : la charge saute de molécule d'eau en molécule d'eau."],
+"4.5":["Les unités sans se tromper","Unités SI : σ en S·m⁻¹ (1 S·cm⁻¹ = 100 S·m⁻¹ ; 1 mS·cm⁻¹ = 0,1 S·m⁻¹ ; 1 µS·cm⁻¹ = 10⁻⁴ S·m⁻¹), λ° en S·m²·mol⁻¹ (1 mS·m²·mol⁻¹ = 10⁻³ S·m²·mol⁻¹), [X] en mol·m⁻³ (1 mol·L⁻¹ = 10³ mol·m⁻³)."],
+"4.6":["À retenir","σ = Σ λ°ᵢ[Xᵢ], chaque ion apporte sa part. Concentrations en mol·m⁻³, λ° en S·m²·mol⁻¹. λ° augmente avec la charge, diminue avec la taille ; H₃O⁺ et HO⁻ sont hors catégorie."],
+"5.1":["Le principe","Pendant un titrage conductimétrique, la réaction remplace certains ions par d'autres : σ varie en ligne droite tant que l'espèce titrée est présente, puis la pente change après l'équivalence. Le changement de pente repère l'équivalence."],
+"5.2":["Prévoir les pentes","Faire le bilan des ions : lequel est consommé, lequel le remplace, lesquels sont spectateurs, puis comparer leurs λ°. Pente négative si l'ion qui remplace conduit moins bien que celui qui disparaît, positive sinon. Après l'équivalence, on ajoute des ions en excès : σ augmente."],
+"5.3":["Pourquoi diluer le bécher","On ajoute environ 200 mL d'eau dans le bécher et on met un titrant concentré dans la burette : le volume total change à peine, donc σ ne varie qu'à cause de l'échange d'ions et les portions de courbe restent droites. Cette eau n'intervient pas dans le calcul."],
+"5.4":["Lire Véq","Véq se lit à l'abscisse de l'intersection des deux droites de régression (tracées sur les points d'avant puis d'après l'équivalence), pas sur le point le plus bas ou sur un point de mesure."],
+"5.5":["Calculer la concentration","À l'équivalence, les réactifs ont été introduits dans les proportions stœchiométriques : n(titré) = n(versé), d'où C₁ × V₁ = C₂ × Véq, donc C₁ = C₂ × Véq / V₁."],
+"5.6":["Les phrases attendues","Pente croissante : l'ion apporté a une conductivité molaire ionique supérieure à celle de l'ion consommé. Pente décroissante : l'ion titré, de λ° élevée, est remplacé par un ion de λ° plus faible (ou une espèce non conductrice). Véq : intersection des droites de régression."],
+"5.7":["À retenir","Bilan des ions (consommé, apporté, spectateurs) et comparaison des λ°. Bécher très dilué, titrant concentré : des droites. Véq à l'intersection des droites de régression. Quantité versée → quantité titrée → concentration."],
+"6.1":["Le principe","Électrophorèse : sur un support humide soumis à une tension, chaque espèce chargée migre vers le pôle de signe opposé (cations vers le pôle −, anions vers le pôle +) ; les espèces neutres restent sur place. Les espèces se séparent car elles n'avancent pas à la même vitesse."],
+"6.2":["De quoi dépend la vitesse","La force électrique |q|E est vite compensée par le frottement : l'ion a un mouvement rectiligne uniforme de vitesse v = |q|E / (cte × R). Plus l'ion est chargé, plus il va vite ; plus il est gros (rayon de Stokes R), plus il est lent."],
+"6.3":["Acides aminés et pHi","Un acide aminé a un pH isoélectrique pHi. Si pH > pHi, il est chargé négativement et migre vers le pôle + ; si pH < pHi, il est chargé positivement et migre vers le pôle − ; si pH = pHi, il est globalement neutre et ne migre pas."],
+"6.4":["Choisir un pH pour séparer deux acides aminés","Pour séparer deux acides aminés, on choisit un pH strictement compris entre leurs deux pHi : celui de pHi le plus bas est alors négatif (vers +), l'autre positif (vers −). L'isoélectrofocalisation sépare les molécules par leur pHi."],
+"6.5":["À retenir","Cations vers −, anions vers +. v = |q|E / (cte × R) : plus chargé, plus vite ; plus gros, plus lent. pH > pHi : vers + ; pH < pHi : vers − ; pH = pHi : immobile."],
+"7.1":["Les bases à avoir en tête","Oxydant : espèce capable de capter des électrons ; réducteur : espèce capable d'en céder. Un couple Ox/Red s'écrit Ox + n e⁻ = Red. Plus le potentiel standard E° est grand, plus l'oxydant du couple est fort."],
+"7.2":["Ce que mesure un potentiomètre","Un potentiomètre mesure, à courant nul, la différence de potentiel ΔE = E_mes − E_réf entre l'électrode de mesure et l'électrode de référence. Le potentiel de l'électrode de mesure s'en déduit : E_mes = ΔE + E_réf (ECS : 0,24 V)."],
+"7.3":["Qu'est-ce qu'une électrode ?","Une électrode est la frontière entre un conducteur électronique (un métal) et un conducteur ionique (la solution). Un couple oxydant/réducteur y échange des électrons avec le métal, qui prend un potentiel donné par la loi de Nernst."],
+"7.4":["Les électrodes de mesure","Électrode d'argent : l'argent fait partie du couple Ag⁺/Ag, son potentiel suit [Ag⁺] ; elle sert aux titrages par précipitation des halogénures (Cl⁻, Br⁻, I⁻) par Ag⁺. Électrode de platine : inerte, elle prend le potentiel d'un couple redox dissous (Fe³⁺/Fe²⁺, MnO₄⁻/Mn²⁺)."],
+"7.5":["Les électrodes de référence","Une électrode de référence a un potentiel constant : ESH 0 V (convention), ECS (calomel dans KCl saturé) 0,24 V, Ag/AgCl. Pour doser des ions Cl⁻, on relie l'ECS au bécher par un pont salin au KNO₃, sinon le KCl qui fuit apporterait des Cl⁻."],
+"7.6":["Électrodes spécifiques et ampérométriques","Électrode spécifique : une membrane sélective ne répond qu'à un seul ion (électrode de verre du pH-mètre pour H₃O⁺, électrodes F⁻, K⁺, Ca²⁺…). Électrode de Clark : on impose une tension et on mesure un courant proportionnel à pO₂ (ampérométrie)."],
+"7.7":["À retenir","On mesure toujours ΔE = E_mes − E_réf à courant nul, puis E_mes = ΔE + E_réf (E_ECS = 0,24 V). Argent pour Ag⁺ et les halogénures, platine pour un couple redox dissous. Pont salin au KNO₃ pour doser des Cl⁻ avec une ECS."],
+"8.1":["Ce que dit la loi de Nernst","Loi de Nernst à 25 °C, pour a Ox + n e⁻ = b Red : E = E° + (0,059 / n) × log([Ox]^a / [Red]^b). Elle relie le potentiel d'une électrode aux concentrations des espèces du couple."],
+"8.2":["L'écrire sans erreur","Écrire d'abord la demi-équation équilibrée ; n = nombre d'électrons échangés. Oxydant en haut, réducteur en bas, coefficients en exposants. Les solides et l'eau n'apparaissent pas (activité 1). H⁺ apparaît s'il figure dans la demi-équation. log décimal et 0,059, jamais ln."],
+"8.3":["Trois couples à connaître","Ag⁺/Ag : E = 0,80 + 0,059 log[Ag⁺] (l'argent solide disparaît). Fe³⁺/Fe²⁺ : E = 0,77 + 0,059 log([Fe³⁺]/[Fe²⁺]). MnO₄⁻/Mn²⁺ : E = 1,51 + (0,059/5) log([MnO₄⁻][H⁺]⁸/[Mn²⁺]), le potentiel dépend du pH."],
+"8.4":["Calculer un potentiel","On remplace les concentrations dans la loi de Nernst. Multiplier [Ox] par 10 ajoute 0,059/n V ; si [Ox] = [Red], le terme log s'annule et E = E°."],
+"8.5":["Retrouver une concentration","D'abord le potentiel de l'électrode, E = ΔE + E_réf (et non ΔE seul), puis on isole le log, puis on prend la puissance de 10 : [Ag⁺] = 10^((E − 0,80)/0,059)."],
+"8.6":["À retenir","E = E° + (0,059/n) log([Ox]^a/[Red]^b). Si [Ox] = [Red], E = E°. × 10 sur [Ox] : + 0,059/n V. Pour une concentration : E = ΔE + E_réf, isoler le log, puis 10ˣ."],
+"9.1":["Les bases à avoir en tête","Titrer, c'est déterminer la quantité d'une espèce dissoute (l'espèce titrée) en la faisant réagir avec un titrant de concentration connue versé à la burette. À l'équivalence, on a versé juste ce qu'il faut de titrant pour consommer toute l'espèce titrée : le volume versé est le volume équivalent."],
+"9.2":["Pourquoi mesurer un potentiel ?","On suit le titrage en mesurant ΔE = E_mesure − E_réf, d'où E_mesure = ΔE + E_réf. Ce potentiel dépend des concentrations du couple suivi, qui changent brutalement à l'équivalence."],
+"9.3":["Pourquoi la courbe fait un saut à l'équivalence","Le potentiel varie comme le log d'une concentration : chaque fois que [Ag⁺] est multipliée par 10, E_Ag augmente de 0,059 V. À l'équivalence, la concentration change de plusieurs puissances de 10 en quelques gouttes, d'où le saut de potentiel."],
+"9.4":["Lire le volume équivalent V_E","V_E se lit avec une méthode nommée : tangentes parallèles (la parallèle à égale distance des deux tangentes coupe la courbe au point d'équivalence) ou maximum de la dérivée dE/dV."],
+"9.5":["Passer de V_E à la concentration","Pour a Titré + b Titrant → …, à l'équivalence n(titré)/a = n(titrant versé)/b, avec n(titrant versé) = C(titrant) × V_E. Exemple : un MnO₄⁻ réagit avec 5 Fe²⁺, donc C₂ × V₂ = 5 × C₁ × V_E."],
+"9.6":["Titrage par précipitation : Ks à la demi-équivalence","À la demi-équivalence (V_E/2), on connaît au même instant [Ag⁺] (par E = ΔE + E_réf puis Nernst) et [X⁻] (la moitié des ions reste, divisée par le volume total). Le solide AgX est présent, donc Ks = [Ag⁺] × [X⁻] et pKs = −log Ks."],
+"9.7":["Titrage d'oxydoréduction : E° à la demi-équivalence","Équation par les demi-équations : MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O, en milieu acide sulfurique (pas HCl : MnO₄⁻ oxyderait les Cl⁻). À la demi-équivalence, [Fe³⁺] = [Fe²⁺], donc l'électrode de platine est au potentiel E°(Fe³⁺/Fe²⁺)."],
+"9.8":["Une réaction « quantitative », ça veut dire quoi ?","Une réaction de titrage doit être totale (quantitative) : sa constante K doit être très grande, en pratique K > 10⁴. Précipitation : K = 1/Ks. Oxydoréduction : log K = n × (E°oxydant − E°réducteur) / 0,059."],
+"9.9":["Choisir un indicateur coloré","Un indicateur redox change de couleur quand le potentiel de la solution passe par son E° : on choisit celui dont le E° se situe dans le saut de potentiel. Exemple : la ferroïne (1,06 V) pour Fe²⁺ titré par MnO₄⁻."],
+"9.10":["À retenir","Équation de titrage et stœchiométrie ; électrodes (argent ou platine, ECS en référence, pont salin pour les Cl⁻) ; V_E par une méthode nommée ; quantité versée → quantité titrée → concentration ; à V_E/2 : E° (redox) ou Ks (précipitation)."],
+"10.1":["L'électrode spécifique","La tension d'une électrode spécifique suit le log de la concentration d'un seul ion : ΔE = a × log[X] + b. Pente théorique ≈ +59 mV par décade pour un cation de charge 1, ≈ −59 mV pour un anion de charge 1, deux fois moins pour une charge 2."],
+"10.2":["Pourquoi étalonner","On étalonne parce que a et b dépendent de l'électrode : au moins 5 étalons préparés par dilution d'une même solution mère, le même tampon dans chaque solution, le même protocole. La droite ne s'utilise que si la mesure tombe dans le domaine des étalons."],
+"10.3":["Utiliser la droite d'étalonnage","On isole le log : log[X] = (ΔE − b) / a, puis [X] = 10^log[X], puis on tient compte des dilutions subies par l'échantillon."],
+"10.4":["L'électrode de Clark","Électrode de Clark : on impose une tension ; O₂ est réduit à la cathode de platine (O₂ + 2 H₂O + 4 e⁻ → 4 HO⁻) et le courant mesuré est proportionnel à la pression d'oxygène, I = k × pO₂. k se détermine par étalonnage à l'air."],
+"10.5":["À retenir","Électrode spécifique : ΔE = a log[X] + b, environ ±59 mV par décade. Étalonnage : 5 étalons, même tampon, mesure dans le domaine. [X] = 10^((ΔE − b)/a), puis les dilutions. Clark : courant ∝ pO₂."]};
+const PA_PROF={"4.5":"cours du professeur, p. 6","5.4":"cours du professeur, p. 14","5.6":"cours du professeur, p. 14"};
+const PA_STL={weak:"à revoir",mid:"en cours",ok:"acquis",new:"pas encore vu"};
+const paCh=f=>PA_CH[f<=6?1:3];
+const paSave=()=>persist(PA_K,PA);
+const paComp=p=>{const f=+p.split(".")[0];return p==="2.6"||p==="4.5"?"unites":f===1?"ions":f===2?"conc":f<=4?"cond":f===5?"titr":f===6?"electro":"poten";};
+function paStatus(p){const r=PA.les[p];if(!r)return "new";const ok=r[0],ko=r[1],last=r[3];if(ko>0&&(last===0||ko>=ok))return "weak";if(last===1&&ok>=2&&ok>=2*ko)return "ok";return "mid";}
+function paScore(p){const r=PA.les[p];return r?r[1]*2-r[0]+(r[3]===0?3:0):0;}
+function paWeak(){return Object.keys(PA.les).filter(p=>PA_LES[p]&&paStatus(p)==="weak").sort((a,b)=>paScore(b)-paScore(a)||(PA.les[b][2]>PA.les[a][2]?1:PA.les[b][2]<PA.les[a][2]?-1:0));}
+function paTrackLes(pars,good){const d=dkey(new Date());[...new Set(pars||[])].forEach(p=>{if(!PA_LES[p])return;const r=PA.les[p]||(PA.les[p]=[0,0,"",0]);if(good)r[0]++;else r[1]++;r[2]=d;r[3]=good?1:0;});}
+function paTrack(id,pars,good){const r=PA.q[id]||(PA.q[id]=[0,0,0,""]);if(good)r[0]++;else r[1]++;r[2]=good?1:0;r[3]=dkey(new Date());paTrackLes(pars,good);}
+function paLog(k,l,s,n,miss){const t=new Date();PA.log.push({d:dkey(t),h:String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0"),k,l,s:Math.round(s*10)/10,n,m:[...new Set(miss||[])].filter(p=>PA_LES[p]).slice(0,10)});PA.log=PA.log.slice(-80);paSave();}
+function paQState(id){const r=PA.q[id];if(!r)return "new";if(r[1]>0&&(r[2]===0||r[1]>=r[0]))return "weak";if(r[2]===1&&r[0]>=2&&r[1]===0)return "ok";return "mid";}
+function paPrio(id,pars,jit){let v=Math.random()*(jit||10);const s=paQState(id);if(s==="weak")v+=100+PA.q[id][1]*5;else if(s==="new")v+=25;else if(s==="ok")v-=40;let w=0;(pars||[]).forEach(p=>{if(paStatus(p)==="weak")w=Math.max(w,30+paScore(p)*4);});return v+w;}
+function prioQ(pool,n){return pool.map(q=>[q,paPrio(q.id,q.par)]).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0]);}
+function pickP(arr){if(!arr||!arr.length)return pick(arr||[]);return arr.map(it=>[it,paPrio(it.pid,it.par,40)]).sort((a,b)=>b[1]-a[1])[0][0];}
+function paPickGen(ks){return ks.map(k=>{const m=PA_FP[k]||{};let w=Math.random();Object.values(m).forEach(ps=>ps.forEach(p=>{if(paStatus(p)==="weak")w+=2+paScore(p);}));return [k,w];}).sort((a,b)=>b[1]-a[1])[0][0];}
+
+/* Affichage : correction et leçon */
+function paLesson(pars,o={}){const ps=[...new Set(pars||[])].filter(p=>PA_LES[p]).slice(0,2);if(!ps.length)return "";
+ const one=p=>{const L=PA_LES[p],f=+p.split(".")[0];return `<div class="ls-it"><div class="ls-where"><span class="ls-tag">Où revoir la leçon</span> ${paCh(f)} › Fiche ${f} « ${PA_FT[f]} » › <b>§ ${p} ${L[0]}</b>${PA_PROF[p]?` <span class="note">(${PA_PROF[p]})</span>`:""}</div><p class="ls-def"><b>Définition.</b> ${L[1]}</p><button type="button" class="ghost ls-open" data-les="${p}">Ouvrir la leçon § ${p}</button></div>`;};
+ if(o.short)return `<details class="lesson short"><summary>Rappel de cours : ${ps.map(p=>"§ "+p+" "+PA_LES[p][0]).join(" ; ")}</summary>${ps.map(one).join("")}</details>`;
+ return `<div class="lesson">${ps.map(one).join("")}</div>`;}
+function paCorr(q,v){return `<b>Faux.</b> ${v>=0?`Ta réponse : « ${esc(q.opts[v])} ». `:"Pas de réponse. "}<b>Correction : ${esc(q.opts[q.a])}.</b> ${esc(q.why)}`;}
+
+/* Rattachement de chaque question au cours */
+const PA_THP={dissol:["1.3"],conc:["2.2"],cond:["4.2"],titr:["5.2"],electro:["6.3"],pot:["8.1"],calc:["2.6"]};
+const PA_CP={ions:["1.3"],conc:["2.5"],unites:["2.6"],cond:["4.2"],titr:["5.2"],electro:["6.3"],poten:["8.1"]};
+const PA_QP={"Équation de dissolution correcte de Na₂CO₃ ?": ["1.3"], "Ks de Na₂CO₃ s'écrit…": ["1.6"], "Dans l'expression de Ks, le solide…": ["1.6"], "La dissolution d'un solide ionique est…": ["1.3"], "Pour HCl gazeux, la formation des ions nécessite…": ["1.4"], "La limite de solubilité dépend…": ["1.5"], "Équation de dissolution correcte de Al₂(SO₄)₃ ?": ["1.3"], "Quels ions sont toujours présents dans l'eau pure ?": ["1.4"], "HCO₃⁻ s'appelle…": ["1.7"], "On dissout 0,020 mol de CaCl₂ dans 200 mL. [Cl⁻] vaut…": ["2.3"], "Pour Na₂SO₄ à C, l'électroneutralité s'écrit…": ["2.4"], "On dilue 10 fois une solution de FeCl₃. [Cl⁻]…": ["2.5"], "Pour préparer 100 mL à 0,010 mol·L⁻¹ depuis 0,10 mol·L⁻¹, on prélève…": ["2.5"], "Le matériel pour le volume final d'une dilution est…": ["2.5"], "Glycine : 1,5 g (M = 75 g·mol⁻¹) dans 200 mL. C vaut…": ["2.2"], "Concentration massique et molaire sont reliées par…": ["2.2"], "Dans une solution, le courant est transporté par…": ["3.2"], "Les anions migrent vers…": ["3.2"], "La conductance G…": ["3.3", "3.4"], "Unité de la constante de cellule k = L/S ?": ["3.4"], "Comment détermine-t-on k en pratique ?": ["3.5"], "Dans la loi de Kohlrausch, [X] s'exprime en…": ["4.5"], "2,0 × 10⁻² mol·L⁻¹ = ?": ["2.6"], "0,39 mol·m⁻³ = ?": ["2.6"], "σ d'une solution de CaCl₂ à C ?": ["4.2"], "Quel ion a la plus grande λ° ?": ["4.4"], "Plus un ion est volumineux, sa λ°…": ["4.4"], "10,95 × 10⁻³ S·cm⁻¹ = ?": ["4.5"], "Conductivité théorique de l'eau pure à 25 °C ?": ["4.2"], "À même concentration, la solution la plus conductrice est…": ["4.4"], "La loi de Kohlrausch est valable…": ["4.1"], "Pourquoi les électrodes sont-elles en platine platiné ?": ["3.5"], "Dans un titrage conductimétrique, on rend la dilution négligeable en…": ["5.3"], "Véq se détermine…": ["5.4"], "HCl titré par NaOH : avant l'équivalence, σ…": ["5.2"], "Cl⁻ titré par Ag⁺ : avant l'équivalence, σ…": ["5.2"], "Après l'équivalence d'un titrage par la soude, σ augmente surtout à cause de…": ["5.2"], "V₁ = 10,0 mL, C₂ = 0,010 mol·L⁻¹, Véq = 10,4 mL. C₁ = ?": ["5.5"], "Glycine par NaOH : pourquoi σ augmente lentement avant l'équivalence ?": ["5.2"], "NH₃ titré par HCl : après l'équivalence, l'ion qui fait monter σ est…": ["5.2"], "À l'équivalence…": ["5.5"], "Au pHi, un acide aminé…": ["6.3"], "Acide aspartique (pHi 3,0) dans un tampon à pH 6 migre vers…": ["6.3"], "Histidine (pHi 7,8) dans un tampon à pH 6 migre vers…": ["6.3"], "La vitesse de migration d'un ion est…": ["6.2"], "Après quelques fractions de seconde, l'ion a un mouvement…": ["6.2"], "Un potentiomètre mesure…": ["7.2"], "On lit ΔE = 0,31 V avec une ECS (0,24 V). Le potentiel de l'électrode de mesure vaut…": ["7.2"], "Électrode de mesure pour titrer les ions chlorure par Ag⁺ ?": ["7.4"], "Électrode de mesure pour titrer Fe²⁺ par MnO₄⁻ ?": ["7.4"], "Pourquoi relie-t-on l'ECS par un pont salin au KNO₃ pour doser des Cl⁻ ?": ["7.5"], "Le potentiel de l'électrode standard à hydrogène vaut…": ["7.5"], "Pour le couple Ag⁺/Ag, la loi de Nernst s'écrit…": ["8.3"], "Quand [Ag⁺] est multipliée par 10, E_Ag…": ["9.3"], "À la demi-équivalence du titrage de Fe²⁺, l'électrode de platine est au potentiel…": ["9.7"], "On détermine V_E sur la courbe E = f(V)…": ["9.4"], "Titrage de Fe²⁺ (C₂, V₂) par MnO₄⁻ (C₁) : à l'équivalence…": ["9.5"], "La réaction Ag⁺ + Cl⁻ → AgCl(s) a pour constante…": ["9.8"], "Pour une réaction d'oxydoréduction, log K = …": ["9.8"], "On choisit un indicateur redox dont le E°…": ["9.9"], "Fe²⁺ titré par MnO₄⁻ (saut entre ≈ 0,9 et 1,4 V) : quel indicateur ?": ["9.9"], "L'électrode de Clark mesure…": ["10.4"], "Dans l'électrode de Clark, O₂ est…": ["10.4"], "Électrode spécifique : ΔE = a × log[F⁻] + b. Pour une solution inconnue…": ["10.3"], "Une droite d'étalonnage s'utilise…": ["10.2"], "Pour titrer Fe²⁺ par MnO₄⁻, on acidifie avec…": ["9.7"], "Quelle électrode mesure le pH ?": ["7.6"], "Dans la loi de Nernst de MnO₄⁻/Mn²⁺, H⁺ …": ["8.2"]};
+QCM.forEach(q=>{q.par=PA_QP[q.q]||PA_THP[q.t]||[];});
+const PA_FP={dissolution:{eq:["1.3"],M:["2.1"],c:["2.2"],cat:["2.3"],an:["2.3"]},solubilite:{sm:["1.5"],ca:["2.3","1.5"],an:["2.3","1.5"],ks:["1.6"]},dilution:{cf:["2.5"],vm:["2.5"],ion:["2.3","2.5"],mat:["2.5"]},
+ conductance:{k:["3.4"],r:["3.3"],g:["3.3"],s:["3.4"]},kohlrausch:{cm:["2.6"],ca:["2.3"],an:["2.3"],s:["4.2"],sc:["4.5"]},inverse:{cm3:["4.3"],c:["4.3","2.6"],cm:["2.2"]},acide:{xm:["4.3"],xl:["2.6"],pka:["4.3"]},
+ titrage:{c1:["5.5"],cm:["2.2"],av:["5.2"],ap:["5.2"]},conv:{a:["2.6"],b:["4.5"],c:["4.5"],d:["4.5"]},chaine:{f:["3.3"],g:["3.3"],s:["3.4"],cm3:["4.3"],c:["2.6"]},
+ potmes:{e:["7.2"],ag:["8.5"],e2:["8.4","8.3"],de:["7.2"]},quantK:{lk:["9.8"],q:["9.8"],n:["9.7","9.8"]},precipot:{ca:["9.5"],m:["2.2"],eag:["7.2","9.6"],ag:["8.5","9.6"],x:["9.6"],pks:["9.6"]},
+ redoxpot:{eq:["9.7"],c2:["9.5"],mfe:["2.2"],e0:["9.7"],ind:["9.9"]},etalon:{teneur:["10.3","2.2"],lg:["10.3"],c:["10.3"],conf:["10.2"]},clark:{pa:["10.4"],k:["10.4"],po:["10.4"],kpa:["10.4"],st:["10.4"]},
+ tp:{ve:["5.4"],cons:["5.2"],av:["5.2","5.6"],c1:["5.5"],cm:["2.5","2.2"],lab:["2.2"]},ppr:{ve:["9.4"],hd:["9.7","7.2"],el:["7.4"],c1:["9.5"],e0:["9.7"],ind:["9.9"]},ppp:{ve:["9.4"],hd:["9.6","7.2"],el:["7.4"],c1:["9.5"],pks:["9.6"],ref:["7.5"]}};
+const paFieldPars=(ex,fid)=>{const m=PA_FP[ex.lk||ex.k];return (m&&m[fid])||PA_THP[(GEN[ex.k]||{}).theme]||[];};
+const paExName=ex=>ex.lk==="tp"?"Labo · titrage conductimétrique":ex.lk?"Labo · titrage potentiométrique":GEN[ex.k]?GEN[ex.k].name:"Exercice";
+[[CHASSE,"ctx",[["4.5","4.2"],["1.6"],["2.3","4.2"],["3.4"],["5.5"],["4.3","2.6"],["5.2","5.6"],["2.5"],["3.4"],["6.3"],["4.2","4.4"],["5.4"],["9.5"],["8.5","7.2"],["9.6"],["8.3","8.4"],["10.4"],["10.3"]]],
+ [VF,"s",[["3.2"],["3.3","3.4"],["4.4"],["2.3"],["4.1"],["1.4"],["2.6"],["4.5"],["5.4"],["5.3"],["6.3"],["4.4"],["1.6"],["5.2"],["4.2"],["6.3"],["7.2"],["9.7"],["7.4"],["7.6","10.4"],["9.8"],["8.2"],["9.7"],["10.2"]]],
+ [ORDRES,"t",[["4.3"],["2.5"],["5.4","5.5"],["4.3"],["4.2"],["6.3"],["9.10","9.7"],["10.2","10.3"],["9.6"]]],
+ [FORMULES,"q",[["4.3"],["3.3"],["3.3"],["2.5"],["5.5"],["3.4"],["4.3"],["4.2","2.3"],["3.4"],["2.2"],["8.5"],["10.3"],["7.2"],["10.4"],["9.5"],["9.8"]]]
+].forEach(([A,key,P])=>A.forEach((it,i)=>{it.par=(A.length===P.length&&P[i])||PA_CP[it.comp]||[];it.pid="df:"+String(it[key]||i).slice(0,70);}));
+let PA_CHR=[],PA_CTM=null,PA_BACK=null;
+function paChronoPar(q){const R=[[/mol·L⁻¹ = \?/,"2.6"],[/ est…$/,"1.1"],[/S·cm⁻¹|S·m²·mol/,"4.5"],[/Kohlrausch/,"4.5"],[/^G = |Unité de G/,"3.3"],[/^σ = |^k = |Unité de σ/,"3.4"],[/E_mes/,"7.2"],[/Électrode de mesure/,"7.4"],[/ECS|ESH/,"7.5"],[/Clark|mmHg/,"10.4"],[/pH/,"7.6"],[/précipitation/,"9.8"],[/V_E\/2/,"9.7"],[/Nernst/,"8.4"],[/MnO₄⁻/,"9.5"]];for(const [re,p] of R)if(re.test(q))return [p];return ["2.6"];}
+const _paChrono=chronoItem;chronoItem=function(){const it=_paChrono();it.par=paChronoPar(it.q);PA_CHR.push(it);return it;};
+
+/* Quiz : correction + leçon, priorité aux points à revoir */
+(function(){const s=$("#qz-cat");if(s&&!s.querySelector('option[value="rev"]')&&s.options[0])s.options[0].insertAdjacentHTML("afterend",`<option value="rev">Mes points à revoir d'abord</option>`);})();
+const _paQzStart=qzStart;
+qzStart=function(list){if(list)return _paQzStart(list);const t=$("#qz-cat").value;let pool=t==="all"||t==="rev"?QCM:QCM.filter(q=>q.t===t);
+ if(t==="rev"){const w=pool.filter(q=>paQState(q.id)==="weak"||(q.par||[]).some(p=>paStatus(p)==="weak"));if(w.length)pool=w;else toast("Aucun point à revoir pour l'instant : le quiz privilégie les questions jamais vues.");}
+ return _paQzStart(prioQ(pool,10));};
+const _paQzShow=qzShow;
+qzShow=function(){_paQzShow();try{const z=$("#qz-zone");
+ if(qz.i>=qz.qs.length){const miss=qz.wrong.flatMap(q=>q.par||[]);paLog("quiz","Quiz",qz.ok,qz.qs.length,miss);const ps=[...new Set(miss)].filter(p=>PA_LES[p]);
+  if(ps.length){const pn=z.querySelector(".panel");if(pn)pn.insertAdjacentHTML("beforeend",`<div class="ls-sum"><b>Leçons à revoir après ce quiz :</b> ${ps.map(p=>`<button type="button" class="pchip weak" data-les="${p}">§ ${p} ${PA_LES[p][0]}</button>`).join(" ")}</div>`);}return;}
+ const q=qz.qs[qz.i];z.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{const v=+b.dataset.i,good=v===q.a;paTrack(q.id,q.par,good);paSave();
+  if(!good){const fb=z.querySelector("#qz-fb .fb");if(fb){fb.innerHTML=paCorr(q,v);fb.insertAdjacentHTML("afterend",paLesson(q.par));}}},{once:true}));}catch(e){}};
+
+/* Séance et contrôle : questions de cours */
+const _paQcmSet=qcmSet;
+qcmSet=function(zone,qs,done){_paQcmSet(zone,qs,done);const b=$("#sq-ok");if(b)b.addEventListener("click",()=>{try{let ok=0;const miss=[];qs.forEach((q,i)=>{const el=document.querySelector(`input[name="sq${i}"]:checked`);const v=el?+el.value:-1,good=v===q.a;paTrack(q.id,q.par,good);
+  if(good)ok++;else{miss.push(...(q.par||[]));const w=$(`#sq${i} .why`);if(w)w.innerHTML=paCorr(q,v)+paLesson(q.par);}});paSave();paLog("seance","Séance · questions de cours",ok,qs.length,miss);}catch(e){}},{once:true});};
+const _paCtEnd=ctEnd;
+ctEnd=function(){if(!ct||ct.done)return _paCtEnd();PA_CTM=[];_paCtEnd();try{ct.qs.forEach((q,i)=>{const el=document.querySelector(`input[name="cq${i}"]:checked`);const v=el?+el.value:-1,good=v===q.a;paTrack(q.id,q.par,good);
+  if(!good){PA_CTM.push(...(q.par||[]));const w=$(`#cq${i} .why`);if(w)w.innerHTML=paCorr(q,v)+paLesson(q.par);}});const last=CS.hist[CS.hist.length-1];paLog("controle","Contrôle sur 20",last?last.note:0,20,PA_CTM);}catch(e){}PA_CTM=null;};
+
+/* Calculs, contrôle et labo : chaque case fausse reçoit sa leçon */
+const _paGrade=gradeFields;
+gradeFields=function(ex,pfx){const ok=_paGrade(ex,pfx);try{const miss=[];ex.fields.forEach(f=>{const s=ex.res&&ex.res[f.id],pars=paFieldPars(ex,f.id),good=s==="ok"||s==="carry";paTrack("f:"+(ex.lk||ex.k)+":"+f.id,pars,good);
+  if(!good&&pars.length){miss.push(...pars);const bx=$("#"+pfx+f.id+"-a");if(bx)bx.insertAdjacentHTML("beforeend",paLesson(pars));}});paSave();
+ if(PA_CTM&&/^ct/.test(pfx))PA_CTM.push(...miss);else paLog(/^(tp|pp)-$/.test(pfx)?"labo":"calculs",paExName(ex),ok,ex.fields.length,miss);}catch(e){}return ok;};
+const _paLabTry=labTry;
+labTry=function(st,pfx,validate,help){const run=_paLabTry(st,pfx,validate,help);return ()=>{const before=st.tries||0;run();try{const ex=st.ex;if(!ex||st.done)return;let n=0;
+ ex.fields.forEach(f=>{const el=$("#"+pfx+f.id),b=$("#"+pfx+f.id+"-a");if(el&&b&&el.classList.contains("ko")&&!el.disabled&&b.querySelector(".ghelp")&&!b.querySelector(".lesson")){const pars=paFieldPars(ex,f.id);b.insertAdjacentHTML("beforeend",paLesson(pars,{short:1}));if(before===0){paTrackLes(pars,false);n++;}}});if(n)paSave();}catch(e){}};};
+
+/* Défis : correction + leçon */
+let PA_DF=null;
+function paDefi(k,z,ratio){const good=ratio>=0.999,it=PA_DF;let pars=[],corr="";
+ if(k==="chrono"){const wr=[...z.querySelectorAll(".corr p")].map(p=>p.textContent);const miss=[];PA_CHR.slice(0,-1).forEach(c=>{const bad=wr.some(t=>t.startsWith(c.q+" →"));paTrack("ch:"+c.q.replace(/[0-9]+([,.][0-9]+)?/g,"#"),c.par,!bad);if(bad)miss.push(...c.par);});pars=[...new Set(miss)];}
+ else{pars=k==="tri"?["1.1"]:k==="equation"?["1.3"]:it?it.par||[]:[];paTrack(k==="tri"||k==="equation"?"df:"+k:it?it.pid:"df:"+k,pars,good);
+  if(!good&&k==="formule"&&it)corr=`<div class="fb ko" style="margin-top:8px">Correction : <span class="mono">${it.o[0]}</span></div>`;}
+ paSave();paLog("defis",DEFIS[k].name,Math.round(ratio*100),100,good?[]:pars);
+ if((!good||k==="chrono")&&pars.length){const res=z.querySelector('[id$="-res"]')||z.querySelector("#cr-q")||z;res.insertAdjacentHTML("beforeend",corr+paLesson(pars));}}
+Object.keys(DEFIS).forEach(k=>{const D0=DEFIS[k],r0=D0.render;D0.render=function(z,done,o){PA_DF=null;PA_CHR=[];return r0.call(D0,z,(ratio,oo)=>{try{paDefi(k,z,ratio);}catch(e){}return done(ratio,oo);},o);};});
+
+/* Séances ciblées : les compétences des points à revoir passent devant */
+const _paPick=pickWeak;
+pickWeak=function(){const base=_paPick();const out=[];paWeak().map(paComp).concat(base).forEach(c=>{if(c&&CNAME[c]&&!out.includes(c))out.push(c);});return out.slice(0,2);};
+
+/* Ouvrir une leçon depuis une correction, puis revenir à l'exercice */
+function paBackBtn(){let b=$("#ls-back");if(!PA_BACK){if(b)b.remove();return;}if(b)return;
+ document.body.insertAdjacentHTML("beforeend",`<button type="button" id="ls-back">← Revenir à l'exercice</button>`);b=$("#ls-back");
+ b.onclick=()=>{const B=PA_BACK;PA_BACK=null;b.remove();if(B){location.hash=B.h;setTimeout(()=>window.scrollTo(0,B.y),150);}};}
+function paOpen(p){const cur=location.hash.slice(1)||"programme";if(cur!=="fiches")PA_BACK={h:cur,y:window.scrollY};
+ const go=()=>{const sec=document.querySelector('section[data-view="fiches"]');if(!sec)return;let el=null;
+  const sp=[...sec.querySelectorAll("h4.fxh>span")].find(s=>s.textContent.trim()===p);el=sp?sp.parentElement:[...sec.querySelectorAll("details.rappel>summary")].find(s=>s.textContent.trim().startsWith(p+" "));
+  if(!el)return;let d=el.closest("details");while(d){d.open=true;d=d.parentElement?d.parentElement.closest("details"):null;}
+  el.scrollIntoView({block:"start"});el.classList.add("ls-flash");setTimeout(()=>el.classList.remove("ls-flash"),2600);paBackBtn();};
+ if(cur!=="fiches"){location.hash="fiches";setTimeout(go,150);}else go();}
+function paRevise(p){const qs=QCM.filter(q=>(q.par||[]).includes(p));
+ if(qs.length){const f=+p.split(".")[0],th=f===1?"dissol":f===2?"conc":f<=4?"cond":f===5?"titr":f===6?"electro":"pot";const more=prioQ(QCM.filter(q=>q.t===th&&!qs.includes(q)),Math.max(0,6-qs.length));
+  location.hash="quiz";qzStart(shuffle(qs).slice(0,8).concat(more));toast(`Quiz ciblé sur le § ${p} ${PA_LES[p][0]}`);return;}
+ const gens=Object.keys(PA_FP).filter(k=>GEN[k]&&Object.values(PA_FP[k]).some(ps=>ps.includes(p)));
+ if(gens.length){location.hash="calculs";$("#cx-type").value=pick(gens);cxNew();return;}
+ startSession(paComp(p));}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest?e.target:null;if(!t)return;const a=t.closest("[data-les]");if(a){e.preventDefault();paOpen(a.dataset.les);return;}const r=t.closest("[data-prev]");if(r){e.preventDefault();paRevise(r.dataset.prev);}});
+window.addEventListener("hashchange",()=>{if(location.hash!=="#fiches"){PA_BACK=null;const b=$("#ls-back");if(b)b.remove();}});
+
+/* Suivi : parcours, points à revoir, carte du cours, journal */
+function paDrawPath(){const box=$("#pa-weak");if(!box)return;const all=Object.keys(PA_LES),seen=all.filter(p=>PA.les[p]),weak=paWeak(),acq=all.filter(p=>paStatus(p)==="ok");
+ $("#pa-stats").innerHTML=[[seen.length+" / "+all.length,"paragraphes du cours travaillés"],[weak.length,"point"+(weak.length>1?"s":"")+" à revoir"],[acq.length,"paragraphe"+(acq.length>1?"s":"")+" acquis"],[PA.log.length,"activité"+(PA.log.length>1?"s":"")+" dans le journal"]].map(([b,s])=>`<div class="stat"><b>${b}</b><small>${s}</small></div>`).join("");
+ box.innerHTML=weak.length?`<div class="scroll"><table class="comp pa-tab"><tr><th>Point à revoir (chapitre › fiche › §)</th><th>Erreurs</th><th>Réussites</th><th>Dernière fois</th><th></th></tr>${weak.slice(0,15).map(p=>{const r=PA.les[p],f=+p.split(".")[0];
+  return `<tr><td><b>§ ${p} ${PA_LES[p][0]}</b><br><span class="note">${paCh(f)} › Fiche ${f} « ${PA_FT[f]} »</span><details class="pa-def"><summary>Définition</summary><p>${PA_LES[p][1]}</p></details></td><td class="v">${r[1]}</td><td class="v">${r[0]}</td><td class="note">${r[2]?fmtD(r[2]):"—"}${r[3]?" · juste":" · faux"}</td><td><div class="pa-act"><button type="button" class="ghost" data-les="${p}">Ouvrir la leçon</button><button type="button" data-prev="${p}">S'entraîner</button></div></td></tr>`;}).join("")}</table></div>${weak.length>15?`<p class="note">Et ${weak.length-15} autre${weak.length-15>1?"s":""} : voir la carte du cours ci-dessous.</p>`:""}`
+  :`<p class="note">${seen.length?"Aucun point à revoir : chaque paragraphe travaillé a plus de réussites que d'erreurs, avec une dernière réponse juste. Bravo !":"Pas encore de réponse enregistrée. Fais un quiz, un calcul, un défi ou un labo : chaque erreur sera rattachée ici à son paragraphe du cours."}</p>`;
+ $("#pa-map").innerHTML=[1,3].map(c=>`<div class="pa-chap"><span class="tag">${PA_CH[c]}</span>${Object.keys(PA_FT).filter(f=>c===1?+f<=6:+f>=7).map(f=>`<div class="pa-fr"><span class="pa-fn">Fiche ${f}</span>${all.filter(p=>p.split(".")[0]===f).map(p=>{const s=paStatus(p);return `<button type="button" class="pchip ${s}" data-les="${p}" title="§ ${p} ${PA_LES[p][0]} : ${PA_STL[s]}">${p}</button>`;}).join("")}</div>`).join("")}</div>`).join("")
+  +`<p class="note pa-leg"><span class="pchip weak">à revoir</span> <span class="pchip mid">en cours</span> <span class="pchip ok">acquis</span> <span class="pchip new">pas encore vu</span> · touche un numéro pour ouvrir la leçon.</p>`;
+ const lg=PA.log.slice(-15).reverse();
+ $("#pa-log").innerHTML=lg.length?`<ul class="pa-log">${lg.map(e=>`<li><span class="mono">${fmtD(e.d)} · ${e.h}</span> <b>${esc(e.l)}</b> : ${e.n===100?e.s+" %":fr(e.s,e.k==="controle"?1:0)+" / "+e.n}${e.m&&e.m.length?` · à revoir : ${e.m.map(p=>`<button type="button" class="pchip weak" data-les="${p}" title="${PA_LES[p]?PA_LES[p][0]:""}">§ ${p}</button>`).join(" ")}`:""}</li>`).join("")}</ul>`:`<p class="note">Le journal se remplit à chaque activité terminée.</p>`;}
+const _paDS=drawSuivi;drawSuivi=function(){_paDS();try{paDrawPath();}catch(e){}};
+const _paToday=drawToday;
+drawToday=function(){_paToday();try{const z=$("#today"),w=paWeak().slice(0,4);if(!z||!w.length)return;const acts=z.querySelector(".acts");
+ const h=`<div class="due"><span class="note">Points du cours à revoir en priorité :</span> ${w.map(p=>`<button type="button" class="pchip weak" data-les="${p}">§ ${p} ${PA_LES[p][0]}</button>`).join(" ")}</div>`;acts?acts.insertAdjacentHTML("beforebegin",h):z.insertAdjacentHTML("beforeend",h);}catch(e){}};
+(function(){const b=$("#pa-rev");if(b)b.onclick=()=>{$("#qz-cat").value="rev";location.hash="quiz";qzStart();};})();
+
 $("#df-type").innerHTML=Object.entries(DEFIS).map(([k,g])=>`<option value="${k}">${g.name}</option>`).join("");$("#df-new").onclick=dfNew;$("#df-type").onchange=dfNew;
 $("#lb-type").innerHTML=Object.entries(LABOS).map(([k,g])=>`<option value="${k}">${g.name}</option>`).join("");$("#lb-new").onclick=lbNew;$("#lb-type").onchange=lbNew;
 drawProg();drawBoxes();fcStart();qzStart();cxNew();dfNew();lbNew();route();
