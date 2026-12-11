@@ -325,6 +325,7 @@ section[data-view="fiches"] h4.fxh,details.rappel>summary{scroll-margin-top:64px
 .pa-chap{margin:8px 0}.pa-fr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:4px 0}.pa-fn{min-width:64px;font-size:13px;font-weight:700;color:var(--muted)}
 .pa-h{margin:16px 0 6px}.pa-act{display:flex;flex-wrap:wrap;gap:6px}.pa-act button{padding:5px 10px;font-size:14px}
 .pa-def>summary{cursor:pointer;font-size:13px;color:var(--deep);margin-top:4px}.pa-def p{margin:4px 0 0;font-size:14px}
+.lesson .ls-prof{margin-top:4px;font-size:14px}.ls-badge,h4.fxh span.ls-badge{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;font-family:inherit;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 8px;vertical-align:middle;letter-spacing:0;text-transform:none;background:var(--paper);min-width:0;line-height:1.5;flex:none;white-space:nowrap}h4.fxh span.ls-badge{margin-left:auto;align-self:center}
 .pa-log{margin:0;padding-left:18px;display:grid;gap:4px}.pa-log li{font-size:14px}.ls-sum{margin-top:10px}
 </style>
 <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
@@ -3174,7 +3175,36 @@ const PA_LES={
 "10.3":["Utiliser la droite d'étalonnage","On isole le log : log[X] = (ΔE − b) / a, puis [X] = 10^log[X], puis on tient compte des dilutions subies par l'échantillon."],
 "10.4":["L'électrode de Clark","Électrode de Clark : on impose une tension ; O₂ est réduit à la cathode de platine (O₂ + 2 H₂O + 4 e⁻ → 4 HO⁻) et le courant mesuré est proportionnel à la pression d'oxygène, I = k × pO₂. k se détermine par étalonnage à l'air."],
 "10.5":["À retenir","Électrode spécifique : ΔE = a log[X] + b, environ ±59 mV par décade. Étalonnage : 5 étalons, même tampon, mesure dans le domaine. [X] = 10^((ΔE − b)/a), puis les dilutions. Clark : courant ∝ pO₂."]};
-const PA_PROF={"4.5":"cours du professeur, p. 6","5.4":"cours du professeur, p. 14","5.6":"cours du professeur, p. 14"};
+const PA_PROF={/* [étiquette courte, renvoi complet] vers le cours du professeur */
+"4.5":["p. 6","p. 6 (unités et applications)"],"5.4":["p. 14","p. 13–14 (pièges et réflexes)"],"5.6":["p. 14","p. 14 (phrases attendues)"],
+"7.2":["I.1, p. 1–2","I.1 « Mesure potentiométrique », principe d'un potentiomètre, p. 1–2"],
+"7.3":["I.2, p. 3","I.2 « Notion d'électrode », définition d'une électrode, p. 3"],
+"7.4":["I.2, p. 4","I.2 « Notion d'électrode », tableau des électrodes p. 4 : électrodes métalliques (argent, platine)"],
+"7.5":["I.2, p. 4","I.2 « Notion d'électrode », tableau des électrodes p. 4 : électrodes de référence (ESH, ECS)"],
+"7.6":["I.2, p. 4","I.2 « Notion d'électrode », tableau des électrodes p. 4 : électrodes spécifiques et électrode de Clark"],
+"7.7":["p. 8","« Les essentiels à retenir », p. 8"],
+"8.1":["I.2, p. 3","I.2 « Notion d'électrode », encadré « Propriété du potentiel d'une électrode de mesure », p. 3"],
+"8.2":["p. 9","« Les erreurs à éviter », p. 9 : solide ou solvant dans Nernst, log et ln, oubli de n"],
+"8.3":["II.1–II.2, p. 5–6","II.1 (couple Ag⁺/Ag), p. 5, et II.2 question 6 (couples Fe³⁺/Fe²⁺ et MnO₄⁻/Mn²⁺), p. 6"],
+"8.4":["II.2, p. 6","II.2 « Application au dosage redox des ions fer II par les ions permanganate », question 6, p. 6"],
+"8.5":["II.1, p. 5","II.1 « Dosage potentiométrique par précipitation », questions 4.b et 4.c, p. 5"],
+"8.6":["p. 8","« Les essentiels à retenir », p. 8"],
+"9.1":["II, p. 5","II « Titrages impliquant une réaction d'oxydoréduction », p. 5"],
+"9.2":["I.1, p. 2","I.1 « Mesure potentiométrique », principe d'une mesure potentiométrique, p. 2"],
+"9.3":["I.1, p. 2","I.1, courbe du titrage des chlorures par Ag⁺, p. 2, et II.1, p. 5"],
+"9.4":["II.2, p. 6","II.2 question 4 (préciser la méthode), p. 6, et « Les essentiels à retenir », p. 8"],
+"9.5":["II.2, p. 6","II.2 question 5, p. 6, et « Les essentiels à retenir » : n(titré)/a = n(titrant à VE)/b, p. 8"],
+"9.6":["II.1, p. 5","II.1 « Dosage potentiométrique par précipitation », questions 4.a à 4.d (retrouver le pKs), p. 5"],
+"9.7":["II.2, p. 6","II.2 « Application au dosage redox des ions fer II par les ions permanganate », questions 3 et 7, p. 6"],
+"9.8":["p. 8","« Les essentiels à retenir » (réaction quantitative), p. 8, et TD exercice 2 question 1, p. 12"],
+"9.9":["II.3, p. 7","II.3 « Dosage colorimétrique avec un indicateur redox », p. 7"],
+"9.10":["p. 8","« Les essentiels à retenir », p. 8, et « Les erreurs à éviter », p. 8–9"],
+"10.1":["I.2, p. 4","I.2, tableau des électrodes p. 4 (électrodes spécifiques), et TD exercice 3 « Dosage du fluor », p. 13"],
+"10.2":["TD ex. 3, p. 13","TD exercice 3 « Dosage du fluor » (protocole d'étalonnage), p. 13, et « Les erreurs à éviter », p. 9"],
+"10.3":["TD ex. 3, p. 13","TD exercice 3 « Dosage du fluor », p. 13"],
+"10.4":["I.2, p. 4","I.2, tableau des électrodes p. 4 (électrode de Clark), et TD exercice 4, p. 14–15"],
+"10.5":["p. 8","« Les essentiels à retenir », p. 8"]};
+const paProfCh=p=>+p.split(".")[0]<=6?"chapitre 1":"chapitre C3";
 const PA_STL={weak:"à revoir",mid:"en cours",ok:"acquis",new:"pas encore vu"};
 const paCh=f=>PA_CH[f<=6?1:3];
 const paSave=()=>persist(PA_K,PA);
@@ -3193,7 +3223,7 @@ function paPickGen(ks){return ks.map(k=>{const m=PA_FP[k]||{};let w=Math.random(
 
 /* Affichage : correction et leçon */
 function paLesson(pars,o={}){const ps=[...new Set(pars||[])].filter(p=>PA_LES[p]).slice(0,2);if(!ps.length)return "";
- const one=p=>{const L=PA_LES[p],f=+p.split(".")[0];return `<div class="ls-it"><div class="ls-where"><span class="ls-tag">Où revoir la leçon</span> ${paCh(f)} › Fiche ${f} « ${PA_FT[f]} » › <b>§ ${p} ${L[0]}</b>${PA_PROF[p]?` <span class="note">(${PA_PROF[p]})</span>`:""}</div><p class="ls-def"><b>Définition.</b> ${L[1]}</p><button type="button" class="ghost ls-open" data-les="${p}">Ouvrir la leçon § ${p}</button></div>`;};
+ const one=p=>{const L=PA_LES[p],f=+p.split(".")[0];return `<div class="ls-it"><div class="ls-where"><span class="ls-tag">Où revoir la leçon</span> ${paCh(f)} › Fiche ${f} « ${PA_FT[f]} » › <b>§ ${p} ${L[0]}</b></div>${PA_PROF[p]?`<div class="ls-prof">Dans le cours du professeur (${paProfCh(p)}) : ${PA_PROF[p][1]}</div>`:""}<p class="ls-def"><b>Définition.</b> ${L[1]}</p><button type="button" class="ghost ls-open" data-les="${p}">Ouvrir la leçon § ${p}</button></div>`;};
  if(o.short)return `<details class="lesson short"><summary>Rappel de cours : ${ps.map(p=>"§ "+p+" "+PA_LES[p][0]).join(" ; ")}</summary>${ps.map(one).join("")}</details>`;
  return `<div class="lesson">${ps.map(one).join("")}</div>`;}
 function paCorr(q,v){return `<b>Faux.</b> ${v>=0?`Ta réponse : « ${esc(q.opts[v])} ». `:"Pas de réponse. "}<b>Correction : ${esc(q.opts[q.a])}.</b> ${esc(q.why)}`;}
@@ -3268,9 +3298,11 @@ pickWeak=function(){const base=_paPick();const out=[];paWeak().map(paComp).conca
 function paBackBtn(){let b=$("#ls-back");if(!PA_BACK){if(b)b.remove();return;}if(b)return;
  document.body.insertAdjacentHTML("beforeend",`<button type="button" id="ls-back">← Revenir à l'exercice</button>`);b=$("#ls-back");
  b.onclick=()=>{const B=PA_BACK;PA_BACK=null;b.remove();if(B){location.hash=B.h;setTimeout(()=>window.scrollTo(0,B.y),150);}};}
+function paFind(p){const sec=document.querySelector('section[data-view="fiches"]');if(!sec)return null;
+ const sp=[...sec.querySelectorAll("h4.fxh>span:first-child")].find(s=>s.textContent.trim()===p);return sp?sp.parentElement:[...sec.querySelectorAll("details.rappel>summary")].find(s=>s.textContent.trim().startsWith(p+" "))||null;}
+Object.keys(PA_PROF).forEach(p=>{const el=paFind(p);if(el&&!el.querySelector(".ls-badge"))el.insertAdjacentHTML("beforeend",`<span class="ls-badge" title="Cours du professeur, ${paProfCh(p)} : ${PA_PROF[p][1].replace(/"/g,"&quot;")}">Cours du prof : ${PA_PROF[p][0]}</span>`);});
 function paOpen(p){const cur=location.hash.slice(1)||"programme";if(cur!=="fiches")PA_BACK={h:cur,y:window.scrollY};
- const go=()=>{const sec=document.querySelector('section[data-view="fiches"]');if(!sec)return;let el=null;
-  const sp=[...sec.querySelectorAll("h4.fxh>span")].find(s=>s.textContent.trim()===p);el=sp?sp.parentElement:[...sec.querySelectorAll("details.rappel>summary")].find(s=>s.textContent.trim().startsWith(p+" "));
+ const go=()=>{const el=paFind(p);
   if(!el)return;let d=el.closest("details");while(d){d.open=true;d=d.parentElement?d.parentElement.closest("details"):null;}
   el.scrollIntoView({block:"start"});el.classList.add("ls-flash");setTimeout(()=>el.classList.remove("ls-flash"),2600);paBackBtn();};
  if(cur!=="fiches"){location.hash="fiches";setTimeout(go,150);}else go();}
@@ -3287,7 +3319,7 @@ window.addEventListener("hashchange",()=>{if(location.hash!=="#fiches"){PA_BACK=
 function paDrawPath(){const box=$("#pa-weak");if(!box)return;const all=Object.keys(PA_LES),seen=all.filter(p=>PA.les[p]),weak=paWeak(),acq=all.filter(p=>paStatus(p)==="ok");
  $("#pa-stats").innerHTML=[[seen.length+" / "+all.length,"paragraphes du cours travaillés"],[weak.length,"point"+(weak.length>1?"s":"")+" à revoir"],[acq.length,"paragraphe"+(acq.length>1?"s":"")+" acquis"],[PA.log.length,"activité"+(PA.log.length>1?"s":"")+" dans le journal"]].map(([b,s])=>`<div class="stat"><b>${b}</b><small>${s}</small></div>`).join("");
  box.innerHTML=weak.length?`<div class="scroll"><table class="comp pa-tab"><tr><th>Point à revoir (chapitre › fiche › §)</th><th>Erreurs</th><th>Réussites</th><th>Dernière fois</th><th></th></tr>${weak.slice(0,15).map(p=>{const r=PA.les[p],f=+p.split(".")[0];
-  return `<tr><td><b>§ ${p} ${PA_LES[p][0]}</b><br><span class="note">${paCh(f)} › Fiche ${f} « ${PA_FT[f]} »</span><details class="pa-def"><summary>Définition</summary><p>${PA_LES[p][1]}</p></details></td><td class="v">${r[1]}</td><td class="v">${r[0]}</td><td class="note">${r[2]?fmtD(r[2]):"—"}${r[3]?" · juste":" · faux"}</td><td><div class="pa-act"><button type="button" class="ghost" data-les="${p}">Ouvrir la leçon</button><button type="button" data-prev="${p}">S'entraîner</button></div></td></tr>`;}).join("")}</table></div>${weak.length>15?`<p class="note">Et ${weak.length-15} autre${weak.length-15>1?"s":""} : voir la carte du cours ci-dessous.</p>`:""}`
+  return `<tr><td><b>§ ${p} ${PA_LES[p][0]}</b><br><span class="note">${paCh(f)} › Fiche ${f} « ${PA_FT[f]} »${PA_PROF[p]?` · cours du prof : ${PA_PROF[p][0]}`:""}</span><details class="pa-def"><summary>Définition</summary><p>${PA_LES[p][1]}</p></details></td><td class="v">${r[1]}</td><td class="v">${r[0]}</td><td class="note">${r[2]?fmtD(r[2]):"—"}${r[3]?" · juste":" · faux"}</td><td><div class="pa-act"><button type="button" class="ghost" data-les="${p}">Ouvrir la leçon</button><button type="button" data-prev="${p}">S'entraîner</button></div></td></tr>`;}).join("")}</table></div>${weak.length>15?`<p class="note">Et ${weak.length-15} autre${weak.length-15>1?"s":""} : voir la carte du cours ci-dessous.</p>`:""}`
   :`<p class="note">${seen.length?"Aucun point à revoir : chaque paragraphe travaillé a plus de réussites que d'erreurs, avec une dernière réponse juste. Bravo !":"Pas encore de réponse enregistrée. Fais un quiz, un calcul, un défi ou un labo : chaque erreur sera rattachée ici à son paragraphe du cours."}</p>`;
  $("#pa-map").innerHTML=[1,3].map(c=>`<div class="pa-chap"><span class="tag">${PA_CH[c]}</span>${Object.keys(PA_FT).filter(f=>c===1?+f<=6:+f>=7).map(f=>`<div class="pa-fr"><span class="pa-fn">Fiche ${f}</span>${all.filter(p=>p.split(".")[0]===f).map(p=>{const s=paStatus(p);return `<button type="button" class="pchip ${s}" data-les="${p}" title="§ ${p} ${PA_LES[p][0]} : ${PA_STL[s]}">${p}</button>`;}).join("")}</div>`).join("")}</div>`).join("")
   +`<p class="note pa-leg"><span class="pchip weak">à revoir</span> <span class="pchip mid">en cours</span> <span class="pchip ok">acquis</span> <span class="pchip new">pas encore vu</span> · touche un numéro pour ouvrir la leçon.</p>`;
